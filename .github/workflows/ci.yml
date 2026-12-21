@@ -1,0 +1,106 @@
+name: DriftMedic CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: driftmedic_ci
+          POSTGRES_USER: driftmedic
+          POSTGRES_PASSWORD: ci_ephemeral_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U driftmedic -d driftmedic_ci"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+    env:
+      DATABASE_URL: postgresql://driftmedic:ci_ephemeral_password@127.0.0.1:5432/driftmedic_ci
+      BRANCH_VERIFICATION_LIVE_ENABLED: "False"
+      GITHUB_PR_LIVE_ENABLED: "False"
+      LANGFUSE_ENABLED: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - name: Install Python dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r backend/requirements.txt \
+            "sqlglot==30.41.0" \
+            "mcp>=2.0.0" \
+            "langgraph>=0.2.0" \
+            "langgraph-checkpoint-postgres>=2.0.0" \
+            "psycopg[binary]>=3.2.0" \
+            "google-genai>=1.0.0" \
+            "prometheus-client>=0.20.0" \
+            "cryptography>=42.0.0" \
+            "pytest>=8.0.0" \
+            "PyYAML>=6.0.0"
+      - name: Compile check
+        run: python -m compileall -q analytics backend
+      - name: Run Alembic migrations on ephemeral PostgreSQL
+        run: alembic -c backend/alembic.ini upgrade head
+      - name: Run offline test suites (Phases 13-18 + Backend)
+        run: |
+          python -m pytest \
+            tests/test_lineage_parser.py \
+            tests/test_lineage_graph.py \
+            tests/test_lineage_blast_radius.py \
+            tests/test_deterministic_rca.py \
+            tests/test_phase16_investigation.py \
+            tests/test_phase17_branch_remediation.py \
+            tests/test_phase18_obs_eval_security.py \
+            backend/tests/test_backend_api.py \
+            -v
+
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+
+  containers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: [backend, frontend]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Docker Compose config
+        env:
+          POSTGRES_PASSWORD: ci_compose_placeholder
+        run: docker compose config --quiet
+      - name: Build backend Docker image
+        run: docker build -f backend/Dockerfile -t driftmedic-backend:ci .
+      - name: Build frontend Docker image
+        run: docker build -f frontend/Dockerfile -t driftmedic-frontend:ci ./frontend

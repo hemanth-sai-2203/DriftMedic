@@ -1,0 +1,74 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-driftmedic}
+      POSTGRES_USER: ${POSTGRES_USER:-driftmedic}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - driftmedic_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-driftmedic} -d ${POSTGRES_DB:-driftmedic}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - driftmedic_internal
+
+  migrate:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    command: ["alembic", "-c", "backend/alembic.ini", "upgrade", "head"]
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-driftmedic}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-driftmedic}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+    networks:
+      - driftmedic_internal
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-driftmedic}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-driftmedic}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:3000}
+      BRANCH_VERIFICATION_LIVE_ENABLED: "False"
+      GITHUB_PR_LIVE_ENABLED: "False"
+      LANGFUSE_ENABLED: ${LANGFUSE_ENABLED:-false}
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    networks:
+      - driftmedic_internal
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://127.0.0.1:8000/api/v1}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - backend
+    networks:
+      - driftmedic_internal
+
+volumes:
+  driftmedic_pgdata:
+
+networks:
+  driftmedic_internal:
+    driver: bridge
