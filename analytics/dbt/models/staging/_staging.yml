@@ -1,0 +1,215 @@
+version: 2
+
+models:
+  - name: stg_online_retail_ii__source_audit
+    description: >
+      Full audit view over raw.online_retail_ii. Preserves every raw source row
+      (expected 1,067,371) while exposing separate normalized columns, deterministic
+      source-sheet authority status (cutoff 2010-12-01), and exact 8-raw-column
+      duplicate rankings across AUTHORITATIVE rows.
+    columns:
+      - name: raw_record_id
+        description: Stable surrogate PK carried verbatim from raw.online_retail_ii.
+        data_tests:
+          - not_null
+          - unique
+          - relationships:
+              to: source('raw_online_retail_ii', 'online_retail_ii')
+              field: raw_record_id
+      - name: batch_id
+        description: Phase 3 extraction batch identifier.
+        data_tests:
+          - not_null
+      - name: source_sheet
+        description: Exact Excel worksheet name.
+        data_tests:
+          - not_null
+      - name: source_row_number
+        description: 1-indexed Excel worksheet row number.
+        data_tests:
+          - not_null
+      - name: loaded_at_utc
+        description: Warehouse load timestamp (not source event time).
+        data_tests:
+          - not_null
+      - name: invoice
+        description: Original Invoice value (verbatim; nullable).
+      - name: stock_code
+        description: Original StockCode value preserving case and whitespace (verbatim; nullable).
+      - name: description
+        description: Original Description value preserving whitespace and NULLs.
+      - name: quantity
+        description: Original Quantity integer (nullable).
+      - name: invoice_date
+        description: Original InvoiceDate naive timestamp (nullable).
+      - name: price
+        description: Original unit Price NUMERIC(14,3) (nullable).
+      - name: customer_id
+        description: Original Customer ID text identifier (nullable).
+      - name: country
+        description: Original Country label (nullable).
+      - name: invoice_normalized
+        description: Trimmed, uppercased Invoice for deterministic prefix/format evaluation.
+      - name: stock_code_normalized
+        description: Trimmed, uppercased StockCode (normalizes e.g. 'm' -> 'M' and '47503J ' -> '47503J').
+      - name: description_normalized
+        description: Trimmed, whitespace-collapsed, uppercased Description for comparison/display.
+      - name: event_date
+        description: Calendar event date cast from invoice_date (separate from loaded_at_utc).
+      - name: source_authority_status
+        description: Sheet-authority outcome under the Phase 2 contract.
+        data_tests:
+          - not_null
+          - accepted_values:
+              values:
+                - 'AUTHORITATIVE'
+                - 'SUPERSEDED_BY_SHEET_AUTHORITY'
+                - 'UNRESOLVED_SOURCE_AUTHORITY'
+      - name: exact_duplicate_rank
+        description: >
+          1-indexed ROW_NUMBER over original 8 raw columns within AUTHORITATIVE rows;
+          NULL for non-authoritative rows.
+      - name: is_exact_duplicate
+        description: >
+          TRUE when AUTHORITATIVE and exact_duplicate_rank > 1; FALSE when canonical (=1);
+          NULL for non-authoritative rows.
+
+  - name: stg_online_retail_ii
+    description: >
+      Canonical, deduplicated, deterministically classified staging table for Online Retail II
+      (expected 1,033,036 rows for batch online_retail_ii_raw_bcbe73b35f5b). Applies the 9-step
+      precedence contract from docs/dataset_contract.md driven by YAML-generated classification seeds.
+    columns:
+      - name: raw_record_id
+        description: Canonical raw source record primary key carried forward for lineage.
+        data_tests:
+          - not_null
+          - unique
+          - relationships:
+              to: ref('stg_online_retail_ii__source_audit')
+              field: raw_record_id
+      - name: batch_id
+        description: Phase 3 extraction batch identifier.
+        data_tests:
+          - not_null
+      - name: source_sheet
+        description: Authoritative Excel worksheet name.
+        data_tests:
+          - not_null
+      - name: source_row_number
+        description: 1-indexed Excel row number of the canonical surviving row.
+        data_tests:
+          - not_null
+      - name: loaded_at_utc
+        description: Warehouse load timestamp (not source event time).
+        data_tests:
+          - not_null
+      - name: source_authority_status
+        description: Always AUTHORITATIVE in canonical staging.
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['AUTHORITATIVE']
+      - name: exact_duplicate_rank
+        description: Always 1 in canonical staging.
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: [1]
+              quote: false
+      - name: is_exact_duplicate
+        description: Always FALSE in canonical staging.
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: [false]
+              quote: false
+      - name: invoice
+        description: Original Invoice value (verbatim; nullable).
+      - name: stock_code
+        description: Original StockCode value preserving case and whitespace (verbatim; nullable).
+      - name: description
+        description: Original Description value (verbatim; nullable).
+      - name: quantity
+        description: Original Quantity integer (nullable).
+      - name: invoice_date
+        description: Original InvoiceDate naive timestamp (nullable).
+      - name: price
+        description: Original unit Price NUMERIC(14,3) (nullable).
+      - name: customer_id
+        description: Original Customer ID text identifier (nullable).
+      - name: country
+        description: Original Country label (nullable).
+      - name: invoice_normalized
+        description: Trimmed, uppercased Invoice identifier.
+      - name: stock_code_normalized
+        description: Trimmed, uppercased StockCode identifier.
+      - name: description_normalized
+        description: Trimmed, whitespace-collapsed, uppercased Description.
+      - name: event_date
+        description: Calendar event date derived from invoice_date.
+      - name: record_class
+        description: Exactly one of the 7 approved top-level record classes.
+        data_tests:
+          - not_null
+          - accepted_values:
+              values:
+                - 'VALID_SALE'
+                - 'CANCELLATION_RETURN'
+                - 'NON_MERCHANDISE_FEE'
+                - 'ACCOUNTING_ADJUSTMENT'
+                - 'INVENTORY_ADJUSTMENT'
+                - 'ZERO_PRICE_LINE'
+                - 'ANOMALOUS_RECORD'
+      - name: record_subtype
+        description: Fine-grained explanatory subtype beneath record_class.
+        data_tests:
+          - not_null
+      - name: classification_status
+        description: Confidence state (CONFIRMED, UNRESOLVED, UNKNOWN, or ANOMALOUS_FALLBACK).
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['CONFIRMED', 'UNRESOLVED', 'UNKNOWN', 'ANOMALOUS_FALLBACK']
+      - name: classification_reason
+        description: Human-readable deterministic explanation of the winning precedence rule.
+        data_tests:
+          - not_null
+      - name: stockcode_status
+        description: StockCode policy resolution status (CONFIRMED, UNRESOLVED, or UNKNOWN).
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['CONFIRMED', 'UNRESOLVED', 'UNKNOWN']
+      - name: matched_rule_id
+        description: Matched rule_id from stockcode_classification_rules (NULL for pattern/fallback matches).
+      - name: matched_rule_group
+        description: Winning rule group (override group, CONFIRMED_MERCHANDISE_PATTERN, or UNKNOWN_FALLBACK).
+        data_tests:
+          - not_null
+      - name: is_unknown_stockcode
+        description: TRUE when stockcode_status = 'UNKNOWN' (e.g., C3, GIFT, future unseen codes).
+        data_tests:
+          - not_null
+      - name: is_zero_price
+        description: TRUE when price = 0.
+      - name: is_c_prefix_positive_qty
+        description: TRUE for C-prefix manual rows with quantity >= 0 (e.g., C496350).
+        data_tests:
+          - not_null
+      - name: is_unexpected_non_c_neg_qty_priced
+        description: TRUE when a non-C negative-quantity row carries price > 0.
+      - name: is_documented_clerical_reversal_note
+        description: TRUE for documented forensic exception rows (e.g., C556445).
+        data_tests:
+          - not_null
+      - name: exception_flag_name
+        description: Primary flag name from stockcode_invoice_exceptions if matched.
+      - name: is_repeated_invoice_stock
+        description: TRUE when canonical (invoice, stock_code) appears on more than 1 row.
+        data_tests:
+          - not_null
+      - name: repeated_invoice_stock_count
+        description: Number of canonical rows sharing (invoice, stock_code).
+        data_tests:
+          - not_null

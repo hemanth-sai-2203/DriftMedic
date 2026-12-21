@@ -1,0 +1,9 @@
+# Pinned reproducible dependencies for DriftMedic dbt Core staging environment
+# Python compatibility: 3.12 (installed inside isolated analytics/dbt/.venv)
+dbt-core==1.9.11
+dbt-postgres==1.9.1
+PyYAML==6.0.5
+psycopg2-binary==2.9.13
+
+# Official Phase 13 — SQL Analysis, Column Lineage & Blast-Radius Engine
+sqlglot==30.41.0

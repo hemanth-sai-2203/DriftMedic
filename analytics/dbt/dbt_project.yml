@@ -1,0 +1,84 @@
+name: driftmedic_warehouse
+version: "1.0.0"
+config-version: 2
+
+profile: driftmedic
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+docs-paths: ["models", "seeds"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# Exact schema names matching infrastructure/postgres/001_warehouse_schema.sql
+# (enforced via macros/generate_schema_name.sql).
+seeds:
+  driftmedic_warehouse:
+    +schema: staging
+    stockcode_classification_rules:
+      +column_types:
+        rule_id: text
+        match_type: text
+        match_value: text
+        rule_group: text
+        rule_priority: integer
+        status: text
+        record_class: text
+        subtype: text
+    stockcode_invoice_exceptions:
+      +column_types:
+        invoice: text
+        paired_context_invoice: text
+        stock_code: text
+        record_class: text
+        subtype: text
+        flag_name: text
+        rationale: text
+    stockcode_classification_meta:
+      +column_types:
+        meta_key: text
+        meta_value: text
+    trading_calendar_exceptions:
+      +column_types:
+        date_day: date
+        closure_status: text
+        closure_verification: text
+        closure_reason: text
+        is_expected_trading_day: boolean
+        is_special_trading_saturday: boolean
+        is_partial_boundary_day: boolean
+        is_full_day_comparable: boolean
+
+models:
+  driftmedic_warehouse:
+    staging:
+      +schema: staging
+      +materialized: table
+      stg_online_retail_ii__source_audit:
+        +materialized: view
+      stg_online_retail_ii:
+        +materialized: table
+    intermediate:
+      +schema: intermediate
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table
+
+vars:
+  # Phase 2/3 contract cutoff and approved snapshot expectations (for validation tests only)
+  sheet_authority_cutoff: "2010-12-01 00:00:00"
+  approved_source_batch_id: "online_retail_ii_raw_bcbe73b35f5b"
+  expected_raw_rows: 1067371
+  expected_superseded_overlap_rows: 22523
+  expected_authoritative_rows: 1044848
+  expected_exact_duplicates_removed: 11812
+  expected_canonical_staged_rows: 1033036
+  expected_non_c_neg_qty_zero_price_rows: 3393
+  expected_classification_yaml_sha256: "51224bff61e1826adf88f86dbd24707e59a144b9fc8635df1bbce282c3ce126f"

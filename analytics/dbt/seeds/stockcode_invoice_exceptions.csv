@@ -1,0 +1,3 @@
+invoice,paired_context_invoice,stock_code,record_class,subtype,flag_name,rationale
+C496350,,M,ACCOUNTING_ADJUSTMENT,MANUAL_ENTRY_SIGN_ANOMALY,is_c_prefix_positive_qty,Only C-prefix row in the entire workbook with Quantity >= 0. Flanked chronologically by normal sales 496349 (08:13) and 496351 (08:35). Kept out of CANCELLATION_RETURN.
+C556445,556444,M,ACCOUNTING_ADJUSTMENT,MANUAL_ADJUSTMENT,is_documented_clerical_reversal_note,"Customer 15098 timeline spans 17 min: 556444 entered 60x649.50 (+38,970.00) at 15:28, C556445 reversed -1x38,970.00 via StockCode=M at 15:31, and 556446 re-entered 1x649.50 at 15:33. Deterministic V1 rules keep C556445 in ACCOUNTING_ADJUSTMENT and 556444 in VALID_SALE (no heuristic return matching)."

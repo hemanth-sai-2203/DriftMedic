@@ -1,0 +1,137 @@
+version: 2
+
+models:
+  - name: dim_trading_calendar
+    description: >
+      Authoritative trading calendar dimension for Online Retail II covering
+      2009-12-01 through 2011-12-09 (739 calendar days). Distinguishes expected
+      trading days, the single special trading Saturday (2009-12-05), non-trading
+      Saturdays (104), verified England & Wales statutory bank holidays (17),
+      inferred holiday/shutdown closures (14), and the partial dataset-boundary
+      day (2011-12-09).
+    columns:
+      - name: date_day
+        description: Calendar date (primary key).
+        tests:
+          - unique
+          - not_null
+      - name: day_of_week
+        description: ISO day of week (1=Monday .. 7=Sunday).
+        tests:
+          - not_null
+      - name: day_name
+        description: English day name.
+        tests:
+          - not_null
+      - name: is_weekend
+        description: True for Saturday and Sunday.
+        tests:
+          - not_null
+      - name: is_saturday
+        description: True for Saturday.
+        tests:
+          - not_null
+      - name: is_expected_trading_day
+        description: True when trading is expected (includes 2009-12-05 and 2011-12-09).
+        tests:
+          - not_null
+      - name: is_special_trading_saturday
+        description: True only for 2009-12-05.
+        tests:
+          - not_null
+      - name: closure_status
+        description: Authoritative calendar day classification.
+        tests:
+          - not_null
+          - accepted_values:
+              values:
+                - EXPECTED_TRADING_DAY
+                - SPECIAL_TRADING_SATURDAY
+                - NON_TRADING_SATURDAY
+                - CONFIRMED_BANK_HOLIDAY
+                - INFERRED_HOLIDAY_CLOSURE
+                - PARTIAL_BOUNDARY_DAY
+      - name: closure_verification
+        description: Verification provenance for closure or exception status.
+        tests:
+          - not_null
+          - accepted_values:
+              values:
+                - STATUTORY_VERIFIED
+                - INFERRED_FROM_DATA
+                - OBSERVED_EXCEPTION
+                - NONE
+      - name: closure_reason
+        description: Human-readable holiday, shutdown, or exception description (NULL when none).
+      - name: is_partial_boundary_day
+        description: True only for 2011-12-09 (dataset ends at 12:50).
+        tests:
+          - not_null
+      - name: is_full_day_comparable
+        description: True when the day is suitable for full-day volume comparisons (false on closed days and 2011-12-09).
+        tests:
+          - not_null
+
+  - name: fct_daily_retail_kpis
+    description: >
+      Primary daily business KPI mart for Online Retail II. Grain: one row per
+      calendar date (739 days). Exposes the eight approved daily business KPIs
+      using exact PostgreSQL NUMERIC arithmetic, NULL KPIs on closed or missing-batch
+      days, and calendar comparability metadata.
+    columns:
+      - name: date_day
+        description: Calendar date (primary key, FK to dim_trading_calendar.date_day).
+        tests:
+          - unique
+          - not_null
+          - relationships:
+              to: ref('dim_trading_calendar')
+              field: date_day
+      - name: gross_merchandise_sales
+        description: "KPI 1: SUM(quantity * price) over VALID_SALE (NUMERIC(18, 3)); NULL on closed/missing-batch days."
+      - name: net_merchandise_sales
+        description: "KPI 2: gross_merchandise_sales - return_value (NUMERIC(18, 3)); NULL on closed/missing-batch days."
+      - name: invoice_count
+        description: "KPI 3: Distinct VALID_SALE invoice count; NULL on closed/missing-batch days."
+      - name: transaction_line_count
+        description: "KPI 4: VALID_SALE line count; NULL on closed/missing-batch days."
+      - name: gross_quantity_sold
+        description: "KPI 5: SUM(quantity) over VALID_SALE; NULL on closed/missing-batch days."
+      - name: returned_quantity
+        description: "KPI 6: SUM(ABS(quantity)) over CANCELLATION_RETURN; NULL on closed/missing-batch days."
+      - name: average_invoice_value
+        description: "KPI 7: Mean invoice-level merchandise revenue across VALID_SALE invoices (NUMERIC(18, 6)); NULL when denominator is 0 or closed."
+      - name: average_selling_price
+        description: "KPI 8: gross_merchandise_sales / gross_quantity_sold (NUMERIC(18, 6)); NULL when denominator is 0 or closed."
+      - name: return_value
+        description: Auxiliary daily absolute return value over CANCELLATION_RETURN (NUMERIC(18, 3)).
+      - name: day_activity_status
+        description: Operational activity status distinguishing active, partial, empty, closed, missing-batch, and unexpected activity days.
+        tests:
+          - not_null
+          - accepted_values:
+              values:
+                - ACTIVE_TRADING_DAY
+                - PARTIAL_BOUNDARY_DAY
+                - VALID_EMPTY_DAY
+                - CLOSED
+                - MISSING_BATCH
+                - UNEXPECTED_ACTIVITY
+      - name: is_expected_trading_day
+        description: Trading expectation flag from dim_trading_calendar.
+        tests:
+          - not_null
+      - name: is_partial_boundary_day
+        description: Partial dataset-boundary flag (true only for 2011-12-09).
+        tests:
+          - not_null
+      - name: is_full_day_comparable
+        description: Full-day comparability flag from dim_trading_calendar.
+        tests:
+          - not_null
+      - name: source_batch_id
+        description: Source ingestion batch identifier (NULL when no staged rows exist for the date).
+      - name: source_staged_record_count
+        description: Total canonical staged rows on date_day across all seven record classes.
+        tests:
+          - not_null

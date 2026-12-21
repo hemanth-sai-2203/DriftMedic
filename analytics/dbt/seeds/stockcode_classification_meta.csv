@@ -1,0 +1,11 @@
+meta_key,meta_value
+merchandise_regex,"^[0-9]{5}([A-Za-z]{1,2})?$"
+source_sha256,bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980
+stock_code_rule,UPPER(TRIM(CAST(stock_code_raw AS TEXT)))
+total_exact_rules,18
+total_prefix_rules,3
+total_rules,21
+unknown_default_class,ANOMALOUS_RECORD
+unknown_default_subtype,UNKNOWN_STOCKCODE
+yaml_sha256,51224bff61e1826adf88f86dbd24707e59a144b9fc8635df1bbce282c3ce126f
+yaml_version,1.0.0

@@ -1,0 +1,34 @@
+date_day,closure_status,closure_verification,closure_reason,is_expected_trading_day,is_special_trading_saturday,is_partial_boundary_day,is_full_day_comparable
+2009-12-05,SPECIAL_TRADING_SATURDAY,OBSERVED_EXCEPTION,Special daytime Saturday trading session (10:00-16:00),true,true,false,true
+2011-12-09,PARTIAL_BOUNDARY_DAY,OBSERVED_EXCEPTION,Final dataset boundary day ending at 12:50,true,false,true,false
+2009-12-25,CONFIRMED_BANK_HOLIDAY,STATUTORY_VERIFIED,Christmas Day,false,false,false,false
+2009-12-28,CONFIRMED_BANK_HOLIDAY,STATUTORY_VERIFIED,Boxing Day (substitute),false,false,false,false
+2010-01-01,CONFIRMED_BANK_HOLIDAY,STATUTORY_VERIFIED,New Year's Day,false,false,false,false
+2010-04-02,CONFIRMED_BANK_HOLIDAY,STATUTORY_VERIFIED,Good Friday,false,false,false,false
+2010-04-05,CONFIRMED_BANK_HOLIDAY,STATUTORY_VERIFIED,Easter Monday,false,false,false,false
+2010-05-03,CONFIRMED_BANK_HOLIDAY,STATUTORY_VERIFIED,Early May Bank Holiday,false,false,false,false
+2010-05-31,CONFIRMED_BANK_HOLIDAY,STATUTORY_VERIFIED,Spring Bank Holiday,false,false,false,false
+2010-08-30,CONFIRMED_BANK_HOLIDAY,STATUTORY_VERIFIED,Summer Bank Holiday,false,false,false,false
+2010-12-27,CONFIRMED_BANK_HOLIDAY,STATUTORY_VERIFIED,Christmas Day (substitute),false,false,false,false
+2010-12-28,CONFIRMED_BANK_HOLIDAY,STATUTORY_VERIFIED,Boxing Day (substitute),false,false,false,false
+2011-01-03,CONFIRMED_BANK_HOLIDAY,STATUTORY_VERIFIED,New Year's Day (substitute),false,false,false,false
+2011-04-22,CONFIRMED_BANK_HOLIDAY,STATUTORY_VERIFIED,Good Friday,false,false,false,false
+2011-04-25,CONFIRMED_BANK_HOLIDAY,STATUTORY_VERIFIED,Easter Monday,false,false,false,false
+2011-04-29,CONFIRMED_BANK_HOLIDAY,STATUTORY_VERIFIED,Royal Wedding Bank Holiday,false,false,false,false
+2011-05-02,CONFIRMED_BANK_HOLIDAY,STATUTORY_VERIFIED,Early May Bank Holiday,false,false,false,false
+2011-05-30,CONFIRMED_BANK_HOLIDAY,STATUTORY_VERIFIED,Spring Bank Holiday,false,false,false,false
+2011-08-29,CONFIRMED_BANK_HOLIDAY,STATUTORY_VERIFIED,Summer Bank Holiday,false,false,false,false
+2009-12-24,INFERRED_HOLIDAY_CLOSURE,INFERRED_FROM_DATA,Inferred Christmas Eve shutdown (zero rows observed),false,false,false,false
+2009-12-27,INFERRED_HOLIDAY_CLOSURE,INFERRED_FROM_DATA,Inferred holiday-weekend Sunday closure (zero rows observed),false,false,false,false
+2009-12-29,INFERRED_HOLIDAY_CLOSURE,INFERRED_FROM_DATA,Inferred Christmas-New Year shutdown weekday (zero rows observed),false,false,false,false
+2009-12-30,INFERRED_HOLIDAY_CLOSURE,INFERRED_FROM_DATA,Inferred Christmas-New Year shutdown weekday (zero rows observed),false,false,false,false
+2009-12-31,INFERRED_HOLIDAY_CLOSURE,INFERRED_FROM_DATA,Inferred New Year's Eve shutdown weekday (zero rows observed),false,false,false,false
+2010-01-03,INFERRED_HOLIDAY_CLOSURE,INFERRED_FROM_DATA,Inferred holiday-weekend Sunday closure (zero rows observed),false,false,false,false
+2010-04-04,INFERRED_HOLIDAY_CLOSURE,INFERRED_FROM_DATA,Inferred Easter Sunday closure (zero rows observed),false,false,false,false
+2010-12-24,INFERRED_HOLIDAY_CLOSURE,INFERRED_FROM_DATA,Inferred Christmas Eve shutdown (zero rows observed),false,false,false,false
+2010-12-26,INFERRED_HOLIDAY_CLOSURE,INFERRED_FROM_DATA,Inferred holiday-weekend Sunday closure (zero rows observed),false,false,false,false
+2010-12-29,INFERRED_HOLIDAY_CLOSURE,INFERRED_FROM_DATA,Inferred Christmas-New Year shutdown weekday (zero rows observed),false,false,false,false
+2010-12-30,INFERRED_HOLIDAY_CLOSURE,INFERRED_FROM_DATA,Inferred Christmas-New Year shutdown weekday (zero rows observed),false,false,false,false
+2010-12-31,INFERRED_HOLIDAY_CLOSURE,INFERRED_FROM_DATA,Inferred New Year's Eve shutdown weekday (zero rows observed),false,false,false,false
+2011-01-02,INFERRED_HOLIDAY_CLOSURE,INFERRED_FROM_DATA,Inferred holiday-weekend Sunday closure (zero rows observed),false,false,false,false
+2011-04-24,INFERRED_HOLIDAY_CLOSURE,INFERRED_FROM_DATA,Inferred Easter Sunday closure (zero rows observed),false,false,false,false

@@ -1,0 +1,170 @@
+version: 2
+
+models:
+  - name: int_online_retail_ii__invoice_metrics
+    description: >
+      Invoice-level valid merchandise sales metrics. Grain: one row per valid
+      merchandise sales invoice (invoice_normalized) from staging.stg_online_retail_ii
+      where record_class = 'VALID_SALE'. Built as a table to support exact
+      invoice-level aggregation prior to computing daily Average Invoice Value (AIV).
+    columns:
+      - name: invoice_normalized
+        description: Normalized 6-digit valid merchandise sales invoice identifier (primary key).
+        tests:
+          - unique
+          - not_null
+      - name: event_date
+        description: Calendar date of the invoice (minimum event_date across invoice lines).
+        tests:
+          - not_null
+      - name: batch_id
+        description: Source ingestion batch identifier.
+        tests:
+          - not_null
+      - name: invoice_merchandise_revenue
+        description: Total merchandise revenue for the invoice (SUM(quantity * price) in NUMERIC(18, 3)).
+        tests:
+          - not_null
+      - name: transaction_line_count
+        description: Count of VALID_SALE lines on the invoice.
+        tests:
+          - not_null
+      - name: gross_quantity_sold
+        description: Total merchandise quantity sold on the invoice.
+        tests:
+          - not_null
+      - name: first_invoice_timestamp
+        description: Earliest line timestamp on the invoice.
+      - name: last_invoice_timestamp
+        description: Latest line timestamp on the invoice.
+
+  - name: int_online_retail_ii__daily_sales
+    description: >
+      Daily valid merchandise sales metrics. Grain: one row per sales event_date.
+      Aggregated from int_online_retail_ii__invoice_metrics so Average Invoice Value
+      (AIV) is computed strictly from invoice-level totals.
+    columns:
+      - name: event_date
+        description: Sales event date (primary key).
+        tests:
+          - unique
+          - not_null
+      - name: batch_id
+        description: Source ingestion batch identifier.
+        tests:
+          - not_null
+      - name: gross_merchandise_sales
+        description: Daily gross merchandise sales (SUM of invoice_merchandise_revenue in NUMERIC(18, 3)).
+        tests:
+          - not_null
+      - name: invoice_count
+        description: Count of distinct VALID_SALE invoices on the event_date.
+        tests:
+          - not_null
+      - name: transaction_line_count
+        description: Count of VALID_SALE transaction lines on the event_date.
+        tests:
+          - not_null
+      - name: gross_quantity_sold
+        description: Total VALID_SALE quantity sold on the event_date.
+        tests:
+          - not_null
+      - name: average_invoice_value
+        description: Daily average invoice value (AVG(invoice_merchandise_revenue) in NUMERIC(18, 6)).
+
+  - name: int_online_retail_ii__daily_returns
+    description: >
+      Daily merchandise cancellation and return metrics. Grain: one row per cancellation
+      event_date. Derived strictly from CANCELLATION_RETURN records attributed to their
+      own cancellation event_date (no heuristic matching to original sales invoices).
+    columns:
+      - name: event_date
+        description: Cancellation event date (primary key).
+        tests:
+          - unique
+          - not_null
+      - name: batch_id
+        description: Source ingestion batch identifier.
+        tests:
+          - not_null
+      - name: return_value
+        description: Absolute merchandise return value (SUM(ABS(quantity * price)) in NUMERIC(18, 3)).
+        tests:
+          - not_null
+      - name: returned_quantity
+        description: Absolute returned merchandise quantity (SUM(ABS(quantity))).
+        tests:
+          - not_null
+      - name: return_line_count
+        description: Count of CANCELLATION_RETURN lines on the event_date.
+      - name: return_invoice_count
+        description: Count of distinct C-prefixed cancellation invoices on the event_date.
+
+  - name: int_online_retail_ii__daily_kpi_components
+    description: >
+      Daily KPI components combining daily sales, daily returns, and total staged
+      source activity per event_date. Grain: one row per event_date present in
+      staging.stg_online_retail_ii.
+    columns:
+      - name: event_date
+        description: Event date present in canonical staging (primary key).
+        tests:
+          - unique
+          - not_null
+      - name: batch_id
+        description: Source ingestion batch identifier.
+        tests:
+          - not_null
+      - name: total_staged_record_count
+        description: Total canonical staged rows (all 7 classes) on the event_date.
+        tests:
+          - not_null
+      - name: gross_merchandise_sales
+        description: Daily gross merchandise sales (NUMERIC(18, 3)).
+      - name: return_value
+        description: Daily absolute return value (NUMERIC(18, 3)).
+      - name: invoice_count
+        description: Daily distinct VALID_SALE invoice count.
+      - name: transaction_line_count
+        description: Daily VALID_SALE transaction line count.
+      - name: gross_quantity_sold
+        description: Daily VALID_SALE quantity sold.
+      - name: returned_quantity
+        description: Daily CANCELLATION_RETURN absolute quantity.
+      - name: average_invoice_value
+        description: Daily invoice-level average invoice value (NUMERIC(18, 6)).
+
+  - name: int_online_retail_ii__dq_baseline
+    description: >
+      Reproducible SQL-based data-quality baseline measurement table covering Groups 1-8
+      of the approved DriftMedic DQ metric catalogue, with Group 9 (Simulated Freshness)
+      explicitly deferred. Grain: one row per (metric_group, metric_name, measurement_scope, source_batch_id).
+    columns:
+      - name: metric_group_number
+        description: Numeric metric group identifier (1 through 9).
+      - name: metric_group
+        description: Approved DQ metric group name.
+      - name: metric_name
+        description: Specific metric identifier within the group.
+      - name: measurement_scope
+        description: Warehouse scope (RAW, RAW_SCHEMA, SOURCE_AUDIT, CANONICAL_STAGING, OPS_METADATA, CALENDAR_SPINE, or DEFERRED).
+      - name: observed_value
+        description: Measured metric value in exact NUMERIC(18, 3); NULL for deferred metrics.
+      - name: denominator
+        description: Scope-appropriate denominator in NUMERIC(18, 0); NULL for deferred metrics.
+      - name: observed_rate
+        description: NULL-safe ratio ROUND(observed_value / NULLIF(denominator, 0), 8) in NUMERIC(18, 8).
+      - name: expected_baseline_value
+        description: Approved fixed-snapshot contract baseline or hard invariant target; NULL for purely empirical/deferred metrics.
+      - name: comparison_status
+        description: BASELINE_MATCH, BASELINE_DEVIATION, INFORMATIONAL, DEFERRED, or NOT_APPLICABLE.
+      - name: baseline_category
+        description: HARD_INVARIANT, APPROVED_EXPECTATION, EMPIRICAL_CHARACTERISTIC, or DEFERRED_CAPABILITY.
+      - name: measurement_status
+        description: MEASURED or DEFERRED.
+      - name: source_batch_id
+        description: Source ingestion batch identifier from ops.ingestion_batches.
+      - name: measurement_timestamp_utc
+        description: UTC timestamp when the baseline table was materialized.
+      - name: metric_description
+        description: Human-readable definition of what is counted and its scope.

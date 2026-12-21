@@ -1,0 +1,211 @@
+# DriftMedic — Online Retail II StockCode Classification Policy (Phase 2 Final)
+# Authoritative companion to docs/dataset_contract.md.
+# All matching runs on stock_code_norm = UPPER(TRIM(stock_code_raw)).
+# Evaluation order follows Section 6 of docs/dataset_contract.md:
+#   confirmed_accounting -> confirmed_non_merchandise -> (non-C qty<0 check)
+#   -> unresolved_codes -> confirmed_merchandise_pattern -> unknown_fallback
+
+version: "1.0.0"
+dataset: "UCI Online Retail II (ID: 502, DOI: 10.24432/C5CG6D)"
+source_sha256: "bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980"
+
+normalization:
+  stock_code_rule: "UPPER(TRIM(CAST(stock_code_raw AS TEXT)))"
+  preserve_raw: true
+  known_case_whitespace_collisions:
+    count: 174
+    notable_examples:
+      - {raw_variants: ["M", "m"], normalized: "M", evidence: "All 5 lowercase 'm' rows are Description='Manual', Qty=1, numeric invoice, Price in {2.55, 3.40, 4.00}, Customer ID=NULL"}
+      - {raw_variants: ["47503J", "47503J "], normalized: "47503J", evidence: "Single trailing-whitespace variant in Year 2009-2010"}
+
+# Evaluated in Step 2 (ACCOUNTING_ADJUSTMENT) — also triggered by Invoice prefix 'A' or Price < 0
+confirmed_accounting:
+  - code: "B"
+    status: "CONFIRMED"
+    record_class: "ACCOUNTING_ADJUSTMENT"
+    subtype: "BAD_DEBT_ADJUSTMENT"
+    dedup_rows: 6
+    evidence: "All 6 A-prefix rows (A506401, A516228, A528059, A563185 +11062.06, A563186 -11062.06, A563187 -11062.06); Description='Adjust bad debt'; Customer ID=NULL."
+  - code: "ADJUST"
+    status: "CONFIRMED"
+    record_class: "ACCOUNTING_ADJUSTMENT"
+    subtype: "STAFF_ADJUSTMENT"
+    dedup_rows: 67
+    evidence: "Year 2009-2010 only; Descriptions 'Adjustment by john on 26/01/2010 ...'."
+  - code: "ADJUST2"
+    status: "CONFIRMED"
+    record_class: "ACCOUNTING_ADJUSTMENT"
+    subtype: "STAFF_ADJUSTMENT"
+    dedup_rows: 3
+    evidence: "Year 2009-2010 only (513564, 513565, 513566); 'Adjustment by Peter on Jun 25 2010 '."
+  - code: "AMAZONFEE"
+    status: "CONFIRMED"
+    record_class: "ACCOUNTING_ADJUSTMENT"
+    subtype: "MARKETPLACE_FEE"
+    dedup_rows: 36
+    evidence: "Description='AMAZON FEE'; 0% Customer ID; 33 C-prefix / 3 numeric; sum=-221520.50 GBP."
+  - code: "BANK CHARGES"
+    status: "CONFIRMED"
+    record_class: "ACCOUNTING_ADJUSTMENT"
+    subtype: "BANK_FEE"
+    dedup_rows: 100
+    evidence: "Description='Bank Charges'; includes 1 row (568375) with Price=0.001 requiring NUMERIC(14,3)."
+  - code: "CRUK"
+    status: "CONFIRMED"
+    record_class: "ACCOUNTING_ADJUSTMENT"
+    subtype: "CHARITY_COMMISSION"
+    dedup_rows: 16
+    evidence: "Year 2010-2011 only; Description='CRUK Commission'; all 16 C-prefix, Qty=-1, 100% Customer ID."
+  - code: "M"
+    status: "CONFIRMED"
+    record_class: "ACCOUNTING_ADJUSTMENT"
+    subtype: "MANUAL_ADJUSTMENT"
+    dedup_rows: 1392
+    case_variants_observed: ["M", "m"]
+    evidence: "Description='Manual' (1392/1392); 858 numeric / 534 C-prefix; Price up to 38970.00. Exceptions documented below."
+
+# Evaluated in Step 3 (NON_MERCHANDISE_FEE) — BEFORE merchandise regex to catch 23444 & 22016!
+confirmed_non_merchandise:
+  exact_codes:
+    - code: "POST"
+      status: "CONFIRMED"
+      record_class: "NON_MERCHANDISE_FEE"
+      subtype: "POSTAGE_CARRIAGE"
+      dedup_rows: 2086
+      evidence: "Description='POSTAGE' (2079); 95.1% Customer ID; 228 C-prefix; 7 Price=0."
+    - code: "DOT"
+      status: "CONFIRMED"
+      record_class: "NON_MERCHANDISE_FEE"
+      subtype: "POSTAGE_CARRIAGE"
+      dedup_rows: 1425
+      evidence: "Description='DOTCOM POSTAGE' (1423); 1.1% Customer ID; 3 C-prefix; 7 Price=0."
+    - code: "C2"
+      status: "CONFIRMED"
+      record_class: "NON_MERCHANDISE_FEE"
+      subtype: "POSTAGE_CARRIAGE"
+      dedup_rows: 277
+      evidence: "Description='CARRIAGE' (274); 91.7% Customer ID; 7 C-prefix; 3 Price=0."
+    - code: "23444"
+      status: "CONFIRMED"
+      record_class: "NON_MERCHANDISE_FEE"
+      subtype: "POSTAGE_CARRIAGE"
+      hidden_numeric_override: true
+      dedup_rows: 81
+      evidence: "Hidden 5-digit delivery fee: 80 rows 'Next Day Carriage' (Price in {15, 30}, 100% Customer ID, 1 C-prefix) + 1 NULL-description Price=0 row."
+    - code: "D"
+      status: "CONFIRMED"
+      record_class: "NON_MERCHANDISE_FEE"
+      subtype: "DISCOUNT"
+      dedup_rows: 173
+      evidence: "Description='Discount' (173); 168 negative C-prefix rows + 5 positive Year 2009-2010 rows (504700, 509979, 519808 qty 192, 535657, 536158)."
+    - code: "22016"
+      status: "CONFIRMED"
+      record_class: "NON_MERCHANDISE_FEE"
+      subtype: "GIFT_VOUCHER"
+      hidden_numeric_override: true
+      dedup_rows: 3
+      evidence: "Hidden 5-digit gift voucher: 562113 'Dotcomgiftshop Gift Voucher £100.00' (Price=83.33 ex-VAT, Customer ID=NULL) + 2 Price=0 rows (496253, 518495, Customer ID=NULL)."
+    - code: "S"
+      status: "CONFIRMED"
+      record_class: "NON_MERCHANDISE_FEE"
+      subtype: "SAMPLE"
+      dedup_rows: 101
+      evidence: "Description='SAMPLES' (101); 98 C-prefix / 3 numeric; 0% Customer ID."
+
+  prefix_rules:
+    - prefix: "GIFT_0001_"
+      status: "CONFIRMED"
+      record_class: "NON_MERCHANDISE_FEE"
+      subtype: "GIFT_VOUCHER"
+      codes_observed: ["GIFT_0001_10", "GIFT_0001_20", "GIFT_0001_30", "GIFT_0001_40", "GIFT_0001_50", "GIFT_0001_60", "GIFT_0001_70", "GIFT_0001_80", "GIFT_0001_90"]
+      raw_case: "lowercase (gift_0001_*)"
+      dedup_rows: 100
+      evidence: "Dotcomgiftshop Gift Voucher £10..£90 (ex-VAT prices reflecting UK VAT changes); 0% Customer ID; 22 Price=0 rows incl. 556955 'to push order througha s stock was '."
+    - prefix: "TEST"
+      status: "CONFIRMED"
+      record_class: "NON_MERCHANDISE_FEE"
+      subtype: "TEST_PRODUCT"
+      codes_observed: ["TEST001", "TEST002"]
+      dedup_rows: 17
+      evidence: "Year 2009-2010 only; Description='This is a test product.' (16/17; 1 NULL-desc Price=0 row on 493294)."
+
+# Evaluated in Step 5 (after Step 4 non-C qty<0 INVENTORY_ADJUSTMENT check).
+# NEVER placed in confirmed merchandise allowlist; preserved & excluded from sales KPIs.
+unresolved_codes:
+  exact_codes:
+    - code: "PADS"
+      status: "UNRESOLVED"
+      default_record_class: "ANOMALOUS_RECORD"
+      subtype: "UNRESOLVED_PLACEHOLDER_ITEM"
+      dedup_rows: 19
+      evidence: "Description='PADS TO MATCH ALL CUSHIONS' (19); 100% Customer ID; 17 rows at placeholder Price=0.001, 1 at Price=0 (568158), 1 C-prefix cancel at Price=36.60 (C513477, Customer 14459). Cannot confirm standard unit-priced merchandise semantics."
+    - code: "SP1002"
+      status: "UNRESOLVED"
+      default_record_class: "ANOMALOUS_RECORD"
+      subtype: "UNRESOLVED_NONSTD_SKU"
+      dedup_rows: 3
+      evidence: "Two positive rows ('KID''S CHALKBOARD/EASEL', £2.95, customers 12748 & 17841) + one non-C Qty=-27, Price=0 write-off (530135 -> INVENTORY_ADJUSTMENT). Insufficient evidence/pattern anomaly to auto-whitelist."
+    - code: "C3"
+      status: "UNKNOWN"
+      default_record_class: "ANOMALOUS_RECORD"
+      subtype: "UNKNOWN_STOCKCODE"
+      dedup_rows: 1
+      evidence: "Invoice 518785, Qty=-4999, Price=0, Description=NULL, Customer ID=NULL. Routed to INVENTORY_ADJUSTMENT (INVENTORY_ADJ_UNKNOWN_CODE) by Step 4 with is_unknown_stockcode=true."
+    - code: "GIFT"
+      status: "UNKNOWN"
+      default_record_class: "ANOMALOUS_RECORD"
+      subtype: "UNKNOWN_STOCKCODE"
+      dedup_rows: 1
+      evidence: "Invoice 497107, Qty=-9, Price=0, Description=NULL, Customer ID=NULL. Routed to INVENTORY_ADJUSTMENT (INVENTORY_ADJ_UNKNOWN_CODE) by Step 4 with is_unknown_stockcode=true."
+
+  prefix_rules:
+    - prefix: "DCGS"
+      status: "UNRESOLVED"
+      default_record_class: "ANOMALOUS_RECORD"
+      subtype: "UNRESOLVED_LEGACY_CHANNEL_SKU"
+      distinct_codes_observed: 34
+      dedup_rows: 149
+      evidence: "0.0% Customer ID across all 34 codes; mixes apparent guest/dotcom retail items (DCGS0058, DCGS0076, DCGSSBOY, DCGSSGIRL) with Price=0 ebay/update/NULL write-offs (~1,118 GBP positive). Non-C Qty<0 rows hit Step 4 INVENTORY_ADJUSTMENT; remaining rows stay preserved & excluded from sales KPIs."
+
+# Evaluated only AFTER confirmed_accounting, confirmed_non_merchandise, Step 4, and unresolved_codes
+confirmed_merchandise_pattern:
+  status: "CONFIRMED"
+  regex: "^[0-9]{5}([A-Za-z]{1,2})?$"
+  observed_counts_after_overrides:
+    five_digit_approx: 3588
+    five_digit_1_2_alpha: 1480
+  note: "Codes matching this regex are eligible for VALID_SALE / CANCELLATION_RETURN / ZERO_PRICE_LINE / INVENTORY_ADJUSTMENT depending on Invoice prefix, Quantity, and Price. Do NOT exclude legitimate products whose descriptions happen to contain words like 'CARRIAGE CLOCK' or 'CARRIAGE LANTERN'."
+
+# Mandatory safe fallback for any previously unseen code
+unknown_stockcode_fallback:
+  status: "UNKNOWN"
+  default_record_class: "ANOMALOUS_RECORD"
+  subtype: "UNKNOWN_STOCKCODE"
+  include_in_merchandise_kpis: false
+  delete_row: false
+  emit_dq_alert: true
+  note: "Non-C negative-quantity rows using unseen codes land in INVENTORY_ADJUSTMENT with subtype=INVENTORY_ADJ_UNKNOWN_CODE and is_unknown_stockcode=true so they never enter sales KPIs or get dropped."
+
+# Documented exceptional invoices (forensic notes — do NOT override deterministic rules)
+documented_invoice_exceptions:
+  - invoice: "C496350"
+    sheet: "Year 2009-2010"
+    row_number: 76801
+    stock_code: "M"
+    quantity: 1
+    price: 373.57
+    customer_id: null
+    record_class: "ACCOUNTING_ADJUSTMENT"
+    subtype: "MANUAL_ENTRY_SIGN_ANOMALY"
+    flags: ["is_c_prefix_positive_qty"]
+    rationale: "Only C-prefix row in the entire workbook with Quantity >= 0. Flanked chronologically by normal sales 496349 (08:13) and 496351 (08:35). Kept out of CANCELLATION_RETURN."
+  - invoice: "C556445"
+    paired_context_invoice: "556444"
+    customer_id: "15098"
+    date: "2011-06-10"
+    stock_code: "M"
+    line_value: -38970.00
+    record_class: "ACCOUNTING_ADJUSTMENT"
+    subtype: "MANUAL_ADJUSTMENT"
+    flags: ["is_documented_clerical_reversal_note"]
+    rationale: "Customer 15098 timeline spans 17 min: 556444 entered 60x649.50 (+38,970.00) at 15:28, C556445 reversed -1x38,970.00 via StockCode=M at 15:31, and 556446 re-entered 1x649.50 at 15:33. Deterministic V1 rules keep C556445 in ACCOUNTING_ADJUSTMENT and 556444 in VALID_SALE (no heuristic return matching)."

@@ -1,0 +1,32 @@
+# Copy to ~/.dbt/profiles.yml (or set DBT_PROFILES_DIR to a local directory containing
+# a gitignored profiles.yml). NEVER commit real credentials into this repository.
+#
+# All values come from environment variables documented in the repository .env.example.
+# For local development without SSL, set DBT_POSTGRES_SSLMODE=prefer or disable.
+# For Neon PostgreSQL, set DBT_POSTGRES_SSLMODE=require.
+
+driftmedic:
+  target: "{{ env_var('DBT_TARGET', 'dev') }}"
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('DBT_POSTGRES_HOST') }}"
+      port: "{{ env_var('DBT_POSTGRES_PORT', '5432') | int }}"
+      dbname: "{{ env_var('DBT_POSTGRES_DB') }}"
+      user: "{{ env_var('DBT_POSTGRES_USER') }}"
+      password: "{{ env_var('DBT_POSTGRES_PASSWORD') }}"
+      schema: "{{ env_var('DBT_POSTGRES_SCHEMA', 'public') }}"
+      sslmode: "{{ env_var('DBT_POSTGRES_SSLMODE', 'prefer') }}"
+      threads: 4
+      connect_timeout: 15
+    ci:
+      type: postgres
+      host: "{{ env_var('DBT_POSTGRES_HOST') }}"
+      port: "{{ env_var('DBT_POSTGRES_PORT', '5432') | int }}"
+      dbname: "{{ env_var('DBT_POSTGRES_DB') }}"
+      user: "{{ env_var('DBT_POSTGRES_USER') }}"
+      password: "{{ env_var('DBT_POSTGRES_PASSWORD') }}"
+      schema: "{{ env_var('DBT_POSTGRES_SCHEMA', 'public') }}"
+      sslmode: "{{ env_var('DBT_POSTGRES_SSLMODE', 'require') }}"
+      threads: 4
+      connect_timeout: 15

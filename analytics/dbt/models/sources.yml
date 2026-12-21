@@ -1,0 +1,67 @@
+version: 2
+
+sources:
+  - name: raw_online_retail_ii
+    description: >
+      Immutable source-faithful UCI Online Retail II records loaded into PostgreSQL
+      from Phase 3 JSONL.GZ files (expected 1,067,371 rows across both worksheets for
+      batch online_retail_ii_raw_bcbe73b35f5b, including original duplicates, case and
+      whitespace quirks, and the 22,523-row December 2010 sheet overlap).
+    database: "{{ target.dbname }}"
+    schema: raw
+    tables:
+      - name: online_retail_ii
+        description: >
+          Raw Online Retail II table matching infrastructure/postgres/001_warehouse_schema.sql.
+          Note: loaded_at_utc is a warehouse load timestamp, NOT event-time freshness;
+          source freshness is intentionally omitted here and will be implemented via
+          simulated batch-replay metadata in a later phase.
+        columns:
+          - name: raw_record_id
+            description: Stable warehouse surrogate primary key (BIGINT GENERATED ALWAYS AS IDENTITY).
+            data_tests:
+              - not_null
+              - unique
+          - name: batch_id
+            description: Owning Phase 3 extraction batch identifier (FK to ops.ingestion_batch_files).
+            data_tests:
+              - not_null
+          - name: source_sheet
+            description: Exact source Excel worksheet name ('Year 2009-2010' or 'Year 2010-2011').
+            data_tests:
+              - not_null
+          - name: source_row_number
+            description: 1-indexed Excel worksheet row number (header = row 1; data >= 2).
+            data_tests:
+              - not_null
+          - name: invoice
+            description: Original Invoice identifier stored as TEXT preserving C/A prefixes; nullable in raw.
+          - name: stock_code
+            description: Original StockCode identifier stored as TEXT preserving case and whitespace; nullable in raw.
+          - name: description
+            description: Original Description text preserving whitespace, raw stringified ints, and NULLs.
+          - name: quantity
+            description: Original Quantity integer; no sign or zero rules enforced in raw.
+          - name: invoice_date
+            description: Original InvoiceDate naive TIMESTAMP WITHOUT TIME ZONE (no timezone in source).
+          - name: price
+            description: Original unit Price in GBP as exact NUMERIC(14,3) preserving 0.001 values; nullable in raw.
+          - name: customer_id
+            description: Original Customer ID stored as 5-digit TEXT identifier (never float); preserves NULLs.
+          - name: country
+            description: Original Country label stored verbatim; nullable in raw.
+          - name: loaded_at_utc
+            description: UTC TIMESTAMPTZ when the row was inserted into PostgreSQL (NOT source event time).
+            data_tests:
+              - not_null
+
+  - name: ops_metadata
+    description: >
+      Operational ingestion batch and file-level provenance metadata tables in the ops schema.
+    database: "{{ target.dbname }}"
+    schema: ops
+    tables:
+      - name: ingestion_batches
+        description: One row per verified Phase 3 extraction batch and PostgreSQL load status.
+      - name: ingestion_batch_files
+        description: Per-worksheet file provenance and reconciliation status for each batch.

@@ -1,0 +1,120 @@
+version: 2
+
+seeds:
+  - name: stockcode_classification_rules
+    description: >
+      Deterministic rule table generated from analytics/config/stockcode_classification.yaml
+      via analytics/dbt/generate_classification_seeds.py. Do NOT edit manually.
+    columns:
+      - name: rule_id
+        description: Deterministic unique rule identifier.
+        data_tests:
+          - not_null
+          - unique
+      - name: match_type
+        description: Exact code match or exact string prefix match (via STARTS_WITH, no LIKE wildcards).
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['EXACT', 'PREFIX']
+      - name: match_value
+        description: Normalized uppercase match token (stored as TEXT so '23444' and '22016' are never coerced to integers).
+        data_tests:
+          - not_null
+      - name: rule_group
+        description: Precedence group matching Section 6 of docs/dataset_contract.md.
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['CONFIRMED_ACCOUNTING', 'CONFIRMED_NON_MERCHANDISE', 'UNRESOLVED_CODE']
+      - name: rule_priority
+        description: Evaluation priority (20=accounting, 30=non-merchandise, 50=unresolved).
+        data_tests:
+          - not_null
+      - name: status
+        description: Evidence confidence status from YAML configuration.
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['CONFIRMED', 'UNRESOLVED', 'UNKNOWN']
+      - name: record_class
+        description: Top-level record class (one of the 7 approved classes).
+        data_tests:
+          - not_null
+          - accepted_values:
+              values:
+                - 'VALID_SALE'
+                - 'CANCELLATION_RETURN'
+                - 'NON_MERCHANDISE_FEE'
+                - 'ACCOUNTING_ADJUSTMENT'
+                - 'INVENTORY_ADJUSTMENT'
+                - 'ZERO_PRICE_LINE'
+                - 'ANOMALOUS_RECORD'
+      - name: subtype
+        description: Explanatory subtype preserved separately from the 7 top-level classes.
+        data_tests:
+          - not_null
+
+  - name: stockcode_invoice_exceptions
+    description: >
+      Documented forensic invoice exception flags generated from analytics/config/stockcode_classification.yaml.
+      Informational audit annotations only — does NOT override deterministic classification rules.
+    columns:
+      - name: invoice
+        description: Normalized exception invoice identifier.
+        data_tests:
+          - not_null
+          - unique
+      - name: flag_name
+        description: Boolean flag name attached in stg_online_retail_ii.
+        data_tests:
+          - not_null
+      - name: record_class
+        description: Expected top-level class under deterministic rules.
+        data_tests:
+          - not_null
+          - accepted_values:
+              values:
+                - 'VALID_SALE'
+                - 'CANCELLATION_RETURN'
+                - 'NON_MERCHANDISE_FEE'
+                - 'ACCOUNTING_ADJUSTMENT'
+                - 'INVENTORY_ADJUSTMENT'
+                - 'ZERO_PRICE_LINE'
+                - 'ANOMALOUS_RECORD'
+
+  - name: stockcode_classification_meta
+    description: >
+      YAML metadata and SHA-256 checksum generated alongside the classification rules
+      for drift detection and regex lookup inside stg_online_retail_ii.
+    columns:
+      - name: meta_key
+        description: Metadata key name.
+        data_tests:
+          - not_null
+          - unique
+      - name: meta_value
+        description: Metadata string value.
+        data_tests:
+          - not_null
+
+  - name: trading_calendar_exceptions
+    description: >
+      Explicit calendar exception dates (special trading Saturday 2009-12-05,
+      partial boundary day 2011-12-09, 17 confirmed England & Wales statutory
+      bank holidays, and 14 inferred holiday/shutdown closures) from
+      docs/dataset_contract.md Section 9.
+    columns:
+      - name: date_day
+        description: Calendar exception date (primary key).
+        data_tests:
+          - not_null
+          - unique
+      - name: closure_status
+        description: Authoritative calendar day status.
+        data_tests:
+          - not_null
+      - name: closure_verification
+        description: Verification provenance for the exception date.
+        data_tests:
+          - not_null
