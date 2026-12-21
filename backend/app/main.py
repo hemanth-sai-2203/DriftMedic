@@ -42,7 +42,7 @@ def create_app() -> FastAPI:
             allow_origins=list(settings.cors_allowed_origins),
             allow_credentials=False,
             allow_methods=["GET", "POST", "PATCH"],
-            allow_headers=["Content-Type", "Authorization"],
+            allow_headers=["Content-Type", "Authorization", "X-Correlation-ID"],
         )
     app.include_router(health_router)
     app.include_router(api_router, prefix=settings.api_prefix)
