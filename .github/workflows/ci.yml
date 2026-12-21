@@ -59,7 +59,11 @@ jobs:
       - name: Compile check
         run: python -m compileall -q analytics backend
       - name: Run Alembic migrations on ephemeral PostgreSQL
-        run: alembic -c backend/alembic.ini upgrade head
+        run: |
+          alembic -c backend/alembic.ini history
+          alembic -c backend/alembic.ini upgrade head
+          alembic -c backend/alembic.ini current
+          alembic -c backend/alembic.ini upgrade head
       - name: Run offline test suites (Phases 13-18 + Backend)
         run: |
           python -m pytest \
