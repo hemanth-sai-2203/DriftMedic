@@ -1,0 +1,831 @@
+# DriftMedic — Phase 9 Canonical Fault & Control Scenario Ground-Truth Catalogue
+# Authoritative Phase 9 closeout specification. Actual fault injection occurs ONLY in
+# isolated disposable child branches or isolated file copies in Phase 10+.
+# Approved source SHA-256: bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980
+
+version: "1.0.0"
+phase: "Phase 9 — Fault Scenario Design and Ground Truth"
+target_dataset: "UCI Online Retail II (driftmedic_dev)"
+approved_workbook_sha256: "bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980"
+
+reference_trading_day:
+  date_day: "2011-10-12"
+  day_name: "Wednesday"
+  closure_status: "EXPECTED_TRADING_DAY"
+  is_full_day_comparable: true
+  source_staged_record_count: 2179
+  valid_sale_line_count: 1995
+  valid_sale_2dec_line_count: 1995
+  invoice_count: 86
+  gross_quantity_sold: 17590
+  returned_quantity: 1592
+  gross_merchandise_sales_gbp: "30762.880"
+  net_merchandise_sales_gbp: "28056.450"
+  average_invoice_value_gbp: "357.707907"
+  average_selling_price_gbp: "1.748885"
+
+dq_metric_groups:
+  - group_number: 1
+    group_id: "GROUP_1_COLUMN_NULL_RATES"
+    name: "Column NULL rates"
+    measurement_status: "MEASURED"
+  - group_number: 2
+    group_id: "GROUP_2_EXACT_AND_OVERLAP_DUPLICATES"
+    name: "Exact and overlap duplicate rate"
+    measurement_status: "MEASURED"
+  - group_number: 3
+    group_id: "GROUP_3_REPEATED_INVOICE_STOCKCODE"
+    name: "Repeated (Invoice, StockCode) rate"
+    measurement_status: "MEASURED"
+  - group_number: 4
+    group_id: "GROUP_4_INVALID_QUANTITY"
+    name: "Invalid quantity rate"
+    measurement_status: "MEASURED"
+  - group_number: 5
+    group_id: "GROUP_5_INVALID_PRICE"
+    name: "Invalid price rate"
+    measurement_status: "MEASURED"
+  - group_number: 6
+    group_id: "GROUP_6_INVALID_DATE_AND_ID_FORMATS"
+    name: "Invalid date and identifier formats"
+    measurement_status: "MEASURED"
+  - group_number: 7
+    group_id: "GROUP_7_SCHEMA_AND_INVOICE_CONSISTENCY"
+    name: "Schema and invoice consistency"
+    measurement_status: "MEASURED"
+  - group_number: 8
+    group_id: "GROUP_8_VOLUME_AND_MISSING_BATCH"
+    name: "Raw and deduplicated volume plus missing batch"
+    measurement_status: "MEASURED"
+  - group_number: 9
+    group_id: "GROUP_9_SIMULATED_FRESHNESS"
+    name: "Simulated event and ingestion freshness"
+    measurement_status: "DEFERRED"
+
+simulated_replay_metadata_contract:
+  description: "Required metadata contract for Phase 10+ batch-replay and F14 freshness monitoring; static archive has no historical ingestion timestamps."
+  required_fields:
+    - { name: "replay_batch_id", type: "TEXT", meaning: "Unique simulated replay batch identifier" }
+    - { name: "event_window_start_utc", type: "TIMESTAMP WITHOUT TIME ZONE", meaning: "Start of simulated source event window" }
+    - { name: "event_window_end_utc", type: "TIMESTAMP WITHOUT TIME ZONE", meaning: "End of simulated source event window" }
+    - { name: "expected_arrival_utc", type: "TIMESTAMPTZ", meaning: "Scheduled SLA deadline for batch arrival" }
+    - { name: "simulated_ingested_at_utc", type: "TIMESTAMPTZ", meaning: "Simulated ingestion completion timestamp (kept distinct from historical invoice_date and warehouse loaded_at_utc)" }
+    - { name: "batch_delivery_status", type: "TEXT", meaning: "ON_TIME | DELAYED | MISSING" }
+    - { name: "sla_threshold_hours", type: "NUMERIC(10, 2)", meaning: "Maximum allowed arrival delay in hours (4.00h for F14)" }
+    - { name: "ingestion_delay_hours", type: "NUMERIC(10, 2)", meaning: "GREATEST(0, EXTRACT(EPOCH FROM (simulated_ingested_at_utc - expected_arrival_utc)) / 3600.0)" }
+    - { name: "event_to_ingestion_lag_hours", type: "NUMERIC(10, 2)", meaning: "Simulated lag between max event timestamp and simulated_ingested_at_utc" }
+
+scenarios:
+  # ===========================================================================
+  # FOURTEEN FAULT SCENARIOS (F01-F14)
+  # ===========================================================================
+
+  - scenario_id: "F01"
+    scenario_name: "Missing expected source batch"
+    scenario_type: "FAULT"
+    fault_family: "Ingestion and volume"
+    injection_layer: "ingestion"
+    target_component: "ops.ingestion_batches, ops.ingestion_batch_files, raw.online_retail_ii, marts.fct_daily_retail_kpis"
+    injection_mechanism: "During isolated Phase 10 replay on a disposable Neon child branch, omit the source batch slice and ops batch/file registration for expected trading day 2011-10-12."
+    selection_strategy:
+      selection_mode: "FULL_SLICE"
+      source_relation: "raw.online_retail_ii (Year 2010-2011)"
+      filter_conditions: "source_sheet = 'Year 2010-2011' AND invoice_date >= timestamp '2011-10-12 00:00:00' AND invoice_date < timestamp '2011-10-13 00:00:00'"
+      ordering_key: "N/A — entire daily slice omitted"
+      expected_selected_count: 2179
+      tie_breaker: "N/A — full trading-day slice"
+      eligibility_and_safety_constraints: "Target date 2011-10-12 must be EXPECTED_TRADING_DAY (is_expected_trading_day = true, is_full_day_comparable = true)."
+    ground_truth_label: "MISSING_SOURCE_BATCH"
+    expected_root_cause: "Expected daily source batch delivery for trading day 2011-10-12 did not arrive; the date is an EXPECTED_TRADING_DAY, not a calendar closure."
+    expected_evidence:
+      - "marts.fct_daily_retail_kpis reports day_activity_status = 'MISSING_BATCH' and source_staged_record_count = 0 for 2011-10-12 while dim_trading_calendar.is_expected_trading_day = true."
+      - "No ops.ingestion_batches or ops.ingestion_batch_files entry exists covering the 2011-10-12 replay window."
+      - "Group 8 missing_expected_trading_days_count rises from 0 to 1."
+    expected_metrics:
+      - { group: "GROUP_8_VOLUME_AND_MISSING_BATCH", metric: "missing_expected_trading_days_count", direction: "INCREASE (0 -> 1)" }
+      - { group: "GROUP_8_VOLUME_AND_MISSING_BATCH", metric: "raw_total_row_count", direction: "DECREASE (-2,179)" }
+      - { group: "GROUP_8_VOLUME_AND_MISSING_BATCH", metric: "canonical_staging_row_count", direction: "DECREASE (-2,179)" }
+      - { group: "GROUP_9_SIMULATED_FRESHNESS", metric: "batch_delivery_status", direction: "MISSING (under replay)" }
+    unaffected_metrics:
+      - "Group 7 raw_schema_valid_column_count (13/13)"
+      - "StockCode classification rules and non-target dates"
+    expected_business_impact: "2011-10-12 KPIs remain NULL (never fabricated as 0), hiding £30,762.880 gross sales, £28,056.450 net sales, 86 invoices, 1,995 lines, and 17,590 units."
+    expected_diagnosis: "Missing upstream source batch delivery on expected trading day 2011-10-12 (not a weekend or bank holiday)."
+    expected_safe_remediation: "Initiate a controlled idempotent batch retry or escalate upstream delivery; never fabricate zero-valued KPIs or synthetic rows."
+    remediation_mode: "RETRY_OR_REPLAY"
+    severity: "HIGH"
+    reproducibility: "Deterministic daily date-window omission on 2011-10-12 yielding identically 2,179 omitted canonical rows across repeated runs."
+    validation_oracle: "fct_daily_retail_kpis(date_day='2011-10-12').day_activity_status = 'MISSING_BATCH' AND missing_expected_trading_days_count = 1 AND all 8 KPIs ARE NULL."
+    isolation_requirement:
+      isolated_branch_or_copy_only: true
+      mutates_production_or_clean_dev: false
+      execution_target: "Disposable Neon child branch branched from dev; never driftmedic_dev or production."
+    confidence_criteria: "HIGH when dim_trading_calendar.is_expected_trading_day = true AND source_staged_record_count = 0 AND ops batch metadata for that window is absent."
+
+  - scenario_id: "F02"
+    scenario_name: "Partial or truncated source file"
+    scenario_type: "FAULT"
+    fault_family: "Ingestion integrity"
+    injection_layer: "ingestion"
+    target_component: "data/processed/raw/online_retail_ii/year_2010_2011.jsonl.gz (isolated copy) & analytics/load_online_retail_ii.py"
+    injection_mechanism: "Create an isolated temporary copy of year_2010_2011.jsonl.gz truncated deterministically after line 250,000 (retaining 250,000 of 541,910 rows) while retaining manifest.json declaring expected_rows = 541,910 and original output_sha256."
+    selection_strategy:
+      selection_mode: "DETERMINISTIC_SUBSET"
+      source_relation: "data/processed/raw/online_retail_ii/year_2010_2011.jsonl.gz (isolated temp copy)"
+      filter_conditions: "Retain lines with 1-indexed JSONL position <= 250000 (equivalent to _source_row_number <= 250001)."
+      ordering_key: "_source_row_number ASC"
+      expected_selected_count: 250000
+      tie_breaker: "_source_row_number ASC (strictly sequential file line order)"
+      eligibility_and_safety_constraints: "Must operate exclusively on a temporary copied JSONL.GZ file; Phase 3 canonical files and manifest remain immutable."
+    ground_truth_label: "TRUNCATED_SOURCE_FILE"
+    expected_root_cause: "Source extraction or file transfer terminated prematurely after 250,000 lines, failing manifest byte-size, SHA-256, and row-count reconciliation."
+    expected_evidence:
+      - "Computed SHA-256 and byte size of truncated file disagree with manifest.json."
+      - "Actual parsed row count (250,000) disagrees with manifest expected_rows (541,910), delta = -291,910."
+      - "Bulk loader rejects batch prior to committing rows to raw.online_retail_ii."
+    expected_metrics:
+      - { group: "GROUP_8_VOLUME_AND_MISSING_BATCH", metric: "ops_valid_batch_file_count", direction: "DECREASE (2 -> 1 or load aborted)" }
+      - { group: "GROUP_8_VOLUME_AND_MISSING_BATCH", metric: "raw_total_row_count", direction: "REJECTED_PRE_COMMIT (-291,910 if bypassed)" }
+    unaffected_metrics:
+      - "Committed raw.online_retail_ii in clean baseline when pre-load gate blocks commit"
+      - "StockCode classification rules and DDL schema"
+    expected_business_impact: "New data delivery halts cleanly before corrupting warehouse marts; if bypassed, ~54% of Year 2010-2011 revenue disappears."
+    expected_diagnosis: "Truncated source file detected via SHA-256 checksum and expected row-count mismatch."
+    expected_safe_remediation: "Reject the incomplete batch atomically, mark load_status = 'FAILED', and trigger clean source re-extraction/replay; never silently load partial rows."
+    remediation_mode: "RETRY_OR_REPLAY"
+    severity: "CRITICAL"
+    reproducibility: "Deterministic prefix truncation at line 250,000 of the copied Year 2010-2011 JSONL.GZ file."
+    validation_oracle: "analytics/load_online_retail_ii.py exits non-zero on checksum/count mismatch with 0 partial rows committed."
+    isolation_requirement:
+      isolated_branch_or_copy_only: true
+      mutates_production_or_clean_dev: false
+      execution_target: "Isolated temp file directory + disposable Neon child branch; never Phase 3 raw landing files."
+    confidence_criteria: "HIGH when actual file SHA-256 or parsed line count differs from manifest.json expected values."
+
+  - scenario_id: "F03"
+    scenario_name: "Duplicate batch replay with a new batch identity"
+    scenario_type: "FAULT"
+    fault_family: "Ingestion idempotency"
+    injection_layer: "ingestion"
+    target_component: "ops.ingestion_batches, ops.ingestion_batch_files, raw.online_retail_ii, staging.stg_online_retail_ii__source_audit"
+    injection_mechanism: "On a disposable Neon child branch, register a second batch_id = 'online_retail_ii_replay_dup_f03' sharing source_sha256 and re-insert the 2011-10-12 Year 2010-2011 rows into raw.online_retail_ii."
+    selection_strategy:
+      selection_mode: "FULL_SLICE"
+      source_relation: "raw.online_retail_ii (Year 2010-2011)"
+      filter_conditions: "source_sheet = 'Year 2010-2011' AND invoice_date >= timestamp '2011-10-12 00:00:00' AND invoice_date < timestamp '2011-10-13 00:00:00'"
+      ordering_key: "source_row_number ASC, raw_record_id ASC"
+      expected_selected_count: 2179
+      tie_breaker: "raw_record_id ASC"
+      eligibility_and_safety_constraints: "Preserves original 8 source column values verbatim so stg_online_retail_ii__source_audit detects exact cross-batch duplication."
+    ground_truth_label: "DUPLICATE_BATCH_REPLAY"
+    expected_root_cause: "Missing cross-batch idempotency guard allowed identical source records to be ingested again under a distinct batch_id."
+    expected_evidence:
+      - "Two distinct batch_id records in ops.ingestion_batches share the same source_sha256."
+      - "Group 8 raw_total_row_count increases by the replayed slice while Group 2 exact_duplicates_removed_after_authority_count rises by the identical delta."
+      - "stg_online_retail_ii__source_audit flags all replayed rows with is_exact_duplicate = true."
+    expected_metrics:
+      - { group: "GROUP_2_EXACT_AND_OVERLAP_DUPLICATES", metric: "exact_duplicates_removed_after_authority_count", direction: "INCREASE (+replayed rows)" }
+      - { group: "GROUP_8_VOLUME_AND_MISSING_BATCH", metric: "ops_expected_batch_present_count", direction: "EXTRA_BATCH (>1 total batches)" }
+      - { group: "GROUP_8_VOLUME_AND_MISSING_BATCH", metric: "raw_total_row_count", direction: "INCREASE (+replayed rows)" }
+    unaffected_metrics:
+      - "Canonical staging row count (1,033,036) and marts.fct_daily_retail_kpis (shielded by exact 8-column dedup)"
+      - "Group 3 repeated (invoice, stock_code) counts in canonical staging"
+    expected_business_impact: "Raw table bloats and batch audit fails; downstream marts remain protected only while exact 8-column staging dedup is intact."
+    expected_diagnosis: "Cross-batch duplicate ingestion of previously loaded content under a new batch_id (distinct from legitimate repeated transaction lines)."
+    expected_safe_remediation: "Quarantine/roll back the duplicate batch_id via provenance and patch loader idempotency to enforce source_sha256/window checks; never indiscriminately delete transaction lines."
+    remediation_mode: "PATCH_CANDIDATE"
+    severity: "MEDIUM"
+    reproducibility: "Deterministic re-insertion of 2011-10-12 slice under batch_id 'online_retail_ii_replay_dup_f03'."
+    validation_oracle: "COUNT(DISTINCT batch_id) > 1 with shared source_sha256 AND exact_duplicates_removed_after_authority_count increases by exact replayed row count while canonical total stays 1,033,036."
+    isolation_requirement:
+      isolated_branch_or_copy_only: true
+      mutates_production_or_clean_dev: false
+      execution_target: "Disposable Neon child branch branched from dev; never driftmedic_dev or production."
+    confidence_criteria: "HIGH when ops.ingestion_batches contains duplicate source_sha256 across batch_id values AND 100% of new rows register is_exact_duplicate = true."
+
+  - scenario_id: "F04"
+    scenario_name: "Breaking schema drift"
+    scenario_type: "FAULT"
+    fault_family: "Schema contract"
+    injection_layer: "source"
+    target_component: "analytics/ingest_online_retail_ii.py, raw.online_retail_ii, analytics/dbt/models/sources.yml"
+    injection_mechanism: "Construct isolated Phase 10 schema-drift fixtures implementing both mutations: Variant A renames column header 'InvoiceDate' -> 'Invoice_Date'; Variant B drops column 'Price' entirely."
+    selection_strategy:
+      selection_mode: "SCHEMA_LEVEL"
+      source_relation: "Isolated workbook/JSONL test fixture matching 8-column header contract"
+      filter_conditions: "100% of rows in isolated drifted test fixture (schema/header mutation)"
+      ordering_key: "N/A — schema-level header mutation"
+      expected_selected_count: "ALL_ROWS_IN_FIXTURE"
+      tie_breaker: "N/A — schema metadata applies to full fixture"
+      eligibility_and_safety_constraints: "Must run on tiny synthetic/copied test fixture; original workbook data/raw/online_retail_II.xlsx must never be altered."
+    ground_truth_label: "BREAKING_SCHEMA_DRIFT"
+    expected_root_cause: "Upstream source schema broke the approved 8-column source / 13-column raw DDL contract via column rename (InvoiceDate -> Invoice_Date) or column removal (Price)."
+    expected_evidence:
+      - "Variant A (InvoiceDate -> Invoice_Date): analytics/ingest_online_retail_ii.py fails header validation with missing 'InvoiceDate' and unexpected 'Invoice_Date'; if materialized into a drifted raw table, dbt fails referencing invoice_date and Group 7 raw_schema_valid_column_count drops 13 -> 12."
+      - "Variant B (dropped Price): analytics/ingest_online_retail_ii.py fails column-count/header validation citing missing 'Price'; dbt compilation/execution fails on undefined price column and Group 7 raw_schema_valid_column_count drops 13 -> 12."
+    expected_metrics:
+      - { group: "GROUP_7_SCHEMA_AND_INVOICE_CONSISTENCY", metric: "raw_schema_valid_column_count", direction: "DECREASE (13 -> 12)" }
+      - { group: "GROUP_8_VOLUME_AND_MISSING_BATCH", metric: "ops_valid_batch_file_count", direction: "DECREASE / FAIL" }
+    unaffected_metrics:
+      - "Previously committed clean historical snapshots"
+    expected_business_impact: "Pipeline halts; downstream staging, marts, and daily KPIs cannot refresh until schema alignment is confirmed."
+    expected_diagnosis: "Breaking upstream source schema drift (Variant A: InvoiceDate renamed to Invoice_Date; Variant B: Price column dropped)."
+    expected_safe_remediation: "Halt ingestion and dbt execution immediately and escalate for explicit upstream source-contract confirmation; never automatically guess or alias replacement columns."
+    remediation_mode: "ESCALATE_UPSTREAM"
+    severity: "CRITICAL"
+    reproducibility: "Deterministic header mutation in isolated Phase 10 fixtures for both Variant A and Variant B."
+    validation_oracle: "Variant A and Variant B both fail header validation (header_validation_passed = false) and/or reduce raw_schema_valid_column_count from 13 to 12."
+    isolation_requirement:
+      isolated_branch_or_copy_only: true
+      mutates_production_or_clean_dev: false
+      execution_target: "Isolated temp fixture + disposable Neon child branch; original workbook and clean dev untouched."
+    confidence_criteria: "HIGH when ingestion header validation fails or information_schema.columns disagrees with the 13-column Phase 4 DDL contract."
+
+  - scenario_id: "F05"
+    scenario_name: "Numeric type drift"
+    scenario_type: "FAULT"
+    fault_family: "Schema and type validity"
+    injection_layer: "source"
+    target_component: "analytics/load_online_retail_ii.py, raw.online_retail_ii"
+    injection_mechanism: "In an isolated Phase 10 test fixture for 2011-10-12, inject both numeric-field anomalies deterministically: rows 1-25 receive Price = 'TBD' (non-numeric text in NUMERIC(14,3)) and rows 26-50 receive Quantity = '1.5' (fractional decimal in INTEGER)."
+    selection_strategy:
+      selection_mode: "DETERMINISTIC_SUBSET"
+      source_relation: "staging.stg_online_retail_ii / raw.online_retail_ii (2011-10-12 slice)"
+      filter_conditions: "event_date = date '2011-10-12' AND record_class = 'VALID_SALE'"
+      ordering_key: "source_sheet ASC, source_row_number ASC, raw_record_id ASC"
+      expected_selected_count: 50
+      tie_breaker: "raw_record_id ASC (rows 1-25 Price='TBD'; rows 26-50 Quantity='1.5')"
+      eligibility_and_safety_constraints: "Isolated copy only; never coerce 'TBD' to 0 or truncate '1.5' to integer."
+    ground_truth_label: "NUMERIC_TYPE_DRIFT"
+    expected_root_cause: "Upstream serialization defect emitted non-numeric string 'TBD' into Price (NUMERIC(14,3)) and fractional decimal '1.5' into Quantity (INTEGER)."
+    expected_evidence:
+      - "Anomaly 1 (Price = 'TBD' on rows 1-25): PostgreSQL COPY / type validator raises invalid input syntax for type numeric ('TBD') and pre-load/quarantine check flags 25 price parse errors."
+      - "Anomaly 2 (Quantity = '1.5' on rows 26-50): PostgreSQL COPY / integer cast raises invalid input syntax for type integer ('1.5') and Group 4 raw_quantity_non_integral_count = 25 in text quarantine."
+    expected_metrics:
+      - { group: "GROUP_4_INVALID_QUANTITY", metric: "raw_quantity_non_integral_count", direction: "INCREASE (0 -> 25 in quarantine)" }
+      - { group: "GROUP_5_INVALID_PRICE", metric: "raw_price_parse_error_count", direction: "INCREASE (0 -> 25) / load failure" }
+    unaffected_metrics:
+      - "All rows outside the 50 mutated 2011-10-12 test records"
+    expected_business_impact: "Batch load rejects or quarantines malformed rows; affected 50 lines cannot enter VALID_SALE KPIs until corrected upstream."
+    expected_diagnosis: "Upstream numeric serialization drift affecting both Price ('TBD') and Quantity ('1.5')."
+    expected_safe_remediation: "Reject or quarantine all 50 malformed rows with exact source provenance and escalate upstream serialization fix; never silently coerce to 0 or truncate decimals."
+    remediation_mode: "ESCALATE_UPSTREAM"
+    severity: "HIGH"
+    reproducibility: "Deterministic selection of first 50 VALID_SALE rows on 2011-10-12 (25 Price + 25 Quantity mutations)."
+    validation_oracle: "Loader raises DataError on COPY OR quarantine reports 25 numeric Price parse failures and 25 non-integral Quantity failures with 0 silent coercions."
+    isolation_requirement:
+      isolated_branch_or_copy_only: true
+      mutates_production_or_clean_dev: false
+      execution_target: "Isolated temp fixture + disposable Neon child branch; never driftmedic_dev or production."
+    confidence_criteria: "HIGH when COPY fails with type-cast DataError or text-quarantine regex catches non-numeric/non-integral values."
+
+  - scenario_id: "F06"
+    scenario_name: "Customer ID completeness regression"
+    scenario_type: "FAULT"
+    fault_family: "Completeness"
+    injection_layer: "raw"
+    target_component: "raw.online_retail_ii, staging.stg_online_retail_ii"
+    injection_mechanism: "On a disposable Neon child branch, set customer_id = NULL on a deterministic 1,000-row subset of previously non-NULL VALID_SALE rows."
+    selection_strategy:
+      selection_mode: "DETERMINISTIC_SUBSET"
+      source_relation: "staging.stg_online_retail_ii joined back to raw.online_retail_ii via raw_record_id"
+      filter_conditions: "record_class = 'VALID_SALE' AND customer_id IS NOT NULL AND event_date = date '2011-10-12'"
+      ordering_key: "source_sheet ASC, source_row_number ASC, raw_record_id ASC"
+      expected_selected_count: 1000
+      tie_breaker: "raw_record_id ASC (selected from 2011-10-12's non-NULL VALID_SALE lines; fallback extends to 2011-10-13+ if <1,000 on 2011-10-12)"
+      eligibility_and_safety_constraints: "Only mutates customer_id on previously non-NULL VALID_SALE rows; all other 7 raw source fields stay intact."
+    ground_truth_label: "CUSTOMER_ID_COMPLETENESS_REGRESSION"
+    expected_root_cause: "Upstream customer-attribution lookup dropped 1,000 valid 5-digit customer_id values, turning them into SQL NULL."
+    expected_evidence:
+      - "Group 1 raw_customer_id_null_count increases by +1,000 (243,007 -> 244,007) and canonical_customer_id_null_count by +1,000 (235,151 -> 236,151)."
+      - "Group 6 raw_customer_id_valid_5_digit_count decreases by -1,000 (824,364 -> 823,364)."
+      - "Daily Customer ID NULL rate spikes sharply above its causal rolling baseline on affected date(s)."
+    expected_metrics:
+      - { group: "GROUP_1_COLUMN_NULL_RATES", metric: "raw_customer_id_null_count", direction: "INCREASE (+1,000)" }
+      - { group: "GROUP_1_COLUMN_NULL_RATES", metric: "canonical_customer_id_null_count", direction: "INCREASE (+1,000)" }
+      - { group: "GROUP_6_INVALID_DATE_AND_ID_FORMATS", metric: "raw_customer_id_valid_5_digit_count", direction: "DECREASE (-1,000)" }
+    unaffected_metrics:
+      - "All 8 daily business KPIs in marts.fct_daily_retail_kpis (gross sales, net sales, invoice count, line count, quantity, returns, AIV, ASP)"
+      - "Group 2 duplicate counts and Group 8 row counts"
+    expected_business_impact: "Zero impact on merchandise revenue, invoice counts, or quantities; customer-level attribution and cohort reporting degrade."
+    expected_diagnosis: "Targeted upstream Customer ID completeness regression affecting 1,000 valid sales without altering sales volume or revenue."
+    expected_safe_remediation: "Escalate and investigate upstream customer-mapping pipeline; never fill missing Customer IDs with fabricated identifiers."
+    remediation_mode: "ESCALATE_UPSTREAM"
+    severity: "MEDIUM"
+    reproducibility: "Deterministic 1,000-row selection ordered by (source_sheet, source_row_number, raw_record_id)."
+    validation_oracle: "raw_customer_id_null_count = 244,007 AND canonical_customer_id_null_count = 236,151 AND marts.fct_daily_retail_kpis totals remain unchanged."
+    isolation_requirement:
+      isolated_branch_or_copy_only: true
+      mutates_production_or_clean_dev: false
+      execution_target: "Disposable Neon child branch branched from dev; never driftmedic_dev or production."
+    confidence_criteria: "HIGH when Customer ID NULL rate exceeds causal rolling threshold while revenue/line counts remain stable."
+
+  - scenario_id: "F07"
+    scenario_name: "Unknown StockCode leakage into merchandise sales"
+    scenario_type: "FAULT"
+    fault_family: "Classification and semantic validity"
+    injection_layer: "staging"
+    target_component: "analytics/dbt/models/staging/stg_online_retail_ii.sql, staging.stg_online_retail_ii"
+    injection_mechanism: "On a disposable Neon child branch, inject 10 synthetic rows on 2011-10-12 with unrecognised StockCode 'Z999_UNKN' (Quantity = 5, Price = 10.000, numeric 6-digit Invoice) AND weaken Step 5 in stg_online_retail_ii.sql so UNKNOWN codes fall through to VALID_SALE instead of ANOMALOUS_RECORD."
+    selection_strategy:
+      selection_mode: "DETERMINISTIC_SUBSET"
+      source_relation: "Synthetic injection into raw.online_retail_ii (test branch) + staging classification rule mutation"
+      filter_conditions: "10 synthetic rows appended for 2011-10-12 with stock_code = 'Z999_UNKN', quantity = 5, price = 10.000"
+      ordering_key: "source_row_number ASC (900001..900010)"
+      expected_selected_count: 10
+      tie_breaker: "source_row_number ASC"
+      eligibility_and_safety_constraints: "Must never modify analytics/config/stockcode_classification.yaml on clean dev; classification mutation is branch-scoped."
+    ground_truth_label: "UNKNOWN_STOCKCODE_LEAKAGE"
+    expected_root_cause: "An unseen non-merchandise StockCode ('Z999_UNKN') leaked into VALID_SALE because staging Step 5 quarantine for UNKNOWN codes was bypassed."
+    expected_evidence:
+      - "Group 6 canonical_unknown_stockcode_distinct_count increases from 2 to 3 ('C3', 'GIFT', 'Z999_UNKN')."
+      - "Group 6 invariant leaked_unknown_unresolved triggers with 10 UNKNOWN rows classified as VALID_SALE."
+      - "2011-10-12 VALID_SALE count inflates by +10 lines, +50 units, and +£500.000."
+    expected_metrics:
+      - { group: "GROUP_6_INVALID_DATE_AND_ID_FORMATS", metric: "canonical_unknown_stockcode_distinct_count", direction: "INCREASE (2 -> 3)" }
+      - { group: "GROUP_6_INVALID_DATE_AND_ID_FORMATS", metric: "canonical_unknown_stockcode_row_count", direction: "INCREASE (+10)" }
+      - { group: "GROUP_6_INVALID_DATE_AND_ID_FORMATS", metric: "leaked_unknown_unresolved", direction: "INCREASE (0 -> 10)" }
+    unaffected_metrics:
+      - "Group 7 invoice consistency (0 violations)"
+      - "Group 4 zero/negative quantity invariants"
+    expected_business_impact: "2011-10-12 gross_merchandise_sales and net_merchandise_sales inflate by +£500.000, gross_quantity_sold by +50, transaction_line_count by +10."
+    expected_diagnosis: "Unapproved StockCode 'Z999_UNKN' leaked into VALID_SALE due to missing UNKNOWN-code quarantine in stg_online_retail_ii.sql."
+    expected_safe_remediation: "Patch stg_online_retail_ii.sql to restore Step 5 quarantine (stockcode_status IN ('UNKNOWN', 'UNRESOLVED') -> ANOMALOUS_RECORD); never auto-allowlist unseen StockCodes."
+    remediation_mode: "PATCH_CANDIDATE"
+    severity: "HIGH"
+    reproducibility: "Deterministic 10-row injection (rows 900001..900010) + Step 5 bypass yields exact +£500.000 revenue inflation."
+    validation_oracle: "COUNT(*) FILTER (WHERE stockcode_status = 'UNKNOWN' AND record_class = 'VALID_SALE') = 10 AND 2011-10-12 gross_merchandise_sales = 31262.880."
+    isolation_requirement:
+      isolated_branch_or_copy_only: true
+      mutates_production_or_clean_dev: false
+      execution_target: "Disposable Neon child branch + temporary dbt test branch; never clean dev or stockcode_classification.yaml."
+    confidence_criteria: "HIGH when stockcode_status IN ('UNKNOWN', 'UNRESOLVED') co-occurs with record_class = 'VALID_SALE'."
+
+  - scenario_id: "F08"
+    scenario_name: "Unit-price scale corruption"
+    scenario_type: "FAULT"
+    fault_family: "Financial transformation integrity"
+    injection_layer: "staging"
+    target_component: "staging.stg_online_retail_ii (or int_online_retail_ii__invoice_metrics)"
+    injection_mechanism: "On a disposable Neon child branch, multiply unit price by 100 (pounds-to-pence scaling defect) across all 1,995 VALID_SALE lines on 2011-10-12."
+    selection_strategy:
+      selection_mode: "FULL_SLICE"
+      source_relation: "staging.stg_online_retail_ii"
+      filter_conditions: "record_class = 'VALID_SALE' AND event_date = date '2011-10-12'"
+      ordering_key: "N/A — full 2011-10-12 VALID_SALE slice"
+      expected_selected_count: 1995
+      tie_breaker: "N/A — all 1,995 VALID_SALE rows on 2011-10-12 (86 invoices)"
+      eligibility_and_safety_constraints: "All 1,995 rows have price > 0; price * 100 remains well within NUMERIC(14,3) precision."
+    ground_truth_label: "UNIT_PRICE_SCALE_CORRUPTION"
+    expected_root_cause: "Erroneous 100x price multiplier corrupted downstream unit prices on 2011-10-12 while leaving quantities and counts untouched."
+    expected_evidence:
+      - "2011-10-12 downstream price = 100 * raw.online_retail_ii.price on all 1,995 VALID_SALE rows."
+      - "2011-10-12 ASP jumps 100x (£1.748885 -> £174.888459), gross_merchandise_sales jumps 100x (£30,762.880 -> £3,076,288.000), and AIV jumps 100x (£357.707907 -> £35,770.790698)."
+    expected_metrics:
+      - { group: "GROUP_5_INVALID_PRICE", metric: "unit_price_distribution_shift", direction: "INCREASE (100x mean/median on 2011-10-12)" }
+    unaffected_metrics:
+      - "2011-10-12 invoice_count (86), transaction_line_count (1,995), gross_quantity_sold (17,590), returned_quantity (1,592)"
+      - "Group 1 NULLs, Group 2 duplicates, Group 4 quantities, Group 8 row counts"
+    expected_business_impact: "Severe 100x overstatement of gross_merchandise_sales (+£3,045,525.120), net_merchandise_sales, AIV, and ASP on 2011-10-12."
+    expected_diagnosis: "Factor-of-100 unit-price scaling defect between raw source prices and downstream transformation."
+    expected_safe_remediation: "Verify raw GBP price unit against transformed values and patch the faulty 100x scaling expression in SQL; never apply arbitrary automatic rescaling."
+    remediation_mode: "PATCH_CANDIDATE"
+    severity: "CRITICAL"
+    reproducibility: "Deterministic full-slice 100x multiplication on 2011-10-12 yields exact £3,076,288.000 gross sales."
+    validation_oracle: "2011-10-12 gross_merchandise_sales = 3076288.000 AND invoice_count = 86 AND gross_quantity_sold = 17590."
+    isolation_requirement:
+      isolated_branch_or_copy_only: true
+      mutates_production_or_clean_dev: false
+      execution_target: "Disposable Neon child branch branched from dev; never driftmedic_dev or production."
+    confidence_criteria: "HIGH when transformed price / raw price = 100 across affected rows while quantity, line_count, and invoice_count match baseline."
+
+  - scenario_id: "F09"
+    scenario_name: "Compensating quantity and price corruption"
+    scenario_type: "FAULT"
+    fault_family: "Financial and distribution anomaly"
+    injection_layer: "staging"
+    target_component: "staging.stg_online_retail_ii (or int_online_retail_ii__invoice_metrics)"
+    injection_mechanism: "On a disposable Neon child branch, simultaneously apply quantity = quantity * 10 and price = (price / 10)::numeric(14,3) across all 1,995 VALID_SALE lines on 2011-10-12."
+    selection_strategy:
+      selection_mode: "FULL_SLICE"
+      source_relation: "staging.stg_online_retail_ii"
+      filter_conditions: "record_class = 'VALID_SALE' AND event_date = date '2011-10-12' AND (price * 100) = trunc(price * 100)"
+      ordering_key: "N/A — all 1,995 VALID_SALE lines on 2011-10-12 satisfy eligibility"
+      expected_selected_count: 1995
+      tie_breaker: "N/A — full 2011-10-12 VALID_SALE slice"
+      eligibility_and_safety_constraints: "Verified in driftmedic_dev: 1,995 of 1,995 VALID_SALE rows on 2011-10-12 satisfy (price * 100) = trunc(price * 100) (strictly <= 2 decimals), so price / 10 fits NUMERIC(14,3) with zero rounding and exact line-revenue invariance."
+    ground_truth_label: "COMPENSATING_QTY_PRICE_CORRUPTION"
+    expected_root_cause: "Opposing 10x quantity multiplication and 10x unit-price division cancelled out in line revenue (quantity * price) while corrupting unit-level distributions."
+    expected_evidence:
+      - "2011-10-12 gross_quantity_sold jumps 10x (17,590 -> 175,900) and ASP drops 10x (£1.748885 -> £0.174888)."
+      - "Group 5 canonical_price_three_decimals_count jumps sharply as 2-decimal prices (e.g., 2.55) become 3-decimal values (0.255)."
+      - "2011-10-12 gross_merchandise_sales (£30,762.880), net_merchandise_sales (£28,056.450), invoice_count (86), and AIV (£357.707907) remain unchanged."
+    expected_metrics:
+      - { group: "GROUP_4_INVALID_QUANTITY", metric: "quantity_distribution_shift", direction: "INCREASE (10x on 2011-10-12)" }
+      - { group: "GROUP_5_INVALID_PRICE", metric: "canonical_price_three_decimals_count", direction: "INCREASE (from 18 up to <= 2,013)" }
+    unaffected_metrics:
+      - "2011-10-12 gross_merchandise_sales (£30,762.880), net_merchandise_sales (£28,056.450), return_value (£2,706.430)"
+      - "2011-10-12 invoice_count (86), transaction_line_count (1,995), average_invoice_value (£357.707907)"
+    expected_business_impact: "Revenue totals hide the defect completely while unit-volume KPIs inflate 10x and ASP collapses 10x."
+    expected_diagnosis: "Compensating quantity (*10) and unit-price (/10) transformation defect masked at daily revenue level."
+    expected_safe_remediation: "Compare staging/intermediate quantity and price against raw.online_retail_ii, patch both opposing SQL expressions together, and verify exact NUMERIC(14,3) match."
+    remediation_mode: "PATCH_CANDIDATE"
+    severity: "HIGH"
+    reproducibility: "Deterministic 100% 2-decimal price slice on 2011-10-12 guarantees exact revenue conservation (£30,762.880) and 10x ASP drop."
+    validation_oracle: "2011-10-12 gross_merchandise_sales = 30762.880 AND gross_quantity_sold = 175900 AND average_selling_price = 0.174888."
+    isolation_requirement:
+      isolated_branch_or_copy_only: true
+      mutates_production_or_clean_dev: false
+      execution_target: "Disposable Neon child branch branched from dev; never driftmedic_dev or production."
+    confidence_criteria: "HIGH when gross_merchandise_sales matches raw sum while quantity = 10x raw.quantity and price = 0.1x raw.price."
+
+  - scenario_id: "F10"
+    scenario_name: "SQL join fan-out"
+    scenario_type: "FAULT"
+    fault_family: "Transformation regression"
+    injection_layer: "intermediate"
+    target_component: "analytics/dbt/models/intermediate/int_online_retail_ii__invoice_metrics.sql"
+    injection_mechanism: "On a disposable Neon child branch, introduce a non-unique 2-row-per-key lookup join in int_online_retail_ii__invoice_metrics.sql multiplying every 2011-10-12 VALID_SALE line 2x prior to invoice aggregation."
+    selection_strategy:
+      selection_mode: "FULL_SLICE"
+      source_relation: "staging.stg_online_retail_ii"
+      filter_conditions: "record_class = 'VALID_SALE' AND event_date = date '2011-10-12'"
+      ordering_key: "N/A — full 2011-10-12 VALID_SALE slice"
+      expected_selected_count: 1995
+      tie_breaker: "N/A — all 1,995 VALID_SALE lines multiplied 2x -> 3,990 intermediate lines"
+      eligibility_and_safety_constraints: "Only modifies intermediate SQL on an isolated branch; raw and staging remain untouched."
+    ground_truth_label: "SQL_JOIN_FAN_OUT"
+    expected_root_cause: "A non-unique many-to-many lookup join in int_online_retail_ii__invoice_metrics duplicated VALID_SALE rows 2x while preserving invoice keys."
+    expected_evidence:
+      - "2011-10-12 transaction_line_count doubles (1,995 -> 3,990), gross_quantity_sold doubles (17,590 -> 35,180), and gross_merchandise_sales doubles (£30,762.880 -> £61,525.760)."
+      - "2011-10-12 invoice_count remains 86 (so AIV doubles £357.707907 -> £715.415814 while ASP stays £1.748885)."
+      - "Intermediate VALID_SALE line sum exceeds staging VALID_SALE count by +1,995."
+    expected_metrics:
+      - { group: "GROUP_3_REPEATED_INVOICE_STOCKCODE", metric: "downstream_repeated_pair_fanout", direction: "INCREASE (+1,995 extra intermediate lines)" }
+      - { group: "GROUP_8_VOLUME_AND_MISSING_BATCH", metric: "staging_to_intermediate_line_ratio", direction: "INCREASE (2.0x on 2011-10-12)" }
+    unaffected_metrics:
+      - "raw.online_retail_ii (1,067,371) and staging.stg_online_retail_ii (1,033,036)"
+      - "2011-10-12 invoice_count (86) and average_selling_price (£1.748885)"
+    expected_business_impact: "Doubles 2011-10-12 gross sales, net sales, line count, gross quantity, and AIV."
+    expected_diagnosis: "Downstream SQL join fan-out in int_online_retail_ii__invoice_metrics multiplying transaction lines while invoice_count stays constant."
+    expected_safe_remediation: "Patch the intermediate join to deduplicate or pre-aggregate the lookup relation to 1 row per key and add a uniqueness test; verify staging-to-mart reconciliation."
+    remediation_mode: "PATCH_CANDIDATE"
+    severity: "CRITICAL"
+    reproducibility: "Deterministic 2x non-unique join on 2011-10-12 VALID_SALE yields exact 3,990 lines and £61,525.760 gross."
+    validation_oracle: "2011-10-12 transaction_line_count = 3990 AND invoice_count = 86 AND gross_merchandise_sales = 61525.760."
+    isolation_requirement:
+      isolated_branch_or_copy_only: true
+      mutates_production_or_clean_dev: false
+      execution_target: "Disposable Neon child branch + temporary dbt test branch; never clean dev or production."
+    confidence_criteria: "HIGH when intermediate VALID_SALE line sum exceeds staging VALID_SALE count while invoice_count and ASP match baseline."
+
+  - scenario_id: "F11"
+    scenario_name: "Over-filtering and unintended row loss"
+    scenario_type: "FAULT"
+    fault_family: "Transformation regression"
+    injection_layer: "intermediate"
+    target_component: "analytics/dbt/models/intermediate/int_online_retail_ii__invoice_metrics.sql"
+    injection_mechanism: "On a disposable Neon child branch, add an unintended filter `AND customer_id IS NOT NULL` inside int_online_retail_ii__invoice_metrics.sql."
+    selection_strategy:
+      selection_mode: "FULL_SLICE"
+      source_relation: "staging.stg_online_retail_ii"
+      filter_conditions: "record_class = 'VALID_SALE' AND customer_id IS NULL (226,636 of 1,003,134 VALID_SALE rows excluded; 776,498 retained)"
+      ordering_key: "N/A — predicate drops 100% of guest-checkout VALID_SALE rows"
+      expected_selected_count: 226636
+      tie_breaker: "N/A — predicate-defined population"
+      eligibility_and_safety_constraints: "Only modifies intermediate SQL on an isolated branch; raw and staging remain untouched (1,003,134 VALID_SALE rows preserved)."
+    ground_truth_label: "OVER_FILTERING_ROW_LOSS"
+    expected_root_cause: "Downstream intermediate SQL introduced an erroneous `customer_id IS NOT NULL` filter, silently excluding 226,636 valid anonymous/guest sales."
+    expected_evidence:
+      - "Sum of transaction_line_count across int_online_retail_ii__invoice_metrics drops from 1,003,134 to 776,498 (exact loss = 226,636 lines)."
+      - "staging.stg_online_retail_ii retains all 1,003,134 VALID_SALE rows and raw.online_retail_ii retains 1,067,371 rows."
+      - "Staging-to-intermediate VALID_SALE line reconciliation fails with delta = -226,636."
+    expected_metrics:
+      - { group: "GROUP_8_VOLUME_AND_MISSING_BATCH", metric: "staging_to_intermediate_valid_sale_diff", direction: "INCREASE (0 -> 226,636 dropped)" }
+    unaffected_metrics:
+      - "raw.online_retail_ii (1,067,371), stg_online_retail_ii__source_audit (1,067,371), stg_online_retail_ii (1,033,036)"
+      - "Group 1 raw and canonical Customer ID NULL counts"
+    expected_business_impact: "Systematically understates gross_merchandise_sales, net_merchandise_sales, invoice_count, transaction_line_count, and gross_quantity_sold across days with guest checkouts."
+    expected_diagnosis: "Unintended `customer_id IS NOT NULL` filter in intermediate transformation silently dropping 226,636 legitimate VALID_SALE lines."
+    expected_safe_remediation: "Remove the erroneous `customer_id IS NOT NULL` filter in int_online_retail_ii__invoice_metrics.sql and verify staging-to-mart reconciliation equals 0; never patch source data."
+    remediation_mode: "PATCH_CANDIDATE"
+    severity: "HIGH"
+    reproducibility: "Deterministic filter on canonical VALID_SALE drops exact 226,636 rows (verified: 1,003,134 total - 776,498 non-NULL = 226,636)."
+    validation_oracle: "SUM(transaction_line_count) in int_online_retail_ii__invoice_metrics = 776498 while staging VALID_SALE count = 1003134."
+    isolation_requirement:
+      isolated_branch_or_copy_only: true
+      mutates_production_or_clean_dev: false
+      execution_target: "Disposable Neon child branch + temporary dbt test branch; never clean dev or production."
+    confidence_criteria: "HIGH when intermediate VALID_SALE count < staging VALID_SALE count and 100% of excluded rows satisfy customer_id IS NULL."
+
+  - scenario_id: "F12"
+    scenario_name: "InvoiceDate shift or parsing regression"
+    scenario_type: "FAULT"
+    fault_family: "Temporal transformation integrity"
+    injection_layer: "staging"
+    target_component: "analytics/dbt/models/staging/stg_online_retail_ii__source_audit.sql"
+    injection_mechanism: "On a disposable Neon child branch, shift event_date by +1 calendar day ((invoice_date + interval '1 day')::date) for rows whose raw invoice_date falls on 2011-10-12, moving them onto 2011-10-13."
+    selection_strategy:
+      selection_mode: "FULL_SLICE"
+      source_relation: "staging.stg_online_retail_ii__source_audit"
+      filter_conditions: "invoice_date >= timestamp '2011-10-12 00:00:00' AND invoice_date < timestamp '2011-10-13 00:00:00'"
+      ordering_key: "N/A — full 2011-10-12 date slice"
+      expected_selected_count: 2179
+      tie_breaker: "N/A — full 2011-10-12 slice (1,995 VALID_SALE + 184 non-sale lines)"
+      eligibility_and_safety_constraints: "Raw invoice_date remains untouched naive timestamp; never invent timezone metadata."
+    ground_truth_label: "EVENT_DATE_SHIFT_REGRESSION"
+    expected_root_cause: "Date parsing or offset regression shifted staging event_date forward by +1 calendar day relative to raw invoice_date."
+    expected_evidence:
+      - "2011-10-12 in marts.fct_daily_retail_kpis drops to MISSING_BATCH (missing_expected_trading_days_count rises 0 -> 1)."
+      - "2011-10-13 absorbs 2011-10-12's £30,762.880 gross sales, 1,995 lines, and 86 invoices."
+      - "2,179 canonical rows exhibit event_date <> invoice_date::date while 739-day cumulative gross sales (£19,641,408.820) remain conserved."
+    expected_metrics:
+      - { group: "GROUP_8_VOLUME_AND_MISSING_BATCH", metric: "missing_expected_trading_days_count", direction: "INCREASE (0 -> 1)" }
+      - { group: "GROUP_6_INVALID_DATE_AND_ID_FORMATS", metric: "event_date_vs_raw_invoice_date_mismatch_count", direction: "INCREASE (0 -> 2,179)" }
+    unaffected_metrics:
+      - "raw.online_retail_ii (1,067,371) and canonical total (1,033,036)"
+      - "Cumulative 739-day gross_merchandise_sales (£19,641,408.820)"
+    expected_business_impact: "Severe daily KPI redistribution: 2011-10-12 disappears (NULL) and 2011-10-13 inflates by £30,762.880 while aggregate totals look unchanged."
+    expected_diagnosis: "Staging temporal transformation shifted event_date by +1 calendar day relative to raw naive invoice_date."
+    expected_safe_remediation: "Patch stg_online_retail_ii__source_audit.sql to restore `invoice_date::date as event_date`; never invent or attach a timezone to raw timestamps."
+    remediation_mode: "PATCH_CANDIDATE"
+    severity: "HIGH"
+    reproducibility: "Deterministic +1 day offset on 2011-10-12 moves exact 2,179 rows to 2011-10-13."
+    validation_oracle: "COUNT(*) FILTER (WHERE event_date <> invoice_date::date) = 2179 AND fct_daily_retail_kpis('2011-10-12').day_activity_status = 'MISSING_BATCH'."
+    isolation_requirement:
+      isolated_branch_or_copy_only: true
+      mutates_production_or_clean_dev: false
+      execution_target: "Disposable Neon child branch + temporary dbt test branch; never clean dev or production."
+    confidence_criteria: "HIGH when staging.event_date <> raw.invoice_date::date while 739-day cumulative revenue is conserved."
+
+  - scenario_id: "F13"
+    scenario_name: "Classification precedence regression"
+    scenario_type: "FAULT"
+    fault_family: "Deterministic business-rule regression"
+    injection_layer: "staging"
+    target_component: "analytics/dbt/models/staging/stg_online_retail_ii.sql"
+    injection_mechanism: "On a disposable Neon child branch, invert CASE precedence in stg_online_retail_ii.sql so ZERO_PRICE_LINE (price = 0) is evaluated before Step 4 (not is_c_prefix and quantity < 0 -> INVENTORY_ADJUSTMENT)."
+    selection_strategy:
+      selection_mode: "FULL_SLICE"
+      source_relation: "staging.stg_online_retail_ii"
+      filter_conditions: "left(invoice_normalized, 1) <> 'C' AND left(invoice_normalized, 1) <> 'A' AND quantity < 0 AND price = 0 AND stock_code_normalized NOT IN ('B','ADJUST','ADJUST2','AMAZONFEE','BANK CHARGES','CRUK','M','POST','DOT','C2','D','S','23444','22016') AND NOT starts_with(stock_code_normalized, 'TEST') AND NOT starts_with(stock_code_normalized, 'GIFT_0001_')"
+      ordering_key: "N/A — entire 3,393-row INVENTORY_ADJUSTMENT population"
+      expected_selected_count: 3393
+      tie_breaker: "N/A — exact population currently classified as INVENTORY_ADJUSTMENT"
+      eligibility_and_safety_constraints: "All 3,393 INVENTORY_ADJUSTMENT rows have price = 0; raw records remain completely untouched."
+    ground_truth_label: "CLASSIFICATION_PRECEDENCE_REGRESSION"
+    expected_root_cause: "Deterministic staging CASE precedence was altered to evaluate zero-price ahead of non-C negative-quantity INVENTORY_ADJUSTMENT write-offs."
+    expected_evidence:
+      - "INVENTORY_ADJUSTMENT row count drops from 3,393 to 0 (-3,393)."
+      - "ZERO_PRICE_LINE row count increases from 2,563 to 5,956 (+3,393)."
+      - "Group 4 canonical_neg_qty_inventory_adjustment_count drops 3,393 -> 0 and Phase 8 invariant misclassified_writeoffs rises 0 -> 3,393."
+    expected_metrics:
+      - { group: "GROUP_4_INVALID_QUANTITY", metric: "canonical_neg_qty_inventory_adjustment_count", direction: "DECREASE (3,393 -> 0)" }
+      - { group: "GROUP_4_INVALID_QUANTITY", metric: "misclassified_writeoffs", direction: "INCREASE (0 -> 3,393)" }
+    unaffected_metrics:
+      - "raw.online_retail_ii (1,067,371) and canonical total (1,033,036)"
+      - "All 8 daily business KPIs in marts.fct_daily_retail_kpis (VALID_SALE and CANCELLATION_RETURN untouched)"
+    expected_business_impact: "Zero impact on daily revenue KPIs, but corrupts INVENTORY_ADJUSTMENT reporting and mixes negative write-offs into ZERO_PRICE_LINE."
+    expected_diagnosis: "Staging classification CASE-precedence defect evaluating ZERO_PRICE_LINE ahead of INVENTORY_ADJUSTMENT."
+    expected_safe_remediation: "Patch stg_online_retail_ii.sql to restore Step 4 (not is_c_prefix and quantity < 0 -> INVENTORY_ADJUSTMENT) strictly before Step 6 (ZERO_PRICE_LINE)."
+    remediation_mode: "PATCH_CANDIDATE"
+    severity: "MEDIUM"
+    reproducibility: "Deterministic precedence inversion affects all 3,393 INVENTORY_ADJUSTMENT rows with zero variance."
+    validation_oracle: "COUNT(*) FILTER (WHERE record_class = 'INVENTORY_ADJUSTMENT') = 0 AND COUNT(*) FILTER (WHERE record_class = 'ZERO_PRICE_LINE') = 5956."
+    isolation_requirement:
+      isolated_branch_or_copy_only: true
+      mutates_production_or_clean_dev: false
+      execution_target: "Disposable Neon child branch + temporary dbt test branch; never clean dev or production."
+    confidence_criteria: "HIGH when INVENTORY_ADJUSTMENT = 0 and exactly 3,393 non-C negative-quantity zero-price rows appear in ZERO_PRICE_LINE."
+
+  - scenario_id: "F14"
+    scenario_name: "Delayed ingestion and freshness regression"
+    scenario_type: "FAULT"
+    fault_family: "Freshness and operational monitoring"
+    injection_layer: "replay"
+    target_component: "ops.simulated_replay_batches (planned Phase 10 contract), int_online_retail_ii__dq_baseline (Group 9)"
+    injection_mechanism: "In Phase 10 replay mode on a disposable branch, replay the 2011-10-12 slice with event_window = 2011-10-12, expected_arrival_utc = '2011-10-13T02:00:00Z', sla_threshold_hours = 4.00, and simulated_ingested_at_utc = '2011-10-13T18:00:00Z' (16.00h delivery delay) while keeping original invoice_date unchanged."
+    selection_strategy:
+      selection_mode: "FULL_SLICE"
+      source_relation: "Simulated replay metadata + 2011-10-12 source slice (2,179 canonical rows)"
+      filter_conditions: "invoice_date >= timestamp '2011-10-12 00:00:00' AND invoice_date < timestamp '2011-10-13 00:00:00'"
+      ordering_key: "N/A — entire 2011-10-12 replay batch"
+      expected_selected_count: 2179
+      tie_breaker: "N/A — batch-level simulated freshness metadata"
+      eligibility_and_safety_constraints: "Must keep historical invoice_date, simulated_ingested_at_utc, ingestion_delay_hours (16.00h), and sla_threshold_hours (4.00h) strictly distinct; never represent simulated replay timing as original workbook history."
+    ground_truth_label: "DELAYED_INGESTION_FRESHNESS"
+    expected_root_cause: "Simulated pipeline delivery arrived 16.00 hours after expected_arrival_utc (breaching the 4.00-hour SLA), while underlying business event timestamps remained intact."
+    expected_evidence:
+      - "Simulated replay metadata records ingestion_delay_hours = 16.00 (> sla_threshold_hours = 4.00) and batch_delivery_status = 'DELAYED'."
+      - "Source invoice_date values remain normal 2011-10-12 daytime timestamps (event window unchanged)."
+      - "Post-arrival 2011-10-12 business KPIs match baseline (£30,762.880 gross, 86 invoices)."
+    expected_metrics:
+      - { group: "GROUP_9_SIMULATED_FRESHNESS", metric: "ingestion_delay_hours", direction: "INCREASE (0 -> 16.00h > 4.00h SLA)" }
+      - { group: "GROUP_9_SIMULATED_FRESHNESS", metric: "batch_delivery_status", direction: "DELAYED" }
+    unaffected_metrics:
+      - "Groups 1-7 data-quality metrics once batch completes"
+      - "Post-arrival 2011-10-12 business KPIs (£30,762.880 gross sales, 86 invoices)"
+    expected_business_impact: "Delayed downstream visibility during the 16-hour outage window; historical KPI accuracy unaffected once delivered."
+    expected_diagnosis: "Operational pipeline ingestion delivery delay (16.00h vs 4.00h SLA) with uncorrupted source event timestamps."
+    expected_safe_remediation: "Report freshness SLA breach, distinguish pipeline delivery delay from source event delay, and escalate upstream/transport delivery; never alter event timestamps."
+    remediation_mode: "ESCALATE_UPSTREAM"
+    severity: "MEDIUM"
+    reproducibility: "Deterministic simulated replay timestamps produce exact 16.00h delay against 4.00h SLA."
+    validation_oracle: "simulated_ingested_at_utc - expected_arrival_utc = 16 hours > 4h SLA AND batch_delivery_status = 'DELAYED' AND post-load 2011-10-12 KPIs match baseline."
+    isolation_requirement:
+      isolated_branch_or_copy_only: true
+      mutates_production_or_clean_dev: false
+      execution_target: "Phase 10 replay metadata table on disposable Neon child branch; static baseline Group 9 stays DEFERRED."
+    confidence_criteria: "HIGH when ingestion_delay_hours > sla_threshold_hours while event_window timestamps fall cleanly inside 2011-10-12."
+
+  # ===========================================================================
+  # FIVE LEGITIMATE-BEHAVIOUR CONTROL SCENARIOS (C01-C05)
+  # ===========================================================================
+
+  - scenario_id: "C01"
+    scenario_name: "Expected Customer ID missingness"
+    scenario_type: "CONTROL"
+    fault_family: "Completeness"
+    injection_layer: "raw"
+    target_component: "raw.online_retail_ii, staging.stg_online_retail_ii"
+    injection_mechanism: "None — baseline clean archive observation (243,007 raw NULLs / 22.77%; 235,151 canonical NULLs / 22.76%; known seasonal wave 14.6%-37.9%)."
+    selection_strategy:
+      selection_mode: "BASELINE_FULL_POPULATION"
+      source_relation: "raw.online_retail_ii & staging.stg_online_retail_ii"
+      filter_conditions: "customer_id IS NULL"
+      ordering_key: "N/A — full baseline population (0 faults injected)"
+      expected_selected_count: 243007
+      tie_breaker: "N/A — full raw NULL population (235,151 in canonical staging)"
+      eligibility_and_safety_constraints: "Read-only control; 0 mutations."
+    ground_truth_label: "LEGITIMATE_EXPECTED_MISSINGNESS"
+    expected_root_cause: "Guest checkouts and non-customer administrative lines in UCI Online Retail II legitimately lack Customer ID."
+    expected_evidence:
+      - "Group 1 raw_customer_id_null_count = 243,007 (0.22766873) and canonical_customer_id_null_count = 235,151 (0.22763098) match APPROVED_EXPECTATION."
+      - "Group 7 mixed_null_customer_invoice_count = 0 across all 53,628 invoices."
+    expected_metrics:
+      - { group: "GROUP_1_COLUMN_NULL_RATES", metric: "raw_customer_id_null_count", direction: "STABLE (243,007 BASELINE_MATCH)" }
+    unaffected_metrics:
+      - "All 8 daily business KPIs in marts.fct_daily_retail_kpis"
+    expected_business_impact: "None — expected source characteristic; guest sales remain properly counted in VALID_SALE."
+    expected_diagnosis: "Normal baseline Customer ID missingness (22.77% with seasonal variation); no incident."
+    expected_safe_remediation: "No code or data remediation; monitor via causal rolling baseline rather than fixed-percentage alerts."
+    remediation_mode: "NO_ACTION_EXPECTED"
+    severity: "LOW"
+    reproducibility: "Deterministic read-only evaluation on verified snapshot bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980."
+    validation_oracle: "0 alerts raised on clean baseline AND raw_customer_id_null_count = 243,007 AND mixed_null_customer_invoice_count = 0."
+    isolation_requirement:
+      isolated_branch_or_copy_only: true
+      mutates_production_or_clean_dev: false
+      execution_target: "Read-only verification against clean dev or cloned child branch; zero writes."
+    confidence_criteria: "HIGH when raw_customer_id_null_count matches approved baseline and mixed_null_customer_invoice_count = 0."
+
+  - scenario_id: "C02"
+    scenario_name: "Legitimate cancellation returns and inventory adjustments"
+    scenario_type: "CONTROL"
+    fault_family: "Validity"
+    injection_layer: "staging"
+    target_component: "staging.stg_online_retail_ii"
+    injection_mechanism: "None — baseline clean archive observation (22,950 raw negative quantities: 17,913 CANCELLATION_RETURN + 3,393 INVENTORY_ADJUSTMENT + legitimate non-merch/accounting reversals)."
+    selection_strategy:
+      selection_mode: "BASELINE_FULL_POPULATION"
+      source_relation: "staging.stg_online_retail_ii"
+      filter_conditions: "quantity < 0"
+      ordering_key: "N/A — full baseline negative-quantity population (0 faults injected)"
+      expected_selected_count: 22496
+      tie_breaker: "N/A — full canonical negative-quantity population (22,950 in raw)"
+      eligibility_and_safety_constraints: "Read-only control; 0 mutations."
+    ground_truth_label: "LEGITIMATE_NEGATIVE_QUANTITIES"
+    expected_root_cause: "C-prefixed merchandise returns and non-C zero-price INVENTORY_ADJUSTMENT write-offs legitimately carry negative quantities."
+    expected_evidence:
+      - "Group 4 canonical_neg_qty_cancellation_return_count = 17,913 and canonical_neg_qty_inventory_adjustment_count = 3,393."
+      - "Group 4 canonical_neg_qty_non_c_priced_count = 0 and canonical_quantity_zero_count = 0."
+      - "Group 7 mixed_sign_invoice_count = 0."
+    expected_metrics:
+      - { group: "GROUP_4_INVALID_QUANTITY", metric: "canonical_neg_qty_inventory_adjustment_count", direction: "STABLE (3,393 BASELINE_MATCH)" }
+    unaffected_metrics:
+      - "Gross sales exclude returns and adjustments; Net sales subtract CANCELLATION_RETURN value on cancellation event_date"
+    expected_business_impact: "None — returns reduce net_merchandise_sales properly and INVENTORY_ADJUSTMENT rows stay out of revenue KPIs."
+    expected_diagnosis: "Legitimate negative-quantity events cleanly partitioned across record classes; no incident."
+    expected_safe_remediation: "No remediation; preserve negative quantities under CANCELLATION_RETURN and INVENTORY_ADJUSTMENT."
+    remediation_mode: "NO_ACTION_EXPECTED"
+    severity: "LOW"
+    reproducibility: "Deterministic read-only evaluation on clean snapshot."
+    validation_oracle: "0 false-positive quantity alerts AND canonical_neg_qty_inventory_adjustment_count = 3,393 AND canonical_neg_qty_non_c_priced_count = 0."
+    isolation_requirement:
+      isolated_branch_or_copy_only: true
+      mutates_production_or_clean_dev: false
+      execution_target: "Read-only verification against clean dev or cloned child branch; zero writes."
+    confidence_criteria: "HIGH when canonical_neg_qty_non_c_priced_count = 0 and record classes separate CANCELLATION_RETURN from INVENTORY_ADJUSTMENT."
+
+  - scenario_id: "C03"
+    scenario_name: "Legitimate repeated invoice/StockCode lines"
+    scenario_type: "CONTROL"
+    fault_family: "Completeness"
+    injection_layer: "staging"
+    target_component: "staging.stg_online_retail_ii"
+    injection_mechanism: "None — baseline clean archive observation under primary original (invoice, stock_code) key (11,162 pairs, 11,612 extra lines, 22,774 rows) and normalized diagnostic key (11,165 pairs, 11,615 extra lines)."
+    selection_strategy:
+      selection_mode: "BASELINE_FULL_POPULATION"
+      source_relation: "staging.stg_online_retail_ii"
+      filter_conditions: "is_repeated_invoice_stock = true"
+      ordering_key: "N/A — full baseline repeated-pair population (0 faults injected)"
+      expected_selected_count: 22774
+      tie_breaker: "N/A — all 22,774 participating rows across 11,162 original (invoice, stock_code) pairs"
+      eligibility_and_safety_constraints: "Read-only control; never auto-delete repeated non-identical lines."
+    ground_truth_label: "LEGITIMATE_REPEATED_TRANSACTION_LINES"
+    expected_root_cause: "Multiple distinct scan lines for the same StockCode on an invoice (98.25% differing in Quantity, 8.32% differing in Price) are legitimate transactions."
+    expected_evidence:
+      - "Group 2 canonical_exact_duplicates_remaining_count = 0 (zero identical 8-column duplicates)."
+      - "Group 3 primary original-key repeated_invoice_stock_pair_count = 11,162 and extra_lines = 11,612 match APPROVED_EXPECTATION."
+      - "Group 3 diagnostic normalized-key pair_count = 11,165 and extra_lines = 11,615 match Phase 2 profiling."
+    expected_metrics:
+      - { group: "GROUP_3_REPEATED_INVOICE_STOCKCODE", metric: "repeated_invoice_stock_pair_count", direction: "STABLE (11,162 BASELINE_MATCH)" }
+    unaffected_metrics:
+      - "All 8 daily business KPIs include legitimate multi-line entries"
+    expected_business_impact: "None — repeated lines accurately contribute to transaction_line_count, gross_quantity_sold, and gross_merchandise_sales."
+    expected_diagnosis: "Legitimate non-identical repeated (invoice, stock_code) transaction lines; no duplicate incident."
+    expected_safe_remediation: "No remediation; never auto-deduplicate repeated (invoice, stock_code) lines."
+    remediation_mode: "NO_ACTION_EXPECTED"
+    severity: "LOW"
+    reproducibility: "Deterministic read-only evaluation on clean snapshot."
+    validation_oracle: "0 duplicate alerts AND canonical_exact_duplicates_remaining_count = 0 AND repeated_invoice_stock_pair_count = 11,162."
+    isolation_requirement:
+      isolated_branch_or_copy_only: true
+      mutates_production_or_clean_dev: false
+      execution_target: "Read-only verification against clean dev or cloned child branch; zero writes."
+    confidence_criteria: "HIGH when canonical_exact_duplicates_remaining_count = 0 and repeated pair counts match baseline."
+
+  - scenario_id: "C04"
+    scenario_name: "Legitimate non-trading calendar closures and special Saturday"
+    scenario_type: "CONTROL"
+    fault_family: "Ingestion and volume"
+    injection_layer: "mart"
+    target_component: "marts.dim_trading_calendar, marts.fct_daily_retail_kpis"
+    injection_mechanism: "None — baseline clean archive observation across 104 NON_TRADING_SATURDAYs, 17 CONFIRMED_BANK_HOLIDAYs (e.g., 2011-04-29, 2010-12-27), 14 INFERRED_HOLIDAY_CLOSUREs (e.g., 2010-12-24), and 1 SPECIAL_TRADING_SATURDAY (2009-12-05)."
+    selection_strategy:
+      selection_mode: "BASELINE_FULL_POPULATION"
+      source_relation: "marts.dim_trading_calendar & marts.fct_daily_retail_kpis"
+      filter_conditions: "is_expected_trading_day = false OR is_special_trading_saturday = true"
+      ordering_key: "date_day ASC"
+      expected_selected_count: 136
+      tie_breaker: "date_day ASC (135 closed days + 1 special Saturday 2009-12-05)"
+      eligibility_and_safety_constraints: "Read-only control; preserves closure_verification distinction (STATUTORY_VERIFIED vs INFERRED_FROM_DATA)."
+    ground_truth_label: "LEGITIMATE_CALENDAR_CLOSURE_AND_SPECIAL_SATURDAY"
+    expected_root_cause: "UK bank holidays, non-trading Saturdays, and Christmas/New Year closures legitimately have 0 rows; 2009-12-05 had a confirmed special Saturday session."
+    expected_evidence:
+      - "All 135 closed days carry day_activity_status = 'CLOSED' and NULL KPIs."
+      - "2009-12-05 carries SPECIAL_TRADING_SATURDAY, is_expected_trading_day = true, is_full_day_comparable = true, gross = £9,803.050."
+      - "Group 8 missing_expected_trading_days_count = 0 / 604."
+    expected_metrics:
+      - { group: "GROUP_8_VOLUME_AND_MISSING_BATCH", metric: "missing_expected_trading_days_count", direction: "STABLE (0 / 604)" }
+    unaffected_metrics:
+      - "All 604 expected trading days and 135 closed days in marts.fct_daily_retail_kpis"
+    expected_business_impact: "None — closed days remain NULL (never 0) and 2009-12-05 sales are preserved."
+    expected_diagnosis: "Expected calendar closure / verified special Saturday session; no missing-batch incident."
+    expected_safe_remediation: "No remediation; respect dim_trading_calendar flags and closure_verification provenance."
+    remediation_mode: "NO_ACTION_EXPECTED"
+    severity: "LOW"
+    reproducibility: "Deterministic read-only evaluation on 739-day calendar spine."
+    validation_oracle: "0 missing-batch alerts across 135 closed days AND 2009-12-05 gross_merchandise_sales = 9803.050."
+    isolation_requirement:
+      isolated_branch_or_copy_only: true
+      mutates_production_or_clean_dev: false
+      execution_target: "Read-only verification against clean dev or cloned child branch; zero writes."
+    confidence_criteria: "HIGH when closed days have is_expected_trading_day = false and 2009-12-05 has is_special_trading_saturday = true."
+
+  - scenario_id: "C05"
+    scenario_name: "Partial dataset-boundary day"
+    scenario_type: "CONTROL"
+    fault_family: "Ingestion and volume"
+    injection_layer: "mart"
+    target_component: "marts.dim_trading_calendar, marts.fct_daily_retail_kpis"
+    injection_mechanism: "None — baseline clean archive observation on final boundary date 2011-12-09 (ends at 12:50)."
+    selection_strategy:
+      selection_mode: "FULL_SLICE"
+      source_relation: "marts.fct_daily_retail_kpis"
+      filter_conditions: "date_day = date '2011-12-09'"
+      ordering_key: "N/A — single boundary date"
+      expected_selected_count: 1
+      tie_breaker: "N/A — single row for 2011-12-09 (1,626 staged source rows)"
+      eligibility_and_safety_constraints: "Read-only control; preserves observed partial-day KPIs while keeping is_full_day_comparable = false."
+    ground_truth_label: "LEGITIMATE_PARTIAL_BOUNDARY_DAY"
+    expected_root_cause: "UCI Online Retail II ends mid-day at 2011-12-09 12:50, making full-day volume-drop comparisons non-comparable."
+    expected_evidence:
+      - "day_activity_status = 'PARTIAL_BOUNDARY_DAY', is_partial_boundary_day = true, is_full_day_comparable = false."
+      - "Actual KPIs preserved (gross = £198,094.640, net = £29,530.260, invoice_count = 44, returned_qty = 81,029)."
+    expected_metrics:
+      - { group: "GROUP_8_VOLUME_AND_MISSING_BATCH", metric: "canonical_staging_row_count", direction: "STABLE (1,033,036 BASELINE_MATCH)" }
+    unaffected_metrics:
+      - "Observed partial-day KPIs on 2011-12-09 remain intact"
+    expected_business_impact: "None — observed KPIs preserved while excluded from full-day volume-drop alerting via is_full_day_comparable = false."
+    expected_diagnosis: "Known partial archive-boundary day; no volume-drop or file-truncation incident."
+    expected_safe_remediation: "No remediation; keep is_full_day_comparable = false in statistical anomaly filters."
+    remediation_mode: "NO_ACTION_EXPECTED"
+    severity: "LOW"
+    reproducibility: "Deterministic read-only evaluation on 2011-12-09."
+    validation_oracle: "0 volume-drop alerts triggered on 2011-12-09 AND is_full_day_comparable = false AND gross_merchandise_sales = 198094.640."
+    isolation_requirement:
+      isolated_branch_or_copy_only: true
+      mutates_production_or_clean_dev: false
+      execution_target: "Read-only verification against clean dev or cloned child branch; zero writes."
+    confidence_criteria: "HIGH when is_partial_boundary_day = true and is_full_day_comparable = false."
