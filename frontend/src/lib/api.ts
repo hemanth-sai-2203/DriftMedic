@@ -119,7 +119,7 @@ function mintCorrelationId(): string {
 
 async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 15000);
+  const timeout = setTimeout(() => controller.abort(), 90000);
   try {
     const res = await fetch(`${API_BASE}${path}`, {
       ...init,

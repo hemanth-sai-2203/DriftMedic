@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: driftmedic-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health/live
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: PUBLIC_DEMO_MODE
+        value: "true"
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: BRANCH_VERIFICATION_LIVE_ENABLED
+        value: "False"
+      - key: GITHUB_PR_LIVE_ENABLED
+        value: "False"
+      - key: LANGFUSE_ENABLED
+        value: "false"

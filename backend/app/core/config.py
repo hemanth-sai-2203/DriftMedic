@@ -25,6 +25,10 @@ class Settings:
     dbt_project_dir: str = field(
         default_factory=lambda: os.environ.get("DRIFTMEDIC_DBT_DIR", "analytics/dbt")
     )
+    public_demo_mode: bool = field(
+        default_factory=lambda: os.environ.get("PUBLIC_DEMO_MODE", "false").strip().lower()
+        in ("1", "true", "yes", "on")
+    )
 
 
 def get_settings() -> Settings:
