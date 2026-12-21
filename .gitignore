@@ -1,0 +1,74 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node.js / Next.js
+node_modules/
+.next/
+out/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Datasets and local databases
+data/raw/*
+data/processed/*
+*.xlsx
+*.xls
+*.csv
+!analytics/dbt/seeds/*.csv
+*.parquet
+*.db
+*.sqlite
+*.sqlite3
+*.duckdb
+pgdata/
+
+# dbt and analytics generated artifacts
+analytics/**/target/
+analytics/**/dbt_packages/
+analytics/**/logs/
+analytics/**/profiles.yml
+profiles.yml
+
+# Logs and temporary files
+*.log
+tmp/
+temp/
+
+# OS and IDE
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+.neon
