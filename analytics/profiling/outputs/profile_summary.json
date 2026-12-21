@@ -1,0 +1,6859 @@
+{
+  "workbook": {
+    "path": "data\\raw\\online_retail_II.xlsx",
+    "size_bytes": 45622278,
+    "sha256": "bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980",
+    "sheet_names": [
+      "Year 2009-2010",
+      "Year 2010-2011"
+    ],
+    "sheet_meta": {
+      "Year 2009-2010": {
+        "openpyxl_max_row": 525462,
+        "openpyxl_max_col": 8,
+        "headers_exact": [
+          "Invoice",
+          "StockCode",
+          "Description",
+          "Quantity",
+          "InvoiceDate",
+          "Price",
+          "Customer ID",
+          "Country"
+        ],
+        "headers_repr": [
+          "'Invoice'",
+          "'StockCode'",
+          "'Description'",
+          "'Quantity'",
+          "'InvoiceDate'",
+          "'Price'",
+          "'Customer ID'",
+          "'Country'"
+        ],
+        "data_rows": 525461,
+        "non_8_col_rows": 0,
+        "min_date": "2009-12-01T07:45:00",
+        "max_date": "2010-12-09T20:01:00"
+      },
+      "Year 2010-2011": {
+        "openpyxl_max_row": 541911,
+        "openpyxl_max_col": 8,
+        "headers_exact": [
+          "Invoice",
+          "StockCode",
+          "Description",
+          "Quantity",
+          "InvoiceDate",
+          "Price",
+          "Customer ID",
+          "Country"
+        ],
+        "headers_repr": [
+          "'Invoice'",
+          "'StockCode'",
+          "'Description'",
+          "'Quantity'",
+          "'InvoiceDate'",
+          "'Price'",
+          "'Customer ID'",
+          "'Country'"
+        ],
+        "data_rows": 541910,
+        "non_8_col_rows": 0,
+        "min_date": "2010-12-01T08:26:00",
+        "max_date": "2011-12-09T12:50:00"
+      }
+    }
+  },
+  "per_sheet_stats": {
+    "Year 2009-2010": {
+      "rows": 525461,
+      "distinct_invoices_raw": 28816,
+      "distinct_stockcodes_raw": 4632,
+      "distinct_stockcodes_upper_trimmed": 4480,
+      "distinct_descriptions_raw": 4681,
+      "distinct_customer_ids_nonnull": 4383,
+      "distinct_countries": 40,
+      "min_invoice_date": "2009-12-01T07:45:00",
+      "max_invoice_date": "2010-12-09T20:01:00",
+      "quantity_negative": 12326,
+      "quantity_zero": 0,
+      "quantity_positive": 513135,
+      "quantity_non_numeric": 0,
+      "price_negative": 3,
+      "price_zero": 3687,
+      "price_positive": 521771,
+      "price_non_numeric": 0,
+      "missing": {
+        "Invoice": {
+          "null_count": 0,
+          "blank_string_count": 0,
+          "total_missing_or_blank": 0,
+          "missing_pct": 0.0
+        },
+        "StockCode": {
+          "null_count": 0,
+          "blank_string_count": 0,
+          "total_missing_or_blank": 0,
+          "missing_pct": 0.0
+        },
+        "Description": {
+          "null_count": 2928,
+          "blank_string_count": 0,
+          "total_missing_or_blank": 2928,
+          "missing_pct": 0.5572
+        },
+        "Quantity": {
+          "null_count": 0,
+          "blank_string_count": 0,
+          "total_missing_or_blank": 0,
+          "missing_pct": 0.0
+        },
+        "InvoiceDate": {
+          "null_count": 0,
+          "blank_string_count": 0,
+          "total_missing_or_blank": 0,
+          "missing_pct": 0.0
+        },
+        "Price": {
+          "null_count": 0,
+          "blank_string_count": 0,
+          "total_missing_or_blank": 0,
+          "missing_pct": 0.0
+        },
+        "Customer ID": {
+          "null_count": 107927,
+          "blank_string_count": 0,
+          "total_missing_or_blank": 107927,
+          "missing_pct": 20.5395
+        },
+        "Country": {
+          "null_count": 0,
+          "blank_string_count": 0,
+          "total_missing_or_blank": 0,
+          "missing_pct": 0.0
+        }
+      },
+      "raw_python_types": {
+        "Invoice": {
+          "int": 515252,
+          "str": 10209
+        },
+        "StockCode": {
+          "int": 445349,
+          "str": 80112
+        },
+        "Description": {
+          "str": 522530,
+          "NoneType": 2928,
+          "int": 3
+        },
+        "Quantity": {
+          "int": 525461
+        },
+        "InvoiceDate": {
+          "datetime": 525461
+        },
+        "Price": {
+          "float": 519941,
+          "int": 5520
+        },
+        "Customer ID": {
+          "int": 417534,
+          "NoneType": 107927
+        },
+        "Country": {
+          "str": 525461
+        }
+      },
+      "whitespace_trimmed_diffs": {
+        "Invoice": 0,
+        "StockCode": 1,
+        "Description": 99583,
+        "Quantity": 0,
+        "InvoiceDate": 0,
+        "Price": 0,
+        "Customer ID": 0,
+        "Country": 0
+      },
+      "invoice_prefix_counts": {
+        "A_6": "3",
+        "C_6": "10206",
+        "NUMERIC_6": "515252"
+      }
+    },
+    "Year 2010-2011": {
+      "rows": 541910,
+      "distinct_invoices_raw": 25900,
+      "distinct_stockcodes_raw": 4070,
+      "distinct_stockcodes_upper_trimmed": 3958,
+      "distinct_descriptions_raw": 4223,
+      "distinct_customer_ids_nonnull": 4372,
+      "distinct_countries": 38,
+      "min_invoice_date": "2010-12-01T08:26:00",
+      "max_invoice_date": "2011-12-09T12:50:00",
+      "quantity_negative": 10624,
+      "quantity_zero": 0,
+      "quantity_positive": 531286,
+      "quantity_non_numeric": 0,
+      "price_negative": 2,
+      "price_zero": 2515,
+      "price_positive": 539393,
+      "price_non_numeric": 0,
+      "missing": {
+        "Invoice": {
+          "null_count": 0,
+          "blank_string_count": 0,
+          "total_missing_or_blank": 0,
+          "missing_pct": 0.0
+        },
+        "StockCode": {
+          "null_count": 0,
+          "blank_string_count": 0,
+          "total_missing_or_blank": 0,
+          "missing_pct": 0.0
+        },
+        "Description": {
+          "null_count": 1454,
+          "blank_string_count": 0,
+          "total_missing_or_blank": 1454,
+          "missing_pct": 0.2683
+        },
+        "Quantity": {
+          "null_count": 0,
+          "blank_string_count": 0,
+          "total_missing_or_blank": 0,
+          "missing_pct": 0.0
+        },
+        "InvoiceDate": {
+          "null_count": 0,
+          "blank_string_count": 0,
+          "total_missing_or_blank": 0,
+          "missing_pct": 0.0
+        },
+        "Price": {
+          "null_count": 0,
+          "blank_string_count": 0,
+          "total_missing_or_blank": 0,
+          "missing_pct": 0.0
+        },
+        "Customer ID": {
+          "null_count": 135080,
+          "blank_string_count": 0,
+          "total_missing_or_blank": 135080,
+          "missing_pct": 24.9266
+        },
+        "Country": {
+          "null_count": 0,
+          "blank_string_count": 0,
+          "total_missing_or_blank": 0,
+          "missing_pct": 0.0
+        }
+      },
+      "raw_python_types": {
+        "Invoice": {
+          "int": 532619,
+          "str": 9291
+        },
+        "StockCode": {
+          "str": 54874,
+          "int": 487036
+        },
+        "Description": {
+          "str": 540455,
+          "NoneType": 1454,
+          "int": 1
+        },
+        "Quantity": {
+          "int": 541910
+        },
+        "InvoiceDate": {
+          "datetime": 541910
+        },
+        "Price": {
+          "float": 537406,
+          "int": 4504
+        },
+        "Customer ID": {
+          "int": 406830,
+          "NoneType": 135080
+        },
+        "Country": {
+          "str": 541910
+        }
+      },
+      "whitespace_trimmed_diffs": {
+        "Invoice": 0,
+        "StockCode": 0,
+        "Description": 113452,
+        "Quantity": 0,
+        "InvoiceDate": 0,
+        "Price": 0,
+        "Customer ID": 0,
+        "Country": 0
+      },
+      "invoice_prefix_counts": {
+        "A_6": "3",
+        "C_6": "9288",
+        "NUMERIC_6": "532619"
+      }
+    }
+  },
+  "combined_raw_stats": {
+    "rows": 1067371,
+    "distinct_invoices_raw": 53628,
+    "distinct_stockcodes_raw": 5305,
+    "distinct_stockcodes_upper_trimmed": 5131,
+    "distinct_descriptions_raw": 5698,
+    "distinct_customer_ids_nonnull": 5942,
+    "distinct_countries": 43,
+    "min_invoice_date": "2009-12-01T07:45:00",
+    "max_invoice_date": "2011-12-09T12:50:00",
+    "quantity_negative": 22950,
+    "quantity_zero": 0,
+    "quantity_positive": 1044421,
+    "quantity_non_numeric": 0,
+    "price_negative": 5,
+    "price_zero": 6202,
+    "price_positive": 1061164,
+    "price_non_numeric": 0,
+    "missing": {
+      "Invoice": {
+        "null_count": 0,
+        "blank_string_count": 0,
+        "total_missing_or_blank": 0,
+        "missing_pct": 0.0
+      },
+      "StockCode": {
+        "null_count": 0,
+        "blank_string_count": 0,
+        "total_missing_or_blank": 0,
+        "missing_pct": 0.0
+      },
+      "Description": {
+        "null_count": 4382,
+        "blank_string_count": 0,
+        "total_missing_or_blank": 4382,
+        "missing_pct": 0.4105
+      },
+      "Quantity": {
+        "null_count": 0,
+        "blank_string_count": 0,
+        "total_missing_or_blank": 0,
+        "missing_pct": 0.0
+      },
+      "InvoiceDate": {
+        "null_count": 0,
+        "blank_string_count": 0,
+        "total_missing_or_blank": 0,
+        "missing_pct": 0.0
+      },
+      "Price": {
+        "null_count": 0,
+        "blank_string_count": 0,
+        "total_missing_or_blank": 0,
+        "missing_pct": 0.0
+      },
+      "Customer ID": {
+        "null_count": 243007,
+        "blank_string_count": 0,
+        "total_missing_or_blank": 243007,
+        "missing_pct": 22.7669
+      },
+      "Country": {
+        "null_count": 0,
+        "blank_string_count": 0,
+        "total_missing_or_blank": 0,
+        "missing_pct": 0.0
+      }
+    },
+    "raw_python_types": {
+      "Invoice": {
+        "int": 1047871,
+        "str": 19500
+      },
+      "StockCode": {
+        "int": 932385,
+        "str": 134986
+      },
+      "Description": {
+        "str": 1062985,
+        "NoneType": 4382,
+        "int": 4
+      },
+      "Quantity": {
+        "int": 1067371
+      },
+      "InvoiceDate": {
+        "datetime": 1067371
+      },
+      "Price": {
+        "float": 1057347,
+        "int": 10024
+      },
+      "Customer ID": {
+        "int": 824364,
+        "NoneType": 243007
+      },
+      "Country": {
+        "str": 1067371
+      }
+    },
+    "whitespace_trimmed_diffs": {
+      "Invoice": 0,
+      "StockCode": 1,
+      "Description": 213035,
+      "Quantity": 0,
+      "InvoiceDate": 0,
+      "Price": 0,
+      "Customer ID": 0,
+      "Country": 0
+    },
+    "invoice_prefix_counts": {
+      "A_6": "6",
+      "C_6": "19494",
+      "NUMERIC_6": "1047871"
+    }
+  },
+  "combined_no_overlap_stats": {
+    "rows": 1044848,
+    "distinct_invoices_raw": 53628,
+    "distinct_stockcodes_raw": 5305,
+    "distinct_stockcodes_upper_trimmed": 5131,
+    "distinct_customer_ids_nonnull": 5942,
+    "distinct_countries": 43,
+    "min_invoice_date": "2009-12-01T07:45:00",
+    "max_invoice_date": "2011-12-09T12:50:00",
+    "quantity_negative": 22557,
+    "quantity_zero": 0,
+    "quantity_positive": 1022291,
+    "price_negative": 5,
+    "price_zero": 6024,
+    "price_positive": 1038819,
+    "missing": {
+      "Invoice": 0,
+      "StockCode": 0,
+      "Description": 4275,
+      "Quantity": 0,
+      "InvoiceDate": 0,
+      "Price": 0,
+      "Customer ID": 235287,
+      "Country": 0
+    }
+  },
+  "combined_dedup_stats": {
+    "rows": 1033036,
+    "distinct_invoices_raw": 53628,
+    "distinct_stockcodes_raw": 5305,
+    "distinct_stockcodes_upper_trimmed": 5131,
+    "distinct_customer_ids_nonnull": 5942,
+    "distinct_countries": 43,
+    "min_invoice_date": "2009-12-01T07:45:00",
+    "max_invoice_date": "2011-12-09T12:50:00",
+    "quantity_negative": 22496,
+    "quantity_zero": 0,
+    "quantity_positive": 1010540,
+    "price_negative": 5,
+    "price_zero": 6014,
+    "price_positive": 1027017,
+    "missing": {
+      "Invoice": 0,
+      "StockCode": 0,
+      "Description": 4275,
+      "Quantity": 0,
+      "InvoiceDate": 0,
+      "Price": 0,
+      "Customer ID": 235151,
+      "Country": 0
+    }
+  },
+  "data_quality_extras": {
+    "non_int_quantity_count": 0,
+    "non_int_customer_id_count": 0,
+    "customer_id_length_counts": {
+      "5": 824364
+    },
+    "non_digit_customer_id_examples": [],
+    "non_datetime_rows_sample": [],
+    "non_numeric_price_rows_sample": [],
+    "nonzero_second_timestamp_count": 0,
+    "midnight_timestamp_count": 0,
+    "price_more_than_2dp_count": 18,
+    "price_more_than_2dp_top_examples": {
+      "PADS=0.001": 17,
+      "BANK CHARGES=0.001": 1
+    },
+    "non_standard_invoice_examples": {
+      "A_6": [
+        "'A506401'",
+        "'A516228'",
+        "'A528059'",
+        "'A563185'",
+        "'A563186'",
+        "'A563187'"
+      ]
+    },
+    "invoice_prefix_counts_dedup": {
+      "NUMERIC_6": 1013926,
+      "C_6": 19104,
+      "A_6": 6
+    },
+    "stockcode_case_collisions": [
+      {
+        "stock_norm": "15056BL",
+        "variant_count": 2,
+        "raw_variants": [
+          "15056BL",
+          "15056bl"
+        ]
+      },
+      {
+        "stock_norm": "15056N",
+        "variant_count": 2,
+        "raw_variants": [
+          "15056N",
+          "15056n"
+        ]
+      },
+      {
+        "stock_norm": "15056P",
+        "variant_count": 2,
+        "raw_variants": [
+          "15056P",
+          "15056p"
+        ]
+      },
+      {
+        "stock_norm": "15060B",
+        "variant_count": 2,
+        "raw_variants": [
+          "15060B",
+          "15060b"
+        ]
+      },
+      {
+        "stock_norm": "18096C",
+        "variant_count": 2,
+        "raw_variants": [
+          "18096C",
+          "18096c"
+        ]
+      },
+      {
+        "stock_norm": "18098C",
+        "variant_count": 2,
+        "raw_variants": [
+          "18098C",
+          "18098c"
+        ]
+      },
+      {
+        "stock_norm": "35004C",
+        "variant_count": 2,
+        "raw_variants": [
+          "35004C",
+          "35004c"
+        ]
+      },
+      {
+        "stock_norm": "35004P",
+        "variant_count": 2,
+        "raw_variants": [
+          "35004P",
+          "35004p"
+        ]
+      },
+      {
+        "stock_norm": "35004S",
+        "variant_count": 2,
+        "raw_variants": [
+          "35004S",
+          "35004s"
+        ]
+      },
+      {
+        "stock_norm": "35809A",
+        "variant_count": 2,
+        "raw_variants": [
+          "35809A",
+          "35809a"
+        ]
+      },
+      {
+        "stock_norm": "37482B",
+        "variant_count": 2,
+        "raw_variants": [
+          "37482B",
+          "37482b"
+        ]
+      },
+      {
+        "stock_norm": "37482P",
+        "variant_count": 2,
+        "raw_variants": [
+          "37482P",
+          "37482p"
+        ]
+      },
+      {
+        "stock_norm": "37494A",
+        "variant_count": 2,
+        "raw_variants": [
+          "37494A",
+          "37494a"
+        ]
+      },
+      {
+        "stock_norm": "46776A",
+        "variant_count": 2,
+        "raw_variants": [
+          "46776A",
+          "46776a"
+        ]
+      },
+      {
+        "stock_norm": "46776B",
+        "variant_count": 2,
+        "raw_variants": [
+          "46776B",
+          "46776b"
+        ]
+      },
+      {
+        "stock_norm": "46776E",
+        "variant_count": 2,
+        "raw_variants": [
+          "46776E",
+          "46776e"
+        ]
+      },
+      {
+        "stock_norm": "46776F",
+        "variant_count": 2,
+        "raw_variants": [
+          "46776F",
+          "46776f"
+        ]
+      },
+      {
+        "stock_norm": "47503J",
+        "variant_count": 2,
+        "raw_variants": [
+          "47503J",
+          "47503J "
+        ]
+      },
+      {
+        "stock_norm": "47518F",
+        "variant_count": 2,
+        "raw_variants": [
+          "47518F",
+          "47518f"
+        ]
+      },
+      {
+        "stock_norm": "47556B",
+        "variant_count": 2,
+        "raw_variants": [
+          "47556B",
+          "47556b"
+        ]
+      },
+      {
+        "stock_norm": "47559B",
+        "variant_count": 2,
+        "raw_variants": [
+          "47559B",
+          "47559b"
+        ]
+      },
+      {
+        "stock_norm": "47566B",
+        "variant_count": 2,
+        "raw_variants": [
+          "47566B",
+          "47566b"
+        ]
+      },
+      {
+        "stock_norm": "47567B",
+        "variant_count": 2,
+        "raw_variants": [
+          "47567B",
+          "47567b"
+        ]
+      },
+      {
+        "stock_norm": "47570B",
+        "variant_count": 2,
+        "raw_variants": [
+          "47570B",
+          "47570b"
+        ]
+      },
+      {
+        "stock_norm": "47590A",
+        "variant_count": 2,
+        "raw_variants": [
+          "47590A",
+          "47590a"
+        ]
+      },
+      {
+        "stock_norm": "47590B",
+        "variant_count": 2,
+        "raw_variants": [
+          "47590B",
+          "47590b"
+        ]
+      },
+      {
+        "stock_norm": "47591B",
+        "variant_count": 2,
+        "raw_variants": [
+          "47591B",
+          "47591b"
+        ]
+      },
+      {
+        "stock_norm": "47591C",
+        "variant_count": 2,
+        "raw_variants": [
+          "47591C",
+          "47591c"
+        ]
+      },
+      {
+        "stock_norm": "47591D",
+        "variant_count": 2,
+        "raw_variants": [
+          "47591D",
+          "47591d"
+        ]
+      },
+      {
+        "stock_norm": "47593A",
+        "variant_count": 2,
+        "raw_variants": [
+          "47593A",
+          "47593a"
+        ]
+      },
+      {
+        "stock_norm": "47593B",
+        "variant_count": 2,
+        "raw_variants": [
+          "47593B",
+          "47593b"
+        ]
+      },
+      {
+        "stock_norm": "47594A",
+        "variant_count": 2,
+        "raw_variants": [
+          "47594A",
+          "47594a"
+        ]
+      },
+      {
+        "stock_norm": "48173C",
+        "variant_count": 2,
+        "raw_variants": [
+          "48173C",
+          "48173c"
+        ]
+      },
+      {
+        "stock_norm": "51014C",
+        "variant_count": 2,
+        "raw_variants": [
+          "51014C",
+          "51014c"
+        ]
+      },
+      {
+        "stock_norm": "72349B",
+        "variant_count": 2,
+        "raw_variants": [
+          "72349B",
+          "72349b"
+        ]
+      },
+      {
+        "stock_norm": "72351A",
+        "variant_count": 2,
+        "raw_variants": [
+          "72351A",
+          "72351a"
+        ]
+      },
+      {
+        "stock_norm": "72529W",
+        "variant_count": 2,
+        "raw_variants": [
+          "72529W",
+          "72529w"
+        ]
+      },
+      {
+        "stock_norm": "72801C",
+        "variant_count": 2,
+        "raw_variants": [
+          "72801C",
+          "72801c"
+        ]
+      },
+      {
+        "stock_norm": "72801D",
+        "variant_count": 2,
+        "raw_variants": [
+          "72801D",
+          "72801d"
+        ]
+      },
+      {
+        "stock_norm": "72801E",
+        "variant_count": 2,
+        "raw_variants": [
+          "72801E",
+          "72801e"
+        ]
+      },
+      {
+        "stock_norm": "72801G",
+        "variant_count": 2,
+        "raw_variants": [
+          "72801G",
+          "72801g"
+        ]
+      },
+      {
+        "stock_norm": "72802A",
+        "variant_count": 2,
+        "raw_variants": [
+          "72802A",
+          "72802a"
+        ]
+      },
+      {
+        "stock_norm": "72802C",
+        "variant_count": 2,
+        "raw_variants": [
+          "72802C",
+          "72802c"
+        ]
+      },
+      {
+        "stock_norm": "72803B",
+        "variant_count": 2,
+        "raw_variants": [
+          "72803B",
+          "72803b"
+        ]
+      },
+      {
+        "stock_norm": "72807A",
+        "variant_count": 2,
+        "raw_variants": [
+          "72807A",
+          "72807a"
+        ]
+      },
+      {
+        "stock_norm": "72807B",
+        "variant_count": 2,
+        "raw_variants": [
+          "72807B",
+          "72807b"
+        ]
+      },
+      {
+        "stock_norm": "72807C",
+        "variant_count": 2,
+        "raw_variants": [
+          "72807C",
+          "72807c"
+        ]
+      },
+      {
+        "stock_norm": "79051A",
+        "variant_count": 2,
+        "raw_variants": [
+          "79051A",
+          "79051a"
+        ]
+      },
+      {
+        "stock_norm": "79066K",
+        "variant_count": 2,
+        "raw_variants": [
+          "79066K",
+          "79066k"
+        ]
+      },
+      {
+        "stock_norm": "79070B",
+        "variant_count": 2,
+        "raw_variants": [
+          "79070B",
+          "79070b"
+        ]
+      },
+      {
+        "stock_norm": "79302M",
+        "variant_count": 2,
+        "raw_variants": [
+          "79302M",
+          "79302m"
+        ]
+      },
+      {
+        "stock_norm": "79342B",
+        "variant_count": 2,
+        "raw_variants": [
+          "79342B",
+          "79342b"
+        ]
+      },
+      {
+        "stock_norm": "82001S",
+        "variant_count": 2,
+        "raw_variants": [
+          "82001S",
+          "82001s"
+        ]
+      },
+      {
+        "stock_norm": "82494L",
+        "variant_count": 2,
+        "raw_variants": [
+          "82494L",
+          "82494l"
+        ]
+      },
+      {
+        "stock_norm": "82613A",
+        "variant_count": 2,
+        "raw_variants": [
+          "82613A",
+          "82613a"
+        ]
+      },
+      {
+        "stock_norm": "82613B",
+        "variant_count": 2,
+        "raw_variants": [
+          "82613B",
+          "82613b"
+        ]
+      },
+      {
+        "stock_norm": "82613C",
+        "variant_count": 2,
+        "raw_variants": [
+          "82613C",
+          "82613c"
+        ]
+      },
+      {
+        "stock_norm": "84029C",
+        "variant_count": 2,
+        "raw_variants": [
+          "84029C",
+          "84029c"
+        ]
+      },
+      {
+        "stock_norm": "84030B",
+        "variant_count": 2,
+        "raw_variants": [
+          "84030B",
+          "84030b"
+        ]
+      },
+      {
+        "stock_norm": "84030C",
+        "variant_count": 2,
+        "raw_variants": [
+          "84030C",
+          "84030c"
+        ]
+      },
+      {
+        "stock_norm": "84030E",
+        "variant_count": 2,
+        "raw_variants": [
+          "84030E",
+          "84030e"
+        ]
+      },
+      {
+        "stock_norm": "84031A",
+        "variant_count": 2,
+        "raw_variants": [
+          "84031A",
+          "84031a"
+        ]
+      },
+      {
+        "stock_norm": "84031B",
+        "variant_count": 2,
+        "raw_variants": [
+          "84031B",
+          "84031b"
+        ]
+      },
+      {
+        "stock_norm": "84406B",
+        "variant_count": 2,
+        "raw_variants": [
+          "84406B",
+          "84406b"
+        ]
+      },
+      {
+        "stock_norm": "84509A",
+        "variant_count": 2,
+        "raw_variants": [
+          "84509A",
+          "84509a"
+        ]
+      },
+      {
+        "stock_norm": "84509B",
+        "variant_count": 2,
+        "raw_variants": [
+          "84509B",
+          "84509b"
+        ]
+      },
+      {
+        "stock_norm": "84509C",
+        "variant_count": 2,
+        "raw_variants": [
+          "84509C",
+          "84509c"
+        ]
+      },
+      {
+        "stock_norm": "84509E",
+        "variant_count": 2,
+        "raw_variants": [
+          "84509E",
+          "84509e"
+        ]
+      },
+      {
+        "stock_norm": "84509G",
+        "variant_count": 2,
+        "raw_variants": [
+          "84509G",
+          "84509g"
+        ]
+      },
+      {
+        "stock_norm": "84510A",
+        "variant_count": 2,
+        "raw_variants": [
+          "84510A",
+          "84510a"
+        ]
+      },
+      {
+        "stock_norm": "84510B",
+        "variant_count": 2,
+        "raw_variants": [
+          "84510B",
+          "84510b"
+        ]
+      },
+      {
+        "stock_norm": "84510C",
+        "variant_count": 2,
+        "raw_variants": [
+          "84510C",
+          "84510c"
+        ]
+      },
+      {
+        "stock_norm": "84510E",
+        "variant_count": 2,
+        "raw_variants": [
+          "84510E",
+          "84510e"
+        ]
+      },
+      {
+        "stock_norm": "84520B",
+        "variant_count": 2,
+        "raw_variants": [
+          "84520B",
+          "84520b"
+        ]
+      },
+      {
+        "stock_norm": "84534B",
+        "variant_count": 2,
+        "raw_variants": [
+          "84534B",
+          "84534b"
+        ]
+      },
+      {
+        "stock_norm": "84536A",
+        "variant_count": 2,
+        "raw_variants": [
+          "84536A",
+          "84536a"
+        ]
+      },
+      {
+        "stock_norm": "84536B",
+        "variant_count": 2,
+        "raw_variants": [
+          "84536B",
+          "84536b"
+        ]
+      },
+      {
+        "stock_norm": "84558A",
+        "variant_count": 2,
+        "raw_variants": [
+          "84558A",
+          "84558a"
+        ]
+      },
+      {
+        "stock_norm": "84559A",
+        "variant_count": 2,
+        "raw_variants": [
+          "84559A",
+          "84559a"
+        ]
+      },
+      {
+        "stock_norm": "84559B",
+        "variant_count": 2,
+        "raw_variants": [
+          "84559B",
+          "84559b"
+        ]
+      },
+      {
+        "stock_norm": "84559D",
+        "variant_count": 2,
+        "raw_variants": [
+          "84559D",
+          "84559d"
+        ]
+      },
+      {
+        "stock_norm": "84596B",
+        "variant_count": 2,
+        "raw_variants": [
+          "84596B",
+          "84596b"
+        ]
+      },
+      {
+        "stock_norm": "84596E",
+        "variant_count": 2,
+        "raw_variants": [
+          "84596E",
+          "84596e"
+        ]
+      },
+      {
+        "stock_norm": "84596F",
+        "variant_count": 2,
+        "raw_variants": [
+          "84596F",
+          "84596f"
+        ]
+      },
+      {
+        "stock_norm": "84596G",
+        "variant_count": 2,
+        "raw_variants": [
+          "84596G",
+          "84596g"
+        ]
+      },
+      {
+        "stock_norm": "84596J",
+        "variant_count": 2,
+        "raw_variants": [
+          "84596J",
+          "84596j"
+        ]
+      },
+      {
+        "stock_norm": "84596L",
+        "variant_count": 2,
+        "raw_variants": [
+          "84596L",
+          "84596l"
+        ]
+      },
+      {
+        "stock_norm": "84660A",
+        "variant_count": 2,
+        "raw_variants": [
+          "84660A",
+          "84660a"
+        ]
+      },
+      {
+        "stock_norm": "84660B",
+        "variant_count": 2,
+        "raw_variants": [
+          "84660B",
+          "84660b"
+        ]
+      },
+      {
+        "stock_norm": "84660C",
+        "variant_count": 2,
+        "raw_variants": [
+          "84660C",
+          "84660c"
+        ]
+      },
+      {
+        "stock_norm": "84661A",
+        "variant_count": 2,
+        "raw_variants": [
+          "84661A",
+          "84661a"
+        ]
+      },
+      {
+        "stock_norm": "84661B",
+        "variant_count": 2,
+        "raw_variants": [
+          "84661B",
+          "84661b"
+        ]
+      },
+      {
+        "stock_norm": "84661C",
+        "variant_count": 2,
+        "raw_variants": [
+          "84661C",
+          "84661c"
+        ]
+      },
+      {
+        "stock_norm": "84705B",
+        "variant_count": 2,
+        "raw_variants": [
+          "84705B",
+          "84705b"
+        ]
+      },
+      {
+        "stock_norm": "84795B",
+        "variant_count": 2,
+        "raw_variants": [
+          "84795B",
+          "84795b"
+        ]
+      },
+      {
+        "stock_norm": "84796A",
+        "variant_count": 2,
+        "raw_variants": [
+          "84796A",
+          "84796a"
+        ]
+      },
+      {
+        "stock_norm": "84796B",
+        "variant_count": 2,
+        "raw_variants": [
+          "84796B",
+          "84796b"
+        ]
+      },
+      {
+        "stock_norm": "84797A",
+        "variant_count": 2,
+        "raw_variants": [
+          "84797A",
+          "84797a"
+        ]
+      },
+      {
+        "stock_norm": "84797B",
+        "variant_count": 2,
+        "raw_variants": [
+          "84797B",
+          "84797b"
+        ]
+      },
+      {
+        "stock_norm": "84867A",
+        "variant_count": 2,
+        "raw_variants": [
+          "84867A",
+          "84867a"
+        ]
+      },
+      {
+        "stock_norm": "84867B",
+        "variant_count": 2,
+        "raw_variants": [
+          "84867B",
+          "84867b"
+        ]
+      },
+      {
+        "stock_norm": "84872A",
+        "variant_count": 2,
+        "raw_variants": [
+          "84872A",
+          "84872a"
+        ]
+      },
+      {
+        "stock_norm": "84873A",
+        "variant_count": 2,
+        "raw_variants": [
+          "84873A",
+          "84873a"
+        ]
+      },
+      {
+        "stock_norm": "84884A",
+        "variant_count": 2,
+        "raw_variants": [
+          "84884A",
+          "84884a"
+        ]
+      },
+      {
+        "stock_norm": "84912A",
+        "variant_count": 2,
+        "raw_variants": [
+          "84912A",
+          "84912a"
+        ]
+      },
+      {
+        "stock_norm": "84951B",
+        "variant_count": 2,
+        "raw_variants": [
+          "84951B",
+          "84951b"
+        ]
+      },
+      {
+        "stock_norm": "84968A",
+        "variant_count": 2,
+        "raw_variants": [
+          "84968A",
+          "84968a"
+        ]
+      },
+      {
+        "stock_norm": "84968B",
+        "variant_count": 2,
+        "raw_variants": [
+          "84968B",
+          "84968b"
+        ]
+      },
+      {
+        "stock_norm": "84968D",
+        "variant_count": 2,
+        "raw_variants": [
+          "84968D",
+          "84968d"
+        ]
+      },
+      {
+        "stock_norm": "84968E",
+        "variant_count": 2,
+        "raw_variants": [
+          "84968E",
+          "84968e"
+        ]
+      },
+      {
+        "stock_norm": "84968F",
+        "variant_count": 2,
+        "raw_variants": [
+          "84968F",
+          "84968f"
+        ]
+      },
+      {
+        "stock_norm": "84970L",
+        "variant_count": 2,
+        "raw_variants": [
+          "84970L",
+          "84970l"
+        ]
+      },
+      {
+        "stock_norm": "84970S",
+        "variant_count": 2,
+        "raw_variants": [
+          "84970S",
+          "84970s"
+        ]
+      },
+      {
+        "stock_norm": "84971L",
+        "variant_count": 2,
+        "raw_variants": [
+          "84971L",
+          "84971l"
+        ]
+      },
+      {
+        "stock_norm": "84971S",
+        "variant_count": 2,
+        "raw_variants": [
+          "84971S",
+          "84971s"
+        ]
+      },
+      {
+        "stock_norm": "84985A",
+        "variant_count": 2,
+        "raw_variants": [
+          "84985A",
+          "84985a"
+        ]
+      },
+      {
+        "stock_norm": "84985B",
+        "variant_count": 2,
+        "raw_variants": [
+          "84985B",
+          "84985b"
+        ]
+      },
+      {
+        "stock_norm": "84986B",
+        "variant_count": 2,
+        "raw_variants": [
+          "84986B",
+          "84986b"
+        ]
+      },
+      {
+        "stock_norm": "84989A",
+        "variant_count": 2,
+        "raw_variants": [
+          "84989A",
+          "84989a"
+        ]
+      },
+      {
+        "stock_norm": "84989B",
+        "variant_count": 2,
+        "raw_variants": [
+          "84989B",
+          "84989b"
+        ]
+      },
+      {
+        "stock_norm": "84993A",
+        "variant_count": 2,
+        "raw_variants": [
+          "84993A",
+          "84993a"
+        ]
+      },
+      {
+        "stock_norm": "84993B",
+        "variant_count": 2,
+        "raw_variants": [
+          "84993B",
+          "84993b"
+        ]
+      },
+      {
+        "stock_norm": "84997A",
+        "variant_count": 2,
+        "raw_variants": [
+          "84997A",
+          "84997a"
+        ]
+      },
+      {
+        "stock_norm": "84997B",
+        "variant_count": 2,
+        "raw_variants": [
+          "84997B",
+          "84997b"
+        ]
+      },
+      {
+        "stock_norm": "84997C",
+        "variant_count": 2,
+        "raw_variants": [
+          "84997C",
+          "84997c"
+        ]
+      },
+      {
+        "stock_norm": "84997D",
+        "variant_count": 2,
+        "raw_variants": [
+          "84997D",
+          "84997d"
+        ]
+      },
+      {
+        "stock_norm": "85014A",
+        "variant_count": 2,
+        "raw_variants": [
+          "85014A",
+          "85014a"
+        ]
+      },
+      {
+        "stock_norm": "85014B",
+        "variant_count": 2,
+        "raw_variants": [
+          "85014B",
+          "85014b"
+        ]
+      },
+      {
+        "stock_norm": "85034A",
+        "variant_count": 2,
+        "raw_variants": [
+          "85034A",
+          "85034a"
+        ]
+      },
+      {
+        "stock_norm": "85034B",
+        "variant_count": 2,
+        "raw_variants": [
+          "85034B",
+          "85034b"
+        ]
+      },
+      {
+        "stock_norm": "85035A",
+        "variant_count": 2,
+        "raw_variants": [
+          "85035A",
+          "85035a"
+        ]
+      },
+      {
+        "stock_norm": "85035B",
+        "variant_count": 2,
+        "raw_variants": [
+          "85035B",
+          "85035b"
+        ]
+      },
+      {
+        "stock_norm": "85035C",
+        "variant_count": 2,
+        "raw_variants": [
+          "85035C",
+          "85035c"
+        ]
+      },
+      {
+        "stock_norm": "85036A",
+        "variant_count": 2,
+        "raw_variants": [
+          "85036A",
+          "85036a"
+        ]
+      },
+      {
+        "stock_norm": "85036B",
+        "variant_count": 2,
+        "raw_variants": [
+          "85036B",
+          "85036b"
+        ]
+      },
+      {
+        "stock_norm": "85039A",
+        "variant_count": 2,
+        "raw_variants": [
+          "85039A",
+          "85039a"
+        ]
+      },
+      {
+        "stock_norm": "85039B",
+        "variant_count": 2,
+        "raw_variants": [
+          "85039B",
+          "85039b"
+        ]
+      },
+      {
+        "stock_norm": "85040A",
+        "variant_count": 2,
+        "raw_variants": [
+          "85040A",
+          "85040a"
+        ]
+      },
+      {
+        "stock_norm": "85040B",
+        "variant_count": 2,
+        "raw_variants": [
+          "85040B",
+          "85040b"
+        ]
+      },
+      {
+        "stock_norm": "85049A",
+        "variant_count": 2,
+        "raw_variants": [
+          "85049A",
+          "85049a"
+        ]
+      },
+      {
+        "stock_norm": "85049B",
+        "variant_count": 2,
+        "raw_variants": [
+          "85049B",
+          "85049b"
+        ]
+      },
+      {
+        "stock_norm": "85049C",
+        "variant_count": 2,
+        "raw_variants": [
+          "85049C",
+          "85049c"
+        ]
+      },
+      {
+        "stock_norm": "85049D",
+        "variant_count": 2,
+        "raw_variants": [
+          "85049D",
+          "85049d"
+        ]
+      },
+      {
+        "stock_norm": "85049E",
+        "variant_count": 2,
+        "raw_variants": [
+          "85049E",
+          "85049e"
+        ]
+      },
+      {
+        "stock_norm": "85049G",
+        "variant_count": 2,
+        "raw_variants": [
+          "85049G",
+          "85049g"
+        ]
+      },
+      {
+        "stock_norm": "85099B",
+        "variant_count": 2,
+        "raw_variants": [
+          "85099B",
+          "85099b"
+        ]
+      },
+      {
+        "stock_norm": "85099C",
+        "variant_count": 2,
+        "raw_variants": [
+          "85099C",
+          "85099c"
+        ]
+      },
+      {
+        "stock_norm": "85099F",
+        "variant_count": 2,
+        "raw_variants": [
+          "85099F",
+          "85099f"
+        ]
+      },
+      {
+        "stock_norm": "85114A",
+        "variant_count": 2,
+        "raw_variants": [
+          "85114A",
+          "85114a"
+        ]
+      },
+      {
+        "stock_norm": "85114B",
+        "variant_count": 2,
+        "raw_variants": [
+          "85114B",
+          "85114b"
+        ]
+      },
+      {
+        "stock_norm": "85114C",
+        "variant_count": 2,
+        "raw_variants": [
+          "85114C",
+          "85114c"
+        ]
+      },
+      {
+        "stock_norm": "85123A",
+        "variant_count": 2,
+        "raw_variants": [
+          "85123A",
+          "85123a"
+        ]
+      },
+      {
+        "stock_norm": "85124A",
+        "variant_count": 2,
+        "raw_variants": [
+          "85124A",
+          "85124a"
+        ]
+      },
+      {
+        "stock_norm": "85124B",
+        "variant_count": 2,
+        "raw_variants": [
+          "85124B",
+          "85124b"
+        ]
+      },
+      {
+        "stock_norm": "85124C",
+        "variant_count": 2,
+        "raw_variants": [
+          "85124C",
+          "85124c"
+        ]
+      },
+      {
+        "stock_norm": "85132A",
+        "variant_count": 2,
+        "raw_variants": [
+          "85132A",
+          "85132a"
+        ]
+      },
+      {
+        "stock_norm": "85132B",
+        "variant_count": 2,
+        "raw_variants": [
+          "85132B",
+          "85132b"
+        ]
+      },
+      {
+        "stock_norm": "85132C",
+        "variant_count": 2,
+        "raw_variants": [
+          "85132C",
+          "85132c"
+        ]
+      },
+      {
+        "stock_norm": "85159B",
+        "variant_count": 2,
+        "raw_variants": [
+          "85159B",
+          "85159b"
+        ]
+      },
+      {
+        "stock_norm": "85160A",
+        "variant_count": 2,
+        "raw_variants": [
+          "85160A",
+          "85160a"
+        ]
+      },
+      {
+        "stock_norm": "85160B",
+        "variant_count": 2,
+        "raw_variants": [
+          "85160B",
+          "85160b"
+        ]
+      },
+      {
+        "stock_norm": "85164B",
+        "variant_count": 2,
+        "raw_variants": [
+          "85164B",
+          "85164b"
+        ]
+      },
+      {
+        "stock_norm": "85179A",
+        "variant_count": 2,
+        "raw_variants": [
+          "85179A",
+          "85179a"
+        ]
+      },
+      {
+        "stock_norm": "85184C",
+        "variant_count": 2,
+        "raw_variants": [
+          "85184C",
+          "85184c"
+        ]
+      },
+      {
+        "stock_norm": "85184D",
+        "variant_count": 2,
+        "raw_variants": [
+          "85184D",
+          "85184d"
+        ]
+      },
+      {
+        "stock_norm": "85231B",
+        "variant_count": 2,
+        "raw_variants": [
+          "85231B",
+          "85231b"
+        ]
+      },
+      {
+        "stock_norm": "85231E",
+        "variant_count": 2,
+        "raw_variants": [
+          "85231E",
+          "85231e"
+        ]
+      },
+      {
+        "stock_norm": "85231G",
+        "variant_count": 2,
+        "raw_variants": [
+          "85231G",
+          "85231g"
+        ]
+      },
+      {
+        "stock_norm": "85232A",
+        "variant_count": 2,
+        "raw_variants": [
+          "85232A",
+          "85232a"
+        ]
+      },
+      {
+        "stock_norm": "85232B",
+        "variant_count": 2,
+        "raw_variants": [
+          "85232B",
+          "85232b"
+        ]
+      },
+      {
+        "stock_norm": "85232D",
+        "variant_count": 2,
+        "raw_variants": [
+          "85232D",
+          "85232d"
+        ]
+      },
+      {
+        "stock_norm": "90183C",
+        "variant_count": 2,
+        "raw_variants": [
+          "90183C",
+          "90183c"
+        ]
+      },
+      {
+        "stock_norm": "90184C",
+        "variant_count": 2,
+        "raw_variants": [
+          "90184C",
+          "90184c"
+        ]
+      },
+      {
+        "stock_norm": "M",
+        "variant_count": 2,
+        "raw_variants": [
+          "M",
+          "m"
+        ]
+      }
+    ],
+    "invoice_multi_country_count": 0,
+    "invoice_multi_cust_count": 0,
+    "invoice_mixed_null_nonnull_cust_count": 0,
+    "invoice_multi_date_count": 0,
+    "invoice_mixed_pos_neg_qty_count": 0,
+    "cust_multi_country_count": 13,
+    "cust_multi_country_examples": {
+      "12370": [
+        "Austria",
+        "Cyprus"
+      ],
+      "12394": [
+        "Belgium",
+        "Denmark"
+      ],
+      "12413": [
+        "France",
+        "Spain"
+      ],
+      "12417": [
+        "Belgium",
+        "Spain"
+      ],
+      "12422": [
+        "Australia",
+        "Switzerland"
+      ],
+      "12423": [
+        "Belgium",
+        "Denmark"
+      ],
+      "12429": [
+        "Austria",
+        "Denmark"
+      ],
+      "12431": [
+        "Australia",
+        "Belgium"
+      ],
+      "12449": [
+        "Belgium",
+        "Denmark"
+      ],
+      "12455": [
+        "Cyprus",
+        "Spain"
+      ]
+    },
+    "sc_multi_desc_raw_count": 1210,
+    "sc_multi_desc_norm_count": 1190,
+    "sc_multi_desc_examples": {
+      "10080": [
+        "CHECK",
+        "GROOVY CACTUS INFLATABLE"
+      ],
+      "10120": [
+        "DOGGY RUBBER",
+        "ZEBRA INVCING ERROR"
+      ],
+      "10133": [
+        "COLOURING PENCILS BROWN TUBE",
+        "DAMAGED"
+      ],
+      "15056N": [
+        "EDWARDIAN PARASOL NATURAL",
+        "WEDDING CO RETURNS?"
+      ],
+      "15058A": [
+        "BLUE POLKADOT GARDEN PARASOL",
+        "BLUE WHITE SPOTS GARDEN PARASOL",
+        "WET/RUSTY"
+      ],
+      "15058B": [
+        "PINK POLKADOT GARDEN PARASOL",
+        "PINK WHITE SPOTS GARDEN PARASOL"
+      ],
+      "15058C": [
+        "ICE CREAM DESIGN GARDEN PARASOL",
+        "WET/RUSTY"
+      ],
+      "16008": [
+        "CHECK",
+        "SMALL FOLDING SCISSOR(POINTED EDGE)"
+      ],
+      "16012": [
+        "FOOD/DRINK SPONGE STICKERS",
+        "FOOD/DRINK SPUNGE STICKERS"
+      ],
+      "16045": [
+        "CHECK",
+        "POPART WOODEN PENCILS ASST"
+      ],
+      "16151A": [
+        "FLOWER DES BLUE HANDBAG/ORANG HANDL",
+        "FLOWERS HANDBAG BLUE AND ORANGE",
+        "FOUND"
+      ],
+      "16156L": [
+        "WRAP CAROUSEL",
+        "WRAP, CAROUSEL"
+      ],
+      "16161U": [
+        "WRAP SUKI AND FRIENDS",
+        "WRAP,SUKI AND FRIENDS"
+      ],
+      "16162M": [
+        "ALAN HODGE CANT MAMAGE THIS SECTION",
+        "THE KING GIFT BAG 25X24X12CM"
+      ],
+      "16168M": [
+        "FOUND",
+        "FUNKY MONKEY GIFT BAG MEDIUM"
+      ]
+    },
+    "suspicious_descriptions_top30": {
+      "POSTAGE": 2079,
+      "DOTCOM POSTAGE": 1423,
+      "Manual": 1392,
+      "CERAMIC STRAWBERRY CAKE MONEY BANK": 928,
+      "CERAMIC HEART FAIRY CAKE MONEY BANK": 759,
+      "CERAMIC CHERRY CAKE MONEY BANK": 634,
+      "PIGGY BANK RETROSPOT ": 630,
+      "BROWN CHECK CAT DOORSTOP ": 457,
+      "CERAMIC PIRATE CHEST MONEY BANK": 293,
+      "RED/WHITE DOT MINI CASES": 259,
+      "POLKA DOT RAFFIA FOOD COVER": 213,
+      "Discount": 173,
+      "check": 160,
+      " RED/WHITE DOT MINI CASES": 147,
+      "SUNSET CHECK HAMMOCK": 113,
+      "RED POLKA DOT TISSUE BOX": 110,
+      "BANK ACCOUNT  GREETING  CARD ": 109,
+      "SET/3 POLKA DOT STACKING TINS": 109,
+      "PAIR PADDED HANGERS PINK CHECK": 97,
+      "Bank Charges": 94,
+      "?": 90,
+      "CERAMIC LOVE HEART MONEY BANK": 87,
+      "ROBOT MUG IN DISPLAY BOX": 83,
+      "damages": 83,
+      "damaged": 81,
+      "BLUE YELLOW FLOWER PIGGY BANK": 50,
+      "POLKA DOT PISTACHIO PAIL": 49,
+      "HAND WARMER RED POLKA DOT": 46,
+      "AMAZON FEE": 36,
+      "CUBIC MUG PINK POLKA DOT": 29
+    },
+    "top15_descriptions": {
+      "WHITE HANGING HEART T-LIGHT HOLDER": 5740,
+      "REGENCY CAKESTAND 3 TIER": 4295,
+      "<NULL>": 4275,
+      "JUMBO BAG RED RETROSPOT": 3388,
+      "ASSORTED COLOUR BIRD ORNAMENT": 2868,
+      "PARTY BUNTING": 2730,
+      "STRAWBERRY CERAMIC TRINKET BOX": 2534,
+      "LUNCH BAG  BLACK SKULL.": 2447,
+      "JUMBO STORAGE BAG SUKI": 2387,
+      "JUMBO SHOPPER VINTAGE RED PAISLEY": 2232,
+      "HEART OF WICKER SMALL": 2219,
+      "60 TEATIME FAIRY CAKE CASES": 2193,
+      "LUNCH BAG SPACEBOY DESIGN ": 2149,
+      "BAKING SET 9 PIECE RETROSPOT ": 2135,
+      "LUNCH BAG CARS BLUE": 2134
+    }
+  },
+  "overlap_and_duplicates": {
+    "sheet_1": "Year 2009-2010",
+    "sheet_2": "Year 2010-2011",
+    "s1_rows_on_or_after_2010_12_10": 0,
+    "s2_rows_before_2010_12_01": 0,
+    "s1_total_rows": 525461,
+    "s1_unique_rows": 518596,
+    "s1_within_sheet_exact_dups": 6865,
+    "s1_overlap_dec1_9_rows": 22523,
+    "s1_overlap_dec1_9_unique": 22202,
+    "s1_overlap_dec1_9_within_dups": 321,
+    "s2_total_rows": 541910,
+    "s2_unique_rows": 536642,
+    "s2_within_sheet_exact_dups": 5268,
+    "s2_overlap_dec1_9_rows": 22523,
+    "s2_overlap_dec1_9_unique": 22202,
+    "s2_overlap_dec1_9_within_dups": 321,
+    "overlap_multiset_intersection_rows": 22523,
+    "overlap_only_s1_rows": 0,
+    "overlap_only_s2_rows": 0,
+    "overlap_only_s1_samples": [],
+    "overlap_only_s2_samples": [],
+    "overlap_invoices_s1_count": 1088,
+    "overlap_invoices_s2_count": 1088,
+    "overlap_invoices_only_s1": [],
+    "overlap_invoices_only_s2": [],
+    "overlap_by_date": [
+      {
+        "date": "2010-12-01",
+        "Year 2009-2010": 3108,
+        "Year 2010-2011": 3108
+      },
+      {
+        "date": "2010-12-02",
+        "Year 2009-2010": 2109,
+        "Year 2010-2011": 2109
+      },
+      {
+        "date": "2010-12-03",
+        "Year 2009-2010": 2202,
+        "Year 2010-2011": 2202
+      },
+      {
+        "date": "2010-12-05",
+        "Year 2009-2010": 2725,
+        "Year 2010-2011": 2725
+      },
+      {
+        "date": "2010-12-06",
+        "Year 2009-2010": 3878,
+        "Year 2010-2011": 3878
+      },
+      {
+        "date": "2010-12-07",
+        "Year 2009-2010": 2963,
+        "Year 2010-2011": 2963
+      },
+      {
+        "date": "2010-12-08",
+        "Year 2009-2010": 2647,
+        "Year 2010-2011": 2647
+      },
+      {
+        "date": "2010-12-09",
+        "Year 2009-2010": 2891,
+        "Year 2010-2011": 2891
+      }
+    ],
+    "full_cross_sheet_intersection_rows": 22523,
+    "full_combined_total_rows": 1067371,
+    "full_combined_unique_rows": 1033036,
+    "full_combined_exact_dups": 34335,
+    "phase0_overlap_removed_rows": 22523,
+    "phase0_exact_dup_removed_after_overlap": 11812,
+    "phase0_final_dedup_rows": 1033036,
+    "diff_phase0_vs_global_unique": 0,
+    "repeated_inv_stock_pair_count": 11165,
+    "repeated_inv_stock_extra_rows": 11615,
+    "repeated_pairs_diff_qty": 10970,
+    "repeated_pairs_diff_price": 932,
+    "repeated_pairs_diff_timestamp": 10,
+    "repeated_pairs_diff_desc": 2,
+    "repeated_pairs_same_except_timestamp": 2
+  },
+  "stockcode_summary": {
+    "total_distinct_norm": 5131,
+    "by_pattern": [
+      {
+        "pattern": "5_DIGIT",
+        "distinct_codes": 3590,
+        "raw_rows": 932385,
+        "dedup_rows": 901941,
+        "sum_line_revenue": 16634980.18
+      },
+      {
+        "pattern": "5_DIGIT_1_2_ALPHA",
+        "distinct_codes": 1480,
+        "raw_rows": 128893,
+        "dedup_rows": 125115,
+        "sum_line_revenue": 2291286.0
+      },
+      {
+        "pattern": "NON_STANDARD",
+        "distinct_codes": 61,
+        "raw_rows": 6093,
+        "dedup_rows": 5980,
+        "sum_line_revenue": -70732.48
+      }
+    ],
+    "by_provisional_group": [
+      {
+        "provisional_group": "ACCOUNTING_ADJ_FEE",
+        "distinct_codes": 7,
+        "raw_rows": 1663,
+        "dedup_rows": 1620,
+        "sum_line_revenue": -488295.24999999994
+      },
+      {
+        "provisional_group": "DISCOUNT",
+        "distinct_codes": 1,
+        "raw_rows": 177,
+        "dedup_rows": 173,
+        "sum_line_revenue": -12879.63
+      },
+      {
+        "provisional_group": "MERCHANDISE_PROVISIONAL",
+        "distinct_codes": 5070,
+        "raw_rows": 1061278,
+        "dedup_rows": 1027056,
+        "sum_line_revenue": 18926266.18
+      },
+      {
+        "provisional_group": "PENDING_CONFIRMATION",
+        "distinct_codes": 45,
+        "raw_rows": 280,
+        "dedup_rows": 279,
+        "sum_line_revenue": 2819.5
+      },
+      {
+        "provisional_group": "POSTAGE_DELIVERY",
+        "distinct_codes": 3,
+        "raw_rows": 3850,
+        "dedup_rows": 3788,
+        "sum_line_revenue": 433410.51
+      },
+      {
+        "provisional_group": "TEST_ADMIN_SAMPLE",
+        "distinct_codes": 3,
+        "raw_rows": 121,
+        "dedup_rows": 118,
+        "sum_line_revenue": -5787.61
+      },
+      {
+        "provisional_group": "UNKNOWN_OR_AMBIGUOUS",
+        "distinct_codes": 2,
+        "raw_rows": 2,
+        "dedup_rows": 2,
+        "sum_line_revenue": 0.0
+      }
+    ],
+    "target_codes_details": [
+      {
+        "stock_norm": "ADJUST",
+        "raw_variants": "ADJUST",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "ACCOUNTING_ADJ_FEE",
+        "raw_rows": 67,
+        "dedup_rows": 67,
+        "sheets": "Year 2009-2010",
+        "distinct_desc_raw": 3,
+        "distinct_desc_norm": 3,
+        "missing_desc_rows": 0,
+        "qty_neg": 31,
+        "qty_zero": 0,
+        "qty_pos": 36,
+        "qty_min": -1,
+        "qty_median": 1.0,
+        "qty_max": 1,
+        "price_neg": 0,
+        "price_zero": 0,
+        "price_pos": 67,
+        "price_min": 4.57,
+        "price_median": 49.35,
+        "price_max": 5117.03,
+        "cust_nonnull": 61,
+        "cust_nonnull_pct": 91.04,
+        "inv_numeric": 36,
+        "inv_C": 31,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 6835.24,
+        "top_descriptions": "Adjustment by john on 26/01/2010 16 (38) | Adjustment by john on 26/01/2010 17 (26) | Adjustment by Peter on 24/05/2010 1 (3)"
+      },
+      {
+        "stock_norm": "ADJUST2",
+        "raw_variants": "ADJUST2",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "ACCOUNTING_ADJ_FEE",
+        "raw_rows": 3,
+        "dedup_rows": 3,
+        "sheets": "Year 2009-2010",
+        "distinct_desc_raw": 1,
+        "distinct_desc_norm": 1,
+        "missing_desc_rows": 0,
+        "qty_neg": 0,
+        "qty_zero": 0,
+        "qty_pos": 3,
+        "qty_min": 1,
+        "qty_median": 1.0,
+        "qty_max": 1,
+        "price_neg": 0,
+        "price_zero": 0,
+        "price_pos": 3,
+        "price_min": 72.45,
+        "price_median": 300.13,
+        "price_max": 358.47,
+        "cust_nonnull": 3,
+        "cust_nonnull_pct": 100.0,
+        "inv_numeric": 3,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 731.05,
+        "top_descriptions": "Adjustment by Peter on Jun 25 2010  (3)"
+      },
+      {
+        "stock_norm": "AMAZONFEE",
+        "raw_variants": "AMAZONFEE",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "ACCOUNTING_ADJ_FEE",
+        "raw_rows": 43,
+        "dedup_rows": 36,
+        "sheets": "Year 2009-2010|Year 2010-2011",
+        "distinct_desc_raw": 1,
+        "distinct_desc_norm": 1,
+        "missing_desc_rows": 0,
+        "qty_neg": 33,
+        "qty_zero": 0,
+        "qty_pos": 3,
+        "qty_min": -1,
+        "qty_median": -1.0,
+        "qty_max": 1,
+        "price_neg": 0,
+        "price_zero": 0,
+        "price_pos": 36,
+        "price_min": 1.0,
+        "price_median": 5942.57,
+        "price_max": 17836.46,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 3,
+        "inv_C": 33,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": -221520.5,
+        "top_descriptions": "AMAZON FEE (36)"
+      },
+      {
+        "stock_norm": "B",
+        "raw_variants": "B",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "ACCOUNTING_ADJ_FEE",
+        "raw_rows": 6,
+        "dedup_rows": 6,
+        "sheets": "Year 2009-2010|Year 2010-2011",
+        "distinct_desc_raw": 1,
+        "distinct_desc_norm": 1,
+        "missing_desc_rows": 0,
+        "qty_neg": 0,
+        "qty_zero": 0,
+        "qty_pos": 6,
+        "qty_min": 1,
+        "qty_median": 1.0,
+        "qty_max": 1,
+        "price_neg": 5,
+        "price_zero": 0,
+        "price_pos": 1,
+        "price_min": -53594.36,
+        "price_median": -24993.965,
+        "price_max": 11062.06,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 0,
+        "inv_C": 0,
+        "inv_A": 6,
+        "inv_other": 0,
+        "sum_line_revenue": -147614.08,
+        "top_descriptions": "Adjust bad debt (6)"
+      },
+      {
+        "stock_norm": "BANK CHARGES",
+        "raw_variants": "BANK CHARGES",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "ACCOUNTING_ADJ_FEE",
+        "raw_rows": 102,
+        "dedup_rows": 100,
+        "sheets": "Year 2009-2010|Year 2010-2011",
+        "distinct_desc_raw": 2,
+        "distinct_desc_norm": 1,
+        "missing_desc_rows": 0,
+        "qty_neg": 66,
+        "qty_zero": 0,
+        "qty_pos": 34,
+        "qty_min": -11,
+        "qty_median": -1.0,
+        "qty_max": 1,
+        "price_neg": 0,
+        "price_zero": 0,
+        "price_pos": 100,
+        "price_min": 0.001,
+        "price_median": 42.12,
+        "price_max": 18910.69,
+        "cust_nonnull": 37,
+        "cust_nonnull_pct": 37.0,
+        "inv_numeric": 34,
+        "inv_C": 66,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": -35482.25,
+        "top_descriptions": "Bank Charges (94) |  Bank Charges (6)"
+      },
+      {
+        "stock_norm": "C2",
+        "raw_variants": "C2",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "POSTAGE_DELIVERY",
+        "raw_rows": 282,
+        "dedup_rows": 277,
+        "sheets": "Year 2009-2010|Year 2010-2011",
+        "distinct_desc_raw": 1,
+        "distinct_desc_norm": 1,
+        "missing_desc_rows": 6,
+        "qty_neg": 7,
+        "qty_zero": 0,
+        "qty_pos": 270,
+        "qty_min": -1,
+        "qty_median": 1.0,
+        "qty_max": 200,
+        "price_neg": 0,
+        "price_zero": 3,
+        "price_pos": 274,
+        "price_min": 0.0,
+        "price_median": 50.0,
+        "price_max": 150.0,
+        "cust_nonnull": 254,
+        "cust_nonnull_pct": 91.7,
+        "inv_numeric": 270,
+        "inv_C": 7,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 13136.0,
+        "top_descriptions": "CARRIAGE (274)"
+      },
+      {
+        "stock_norm": "CRUK",
+        "raw_variants": "CRUK",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "ACCOUNTING_ADJ_FEE",
+        "raw_rows": 16,
+        "dedup_rows": 16,
+        "sheets": "Year 2010-2011",
+        "distinct_desc_raw": 1,
+        "distinct_desc_norm": 1,
+        "missing_desc_rows": 0,
+        "qty_neg": 16,
+        "qty_zero": 0,
+        "qty_pos": 0,
+        "qty_min": -1,
+        "qty_median": -1.0,
+        "qty_max": -1,
+        "price_neg": 0,
+        "price_zero": 0,
+        "price_pos": 16,
+        "price_min": 1.6,
+        "price_median": 471.77,
+        "price_max": 1100.44,
+        "cust_nonnull": 16,
+        "cust_nonnull_pct": 100.0,
+        "inv_numeric": 0,
+        "inv_C": 16,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": -7933.43,
+        "top_descriptions": "CRUK Commission (16)"
+      },
+      {
+        "stock_norm": "D",
+        "raw_variants": "D",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "DISCOUNT",
+        "raw_rows": 177,
+        "dedup_rows": 173,
+        "sheets": "Year 2009-2010|Year 2010-2011",
+        "distinct_desc_raw": 1,
+        "distinct_desc_norm": 1,
+        "missing_desc_rows": 0,
+        "qty_neg": 168,
+        "qty_zero": 0,
+        "qty_pos": 5,
+        "qty_min": -720,
+        "qty_median": -1.0,
+        "qty_max": 192,
+        "price_neg": 0,
+        "price_zero": 0,
+        "price_pos": 173,
+        "price_min": 0.01,
+        "price_median": 18.42,
+        "price_max": 1867.86,
+        "cust_nonnull": 170,
+        "cust_nonnull_pct": 98.27,
+        "inv_numeric": 5,
+        "inv_C": 168,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": -12879.63,
+        "top_descriptions": "Discount (173)"
+      },
+      {
+        "stock_norm": "DCGS0003",
+        "raw_variants": "DCGS0003",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "PENDING_CONFIRMATION",
+        "raw_rows": 14,
+        "dedup_rows": 14,
+        "sheets": "Year 2009-2010|Year 2010-2011",
+        "distinct_desc_raw": 2,
+        "distinct_desc_norm": 2,
+        "missing_desc_rows": 0,
+        "qty_neg": 1,
+        "qty_zero": 0,
+        "qty_pos": 13,
+        "qty_min": -7,
+        "qty_median": 1.0,
+        "qty_max": 1,
+        "price_neg": 0,
+        "price_zero": 1,
+        "price_pos": 13,
+        "price_min": 0.0,
+        "price_median": 2.51,
+        "price_max": 2.57,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 14,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 32.59,
+        "top_descriptions": "BOXED GLASS ASHTRAY (13) | ebay (1)"
+      },
+      {
+        "stock_norm": "DCGS0004",
+        "raw_variants": "DCGS0004",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "PENDING_CONFIRMATION",
+        "raw_rows": 5,
+        "dedup_rows": 5,
+        "sheets": "Year 2009-2010|Year 2010-2011",
+        "distinct_desc_raw": 1,
+        "distinct_desc_norm": 1,
+        "missing_desc_rows": 2,
+        "qty_neg": 1,
+        "qty_zero": 0,
+        "qty_pos": 4,
+        "qty_min": -2,
+        "qty_median": 1.0,
+        "qty_max": 1,
+        "price_neg": 0,
+        "price_zero": 1,
+        "price_pos": 4,
+        "price_min": 0.0,
+        "price_median": 16.98,
+        "price_max": 17.35,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 5,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 67.94,
+        "top_descriptions": "HAYNES CAMPER SHOULDER BAG (4)"
+      },
+      {
+        "stock_norm": "DCGS0006",
+        "raw_variants": "DCGS0006",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "PENDING_CONFIRMATION",
+        "raw_rows": 1,
+        "dedup_rows": 1,
+        "sheets": "Year 2009-2010",
+        "distinct_desc_raw": 0,
+        "distinct_desc_norm": 0,
+        "missing_desc_rows": 2,
+        "qty_neg": 1,
+        "qty_zero": 0,
+        "qty_pos": 0,
+        "qty_min": -1,
+        "qty_median": -1.0,
+        "qty_max": -1,
+        "price_neg": 0,
+        "price_zero": 1,
+        "price_pos": 0,
+        "price_min": 0.0,
+        "price_median": 0.0,
+        "price_max": 0.0,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 1,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 0.0,
+        "top_descriptions": ""
+      },
+      {
+        "stock_norm": "DCGS0016",
+        "raw_variants": "DCGS0016",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "PENDING_CONFIRMATION",
+        "raw_rows": 1,
+        "dedup_rows": 1,
+        "sheets": "Year 2009-2010",
+        "distinct_desc_raw": 0,
+        "distinct_desc_norm": 0,
+        "missing_desc_rows": 2,
+        "qty_neg": 1,
+        "qty_zero": 0,
+        "qty_pos": 0,
+        "qty_min": -1,
+        "qty_median": -1.0,
+        "qty_max": -1,
+        "price_neg": 0,
+        "price_zero": 1,
+        "price_pos": 0,
+        "price_min": 0.0,
+        "price_median": 0.0,
+        "price_max": 0.0,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 1,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 0.0,
+        "top_descriptions": ""
+      },
+      {
+        "stock_norm": "DCGS0027",
+        "raw_variants": "DCGS0027",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "PENDING_CONFIRMATION",
+        "raw_rows": 1,
+        "dedup_rows": 1,
+        "sheets": "Year 2009-2010",
+        "distinct_desc_raw": 0,
+        "distinct_desc_norm": 0,
+        "missing_desc_rows": 2,
+        "qty_neg": 1,
+        "qty_zero": 0,
+        "qty_pos": 0,
+        "qty_min": -1,
+        "qty_median": -1.0,
+        "qty_max": -1,
+        "price_neg": 0,
+        "price_zero": 1,
+        "price_pos": 0,
+        "price_min": 0.0,
+        "price_median": 0.0,
+        "price_max": 0.0,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 1,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 0.0,
+        "top_descriptions": ""
+      },
+      {
+        "stock_norm": "DCGS0036",
+        "raw_variants": "DCGS0036",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "PENDING_CONFIRMATION",
+        "raw_rows": 1,
+        "dedup_rows": 1,
+        "sheets": "Year 2009-2010",
+        "distinct_desc_raw": 0,
+        "distinct_desc_norm": 0,
+        "missing_desc_rows": 2,
+        "qty_neg": 1,
+        "qty_zero": 0,
+        "qty_pos": 0,
+        "qty_min": -1,
+        "qty_median": -1.0,
+        "qty_max": -1,
+        "price_neg": 0,
+        "price_zero": 1,
+        "price_pos": 0,
+        "price_min": 0.0,
+        "price_median": 0.0,
+        "price_max": 0.0,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 1,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 0.0,
+        "top_descriptions": ""
+      },
+      {
+        "stock_norm": "DCGS0037",
+        "raw_variants": "DCGS0037",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "PENDING_CONFIRMATION",
+        "raw_rows": 2,
+        "dedup_rows": 2,
+        "sheets": "Year 2009-2010",
+        "distinct_desc_raw": 1,
+        "distinct_desc_norm": 1,
+        "missing_desc_rows": 2,
+        "qty_neg": 1,
+        "qty_zero": 0,
+        "qty_pos": 1,
+        "qty_min": -1,
+        "qty_median": 0.0,
+        "qty_max": 1,
+        "price_neg": 0,
+        "price_zero": 1,
+        "price_pos": 1,
+        "price_min": 0.0,
+        "price_median": 6.36,
+        "price_max": 12.72,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 2,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 12.72,
+        "top_descriptions": "KEY-RING CORKSCREW (1)"
+      },
+      {
+        "stock_norm": "DCGS0039",
+        "raw_variants": "DCGS0039",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "PENDING_CONFIRMATION",
+        "raw_rows": 1,
+        "dedup_rows": 1,
+        "sheets": "Year 2009-2010",
+        "distinct_desc_raw": 0,
+        "distinct_desc_norm": 0,
+        "missing_desc_rows": 2,
+        "qty_neg": 1,
+        "qty_zero": 0,
+        "qty_pos": 0,
+        "qty_min": -1,
+        "qty_median": -1.0,
+        "qty_max": -1,
+        "price_neg": 0,
+        "price_zero": 1,
+        "price_pos": 0,
+        "price_min": 0.0,
+        "price_median": 0.0,
+        "price_max": 0.0,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 1,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 0.0,
+        "top_descriptions": ""
+      },
+      {
+        "stock_norm": "DCGS0041",
+        "raw_variants": "DCGS0041",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "PENDING_CONFIRMATION",
+        "raw_rows": 1,
+        "dedup_rows": 1,
+        "sheets": "Year 2009-2010",
+        "distinct_desc_raw": 1,
+        "distinct_desc_norm": 1,
+        "missing_desc_rows": 0,
+        "qty_neg": 0,
+        "qty_zero": 0,
+        "qty_pos": 1,
+        "qty_min": 1,
+        "qty_median": 1.0,
+        "qty_max": 1,
+        "price_neg": 0,
+        "price_zero": 0,
+        "price_pos": 1,
+        "price_min": 5.06,
+        "price_median": 5.06,
+        "price_max": 5.06,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 1,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 5.06,
+        "top_descriptions": "HAYNES MINI-COOPER PLAYING CARDS (1)"
+      },
+      {
+        "stock_norm": "DCGS0044",
+        "raw_variants": "DCGS0044",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "PENDING_CONFIRMATION",
+        "raw_rows": 1,
+        "dedup_rows": 1,
+        "sheets": "Year 2009-2010",
+        "distinct_desc_raw": 1,
+        "distinct_desc_norm": 1,
+        "missing_desc_rows": 0,
+        "qty_neg": 0,
+        "qty_zero": 0,
+        "qty_pos": 1,
+        "qty_min": 1,
+        "qty_median": 1.0,
+        "qty_max": 1,
+        "price_neg": 0,
+        "price_zero": 0,
+        "price_pos": 1,
+        "price_min": 2.57,
+        "price_median": 2.57,
+        "price_max": 2.57,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 1,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 2.57,
+        "top_descriptions": "HANDZ-OFF CAR FRESHENER (1)"
+      },
+      {
+        "stock_norm": "DCGS0053",
+        "raw_variants": "DCGS0053",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "PENDING_CONFIRMATION",
+        "raw_rows": 1,
+        "dedup_rows": 1,
+        "sheets": "Year 2009-2010",
+        "distinct_desc_raw": 0,
+        "distinct_desc_norm": 0,
+        "missing_desc_rows": 2,
+        "qty_neg": 1,
+        "qty_zero": 0,
+        "qty_pos": 0,
+        "qty_min": -2,
+        "qty_median": -2.0,
+        "qty_max": -2,
+        "price_neg": 0,
+        "price_zero": 1,
+        "price_pos": 0,
+        "price_min": 0.0,
+        "price_median": 0.0,
+        "price_max": 0.0,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 1,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 0.0,
+        "top_descriptions": ""
+      },
+      {
+        "stock_norm": "DCGS0055",
+        "raw_variants": "DCGS0055",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "PENDING_CONFIRMATION",
+        "raw_rows": 1,
+        "dedup_rows": 1,
+        "sheets": "Year 2010-2011",
+        "distinct_desc_raw": 0,
+        "distinct_desc_norm": 0,
+        "missing_desc_rows": 2,
+        "qty_neg": 1,
+        "qty_zero": 0,
+        "qty_pos": 0,
+        "qty_min": -1,
+        "qty_median": -1.0,
+        "qty_max": -1,
+        "price_neg": 0,
+        "price_zero": 1,
+        "price_pos": 0,
+        "price_min": 0.0,
+        "price_median": 0.0,
+        "price_max": 0.0,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 1,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 0.0,
+        "top_descriptions": ""
+      },
+      {
+        "stock_norm": "DCGS0056",
+        "raw_variants": "DCGS0056",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "PENDING_CONFIRMATION",
+        "raw_rows": 1,
+        "dedup_rows": 1,
+        "sheets": "Year 2009-2010",
+        "distinct_desc_raw": 0,
+        "distinct_desc_norm": 0,
+        "missing_desc_rows": 2,
+        "qty_neg": 1,
+        "qty_zero": 0,
+        "qty_pos": 0,
+        "qty_min": -4,
+        "qty_median": -4.0,
+        "qty_max": -4,
+        "price_neg": 0,
+        "price_zero": 1,
+        "price_pos": 0,
+        "price_min": 0.0,
+        "price_median": 0.0,
+        "price_max": 0.0,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 1,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 0.0,
+        "top_descriptions": ""
+      },
+      {
+        "stock_norm": "DCGS0057",
+        "raw_variants": "DCGS0057",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "PENDING_CONFIRMATION",
+        "raw_rows": 1,
+        "dedup_rows": 1,
+        "sheets": "Year 2010-2011",
+        "distinct_desc_raw": 0,
+        "distinct_desc_norm": 0,
+        "missing_desc_rows": 2,
+        "qty_neg": 1,
+        "qty_zero": 0,
+        "qty_pos": 0,
+        "qty_min": -6,
+        "qty_median": -6.0,
+        "qty_max": -6,
+        "price_neg": 0,
+        "price_zero": 1,
+        "price_pos": 0,
+        "price_min": 0.0,
+        "price_median": 0.0,
+        "price_max": 0.0,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 1,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 0.0,
+        "top_descriptions": ""
+      },
+      {
+        "stock_norm": "DCGS0058",
+        "raw_variants": "DCGS0058",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "PENDING_CONFIRMATION",
+        "raw_rows": 31,
+        "dedup_rows": 31,
+        "sheets": "Year 2009-2010",
+        "distinct_desc_raw": 1,
+        "distinct_desc_norm": 1,
+        "missing_desc_rows": 2,
+        "qty_neg": 0,
+        "qty_zero": 0,
+        "qty_pos": 31,
+        "qty_min": 1,
+        "qty_median": 1.0,
+        "qty_max": 6,
+        "price_neg": 0,
+        "price_zero": 1,
+        "price_pos": 30,
+        "price_min": 0.0,
+        "price_median": 0.83,
+        "price_max": 0.95,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 31,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 34.82,
+        "top_descriptions": "MISO PRETTY  GUM (30)"
+      },
+      {
+        "stock_norm": "DCGS0059",
+        "raw_variants": "DCGS0059",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "PENDING_CONFIRMATION",
+        "raw_rows": 1,
+        "dedup_rows": 1,
+        "sheets": "Year 2009-2010",
+        "distinct_desc_raw": 0,
+        "distinct_desc_norm": 0,
+        "missing_desc_rows": 2,
+        "qty_neg": 1,
+        "qty_zero": 0,
+        "qty_pos": 0,
+        "qty_min": -8,
+        "qty_median": -8.0,
+        "qty_max": -8,
+        "price_neg": 0,
+        "price_zero": 1,
+        "price_pos": 0,
+        "price_min": 0.0,
+        "price_median": 0.0,
+        "price_max": 0.0,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 1,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 0.0,
+        "top_descriptions": ""
+      },
+      {
+        "stock_norm": "DCGS0060",
+        "raw_variants": "DCGS0060",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "PENDING_CONFIRMATION",
+        "raw_rows": 1,
+        "dedup_rows": 1,
+        "sheets": "Year 2009-2010",
+        "distinct_desc_raw": 0,
+        "distinct_desc_norm": 0,
+        "missing_desc_rows": 2,
+        "qty_neg": 1,
+        "qty_zero": 0,
+        "qty_pos": 0,
+        "qty_min": -3,
+        "qty_median": -3.0,
+        "qty_max": -3,
+        "price_neg": 0,
+        "price_zero": 1,
+        "price_pos": 0,
+        "price_min": 0.0,
+        "price_median": 0.0,
+        "price_max": 0.0,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 1,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 0.0,
+        "top_descriptions": ""
+      },
+      {
+        "stock_norm": "DCGS0062",
+        "raw_variants": "DCGS0062",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "PENDING_CONFIRMATION",
+        "raw_rows": 2,
+        "dedup_rows": 2,
+        "sheets": "Year 2009-2010",
+        "distinct_desc_raw": 1,
+        "distinct_desc_norm": 1,
+        "missing_desc_rows": 2,
+        "qty_neg": 1,
+        "qty_zero": 0,
+        "qty_pos": 1,
+        "qty_min": -1,
+        "qty_median": 0.0,
+        "qty_max": 1,
+        "price_neg": 0,
+        "price_zero": 1,
+        "price_pos": 1,
+        "price_min": 0.0,
+        "price_median": 1.255,
+        "price_max": 2.51,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 2,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 2.51,
+        "top_descriptions": "ROAD-RAGE CAR FRESHENER (1)"
+      },
+      {
+        "stock_norm": "DCGS0066N",
+        "raw_variants": "DCGS0066N",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "PENDING_CONFIRMATION",
+        "raw_rows": 4,
+        "dedup_rows": 4,
+        "sheets": "Year 2009-2010",
+        "distinct_desc_raw": 1,
+        "distinct_desc_norm": 1,
+        "missing_desc_rows": 4,
+        "qty_neg": 0,
+        "qty_zero": 0,
+        "qty_pos": 4,
+        "qty_min": 1,
+        "qty_median": 1.0,
+        "qty_max": 1,
+        "price_neg": 0,
+        "price_zero": 2,
+        "price_pos": 2,
+        "price_min": 0.0,
+        "price_median": 4.325,
+        "price_max": 8.65,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 4,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 17.3,
+        "top_descriptions": "NAVY CUDDLES DOG HOODIE (2)"
+      },
+      {
+        "stock_norm": "DCGS0066P",
+        "raw_variants": "DCGS0066P",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "PENDING_CONFIRMATION",
+        "raw_rows": 1,
+        "dedup_rows": 1,
+        "sheets": "Year 2010-2011",
+        "distinct_desc_raw": 0,
+        "distinct_desc_norm": 0,
+        "missing_desc_rows": 2,
+        "qty_neg": 1,
+        "qty_zero": 0,
+        "qty_pos": 0,
+        "qty_min": -3,
+        "qty_median": -3.0,
+        "qty_max": -3,
+        "price_neg": 0,
+        "price_zero": 1,
+        "price_pos": 0,
+        "price_min": 0.0,
+        "price_median": 0.0,
+        "price_max": 0.0,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 1,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 0.0,
+        "top_descriptions": ""
+      },
+      {
+        "stock_norm": "DCGS0067",
+        "raw_variants": "DCGS0067",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "PENDING_CONFIRMATION",
+        "raw_rows": 1,
+        "dedup_rows": 1,
+        "sheets": "Year 2010-2011",
+        "distinct_desc_raw": 1,
+        "distinct_desc_norm": 1,
+        "missing_desc_rows": 0,
+        "qty_neg": 1,
+        "qty_zero": 0,
+        "qty_pos": 0,
+        "qty_min": -11,
+        "qty_median": -11.0,
+        "qty_max": -11,
+        "price_neg": 0,
+        "price_zero": 1,
+        "price_pos": 0,
+        "price_min": 0.0,
+        "price_median": 0.0,
+        "price_max": 0.0,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 1,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 0.0,
+        "top_descriptions": "ebay (1)"
+      },
+      {
+        "stock_norm": "DCGS0068",
+        "raw_variants": "DCGS0068",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "PENDING_CONFIRMATION",
+        "raw_rows": 3,
+        "dedup_rows": 3,
+        "sheets": "Year 2009-2010|Year 2010-2011",
+        "distinct_desc_raw": 2,
+        "distinct_desc_norm": 2,
+        "missing_desc_rows": 0,
+        "qty_neg": 1,
+        "qty_zero": 0,
+        "qty_pos": 2,
+        "qty_min": -10,
+        "qty_median": 1.0,
+        "qty_max": 1,
+        "price_neg": 0,
+        "price_zero": 1,
+        "price_pos": 2,
+        "price_min": 0.0,
+        "price_median": 8.47,
+        "price_max": 8.65,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 3,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 17.12,
+        "top_descriptions": "DOGS NIGHT COLLAR (2) | ebay (1)"
+      },
+      {
+        "stock_norm": "DCGS0069",
+        "raw_variants": "DCGS0069",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "PENDING_CONFIRMATION",
+        "raw_rows": 6,
+        "dedup_rows": 6,
+        "sheets": "Year 2009-2010|Year 2010-2011",
+        "distinct_desc_raw": 2,
+        "distinct_desc_norm": 2,
+        "missing_desc_rows": 0,
+        "qty_neg": 1,
+        "qty_zero": 0,
+        "qty_pos": 5,
+        "qty_min": -5,
+        "qty_median": 1.0,
+        "qty_max": 1,
+        "price_neg": 0,
+        "price_zero": 1,
+        "price_pos": 5,
+        "price_min": 0.0,
+        "price_median": 16.13,
+        "price_max": 16.13,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 6,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 80.31,
+        "top_descriptions": "OOH LA LA DOGS COLLAR (5) | ebay (1)"
+      },
+      {
+        "stock_norm": "DCGS0070",
+        "raw_variants": "DCGS0070",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "PENDING_CONFIRMATION",
+        "raw_rows": 3,
+        "dedup_rows": 3,
+        "sheets": "Year 2009-2010|Year 2010-2011",
+        "distinct_desc_raw": 1,
+        "distinct_desc_norm": 1,
+        "missing_desc_rows": 2,
+        "qty_neg": 1,
+        "qty_zero": 0,
+        "qty_pos": 2,
+        "qty_min": -8,
+        "qty_median": 1.0,
+        "qty_max": 1,
+        "price_neg": 0,
+        "price_zero": 1,
+        "price_pos": 2,
+        "price_min": 0.0,
+        "price_median": 12.72,
+        "price_max": 12.72,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 3,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 25.44,
+        "top_descriptions": "CAMOUFLAGE DOG COLLAR (2)"
+      },
+      {
+        "stock_norm": "DCGS0071",
+        "raw_variants": "DCGS0071",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "PENDING_CONFIRMATION",
+        "raw_rows": 1,
+        "dedup_rows": 1,
+        "sheets": "Year 2010-2011",
+        "distinct_desc_raw": 0,
+        "distinct_desc_norm": 0,
+        "missing_desc_rows": 2,
+        "qty_neg": 1,
+        "qty_zero": 0,
+        "qty_pos": 0,
+        "qty_min": -2,
+        "qty_median": -2.0,
+        "qty_max": -2,
+        "price_neg": 0,
+        "price_zero": 1,
+        "price_pos": 0,
+        "price_min": 0.0,
+        "price_median": 0.0,
+        "price_max": 0.0,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 1,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 0.0,
+        "top_descriptions": ""
+      },
+      {
+        "stock_norm": "DCGS0072",
+        "raw_variants": "DCGS0072",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "PENDING_CONFIRMATION",
+        "raw_rows": 4,
+        "dedup_rows": 4,
+        "sheets": "Year 2009-2010|Year 2010-2011",
+        "distinct_desc_raw": 1,
+        "distinct_desc_norm": 1,
+        "missing_desc_rows": 2,
+        "qty_neg": 1,
+        "qty_zero": 0,
+        "qty_pos": 3,
+        "qty_min": -1,
+        "qty_median": 1.0,
+        "qty_max": 2,
+        "price_neg": 0,
+        "price_zero": 1,
+        "price_pos": 3,
+        "price_min": 0.0,
+        "price_median": 5.17,
+        "price_max": 5.17,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 4,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 20.68,
+        "top_descriptions": "CAT CAMOUFLAGUE COLLAR (3)"
+      },
+      {
+        "stock_norm": "DCGS0073",
+        "raw_variants": "DCGS0073",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "PENDING_CONFIRMATION",
+        "raw_rows": 1,
+        "dedup_rows": 1,
+        "sheets": "Year 2010-2011",
+        "distinct_desc_raw": 1,
+        "distinct_desc_norm": 1,
+        "missing_desc_rows": 0,
+        "qty_neg": 1,
+        "qty_zero": 0,
+        "qty_pos": 0,
+        "qty_min": -4,
+        "qty_median": -4.0,
+        "qty_max": -4,
+        "price_neg": 0,
+        "price_zero": 1,
+        "price_pos": 0,
+        "price_min": 0.0,
+        "price_median": 0.0,
+        "price_max": 0.0,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 1,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 0.0,
+        "top_descriptions": "ebay (1)"
+      },
+      {
+        "stock_norm": "DCGS0074",
+        "raw_variants": "DCGS0074",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "PENDING_CONFIRMATION",
+        "raw_rows": 1,
+        "dedup_rows": 1,
+        "sheets": "Year 2010-2011",
+        "distinct_desc_raw": 0,
+        "distinct_desc_norm": 0,
+        "missing_desc_rows": 2,
+        "qty_neg": 1,
+        "qty_zero": 0,
+        "qty_pos": 0,
+        "qty_min": -1,
+        "qty_median": -1.0,
+        "qty_max": -1,
+        "price_neg": 0,
+        "price_zero": 1,
+        "price_pos": 0,
+        "price_min": 0.0,
+        "price_median": 0.0,
+        "price_max": 0.0,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 1,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 0.0,
+        "top_descriptions": ""
+      },
+      {
+        "stock_norm": "DCGS0075",
+        "raw_variants": "DCGS0075",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "PENDING_CONFIRMATION",
+        "raw_rows": 1,
+        "dedup_rows": 1,
+        "sheets": "Year 2009-2010",
+        "distinct_desc_raw": 1,
+        "distinct_desc_norm": 1,
+        "missing_desc_rows": 0,
+        "qty_neg": 0,
+        "qty_zero": 0,
+        "qty_pos": 1,
+        "qty_min": 1,
+        "qty_median": 1.0,
+        "qty_max": 1,
+        "price_neg": 0,
+        "price_zero": 0,
+        "price_pos": 1,
+        "price_min": 12.72,
+        "price_median": 12.72,
+        "price_max": 12.72,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 1,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 12.72,
+        "top_descriptions": "CAMOUFLAGUE DOG LEAD (1)"
+      },
+      {
+        "stock_norm": "DCGS0076",
+        "raw_variants": "DCGS0076",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "PENDING_CONFIRMATION",
+        "raw_rows": 15,
+        "dedup_rows": 14,
+        "sheets": "Year 2009-2010|Year 2010-2011",
+        "distinct_desc_raw": 1,
+        "distinct_desc_norm": 1,
+        "missing_desc_rows": 0,
+        "qty_neg": 0,
+        "qty_zero": 0,
+        "qty_pos": 14,
+        "qty_min": 1,
+        "qty_median": 1.0,
+        "qty_max": 2,
+        "price_neg": 0,
+        "price_zero": 0,
+        "price_pos": 14,
+        "price_min": 16.13,
+        "price_median": 16.13,
+        "price_max": 16.48,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 14,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 275.96,
+        "top_descriptions": "SUNJAR LED NIGHT NIGHT LIGHT (14)"
+      },
+      {
+        "stock_norm": "DCGSLBOY",
+        "raw_variants": "DCGSLBOY",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "PENDING_CONFIRMATION",
+        "raw_rows": 1,
+        "dedup_rows": 1,
+        "sheets": "Year 2009-2010",
+        "distinct_desc_raw": 0,
+        "distinct_desc_norm": 0,
+        "missing_desc_rows": 2,
+        "qty_neg": 1,
+        "qty_zero": 0,
+        "qty_pos": 0,
+        "qty_min": -16,
+        "qty_median": -16.0,
+        "qty_max": -16,
+        "price_neg": 0,
+        "price_zero": 1,
+        "price_pos": 0,
+        "price_min": 0.0,
+        "price_median": 0.0,
+        "price_max": 0.0,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 1,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 0.0,
+        "top_descriptions": ""
+      },
+      {
+        "stock_norm": "DCGSLGIRL",
+        "raw_variants": "DCGSLGIRL",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "PENDING_CONFIRMATION",
+        "raw_rows": 1,
+        "dedup_rows": 1,
+        "sheets": "Year 2009-2010",
+        "distinct_desc_raw": 0,
+        "distinct_desc_norm": 0,
+        "missing_desc_rows": 2,
+        "qty_neg": 1,
+        "qty_zero": 0,
+        "qty_pos": 0,
+        "qty_min": -57,
+        "qty_median": -57.0,
+        "qty_max": -57,
+        "price_neg": 0,
+        "price_zero": 1,
+        "price_pos": 0,
+        "price_min": 0.0,
+        "price_median": 0.0,
+        "price_max": 0.0,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 1,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 0.0,
+        "top_descriptions": ""
+      },
+      {
+        "stock_norm": "DCGSSBOY",
+        "raw_variants": "DCGSSBOY",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "PENDING_CONFIRMATION",
+        "raw_rows": 23,
+        "dedup_rows": 23,
+        "sheets": "Year 2009-2010|Year 2010-2011",
+        "distinct_desc_raw": 2,
+        "distinct_desc_norm": 2,
+        "missing_desc_rows": 2,
+        "qty_neg": 1,
+        "qty_zero": 0,
+        "qty_pos": 22,
+        "qty_min": -90,
+        "qty_median": 2.0,
+        "qty_max": 100,
+        "price_neg": 0,
+        "price_zero": 2,
+        "price_pos": 21,
+        "price_min": 0.0,
+        "price_median": 3.29,
+        "price_max": 3.36,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 23,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 251.35,
+        "top_descriptions": "BOYS PARTY BAG (21) | update (1)"
+      },
+      {
+        "stock_norm": "DCGSSGIRL",
+        "raw_variants": "DCGSSGIRL",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "PENDING_CONFIRMATION",
+        "raw_rows": 25,
+        "dedup_rows": 25,
+        "sheets": "Year 2009-2010|Year 2010-2011",
+        "distinct_desc_raw": 2,
+        "distinct_desc_norm": 2,
+        "missing_desc_rows": 2,
+        "qty_neg": 1,
+        "qty_zero": 0,
+        "qty_pos": 24,
+        "qty_min": -1,
+        "qty_median": 3.0,
+        "qty_max": 100,
+        "price_neg": 0,
+        "price_zero": 2,
+        "price_pos": 23,
+        "price_min": 0.0,
+        "price_median": 3.29,
+        "price_max": 3.36,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 25,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 295.63,
+        "top_descriptions": "GIRLS PARTY BAG (23) | update (1)"
+      },
+      {
+        "stock_norm": "DOT",
+        "raw_variants": "DOT",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "POSTAGE_DELIVERY",
+        "raw_rows": 1446,
+        "dedup_rows": 1425,
+        "sheets": "Year 2009-2010|Year 2010-2011",
+        "distinct_desc_raw": 1,
+        "distinct_desc_norm": 1,
+        "missing_desc_rows": 4,
+        "qty_neg": 3,
+        "qty_zero": 0,
+        "qty_pos": 1422,
+        "qty_min": -1,
+        "qty_median": 1.0,
+        "qty_max": 1000,
+        "price_neg": 0,
+        "price_zero": 7,
+        "price_pos": 1418,
+        "price_min": 0.0,
+        "price_median": 152.8,
+        "price_max": 4505.17,
+        "cust_nonnull": 16,
+        "cust_nonnull_pct": 1.12,
+        "inv_numeric": 1422,
+        "inv_C": 3,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 309844.1,
+        "top_descriptions": "DOTCOM POSTAGE (1423)"
+      },
+      {
+        "stock_norm": "GIFT_0001_10",
+        "raw_variants": "gift_0001_10",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "PENDING_CONFIRMATION",
+        "raw_rows": 16,
+        "dedup_rows": 16,
+        "sheets": "Year 2009-2010|Year 2010-2011",
+        "distinct_desc_raw": 1,
+        "distinct_desc_norm": 1,
+        "missing_desc_rows": 4,
+        "qty_neg": 0,
+        "qty_zero": 0,
+        "qty_pos": 16,
+        "qty_min": 1,
+        "qty_median": 1.0,
+        "qty_max": 30,
+        "price_neg": 0,
+        "price_zero": 2,
+        "price_pos": 14,
+        "price_min": 0.0,
+        "price_median": 8.33,
+        "price_max": 8.69,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 16,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 126.21,
+        "top_descriptions": "Dotcomgiftshop Gift Voucher \u00a310.00 (14)"
+      },
+      {
+        "stock_norm": "GIFT_0001_20",
+        "raw_variants": "gift_0001_20",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "PENDING_CONFIRMATION",
+        "raw_rows": 29,
+        "dedup_rows": 29,
+        "sheets": "Year 2009-2010|Year 2010-2011",
+        "distinct_desc_raw": 2,
+        "distinct_desc_norm": 2,
+        "missing_desc_rows": 4,
+        "qty_neg": 0,
+        "qty_zero": 0,
+        "qty_pos": 29,
+        "qty_min": 1,
+        "qty_median": 1.0,
+        "qty_max": 10,
+        "price_neg": 0,
+        "price_zero": 3,
+        "price_pos": 26,
+        "price_min": 0.0,
+        "price_median": 17.02,
+        "price_max": 17.39,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 29,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 471.06,
+        "top_descriptions": "Dotcomgiftshop Gift Voucher \u00a320.00 (26) | to push order througha s stock was  (1)"
+      },
+      {
+        "stock_norm": "GIFT_0001_30",
+        "raw_variants": "gift_0001_30",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "PENDING_CONFIRMATION",
+        "raw_rows": 29,
+        "dedup_rows": 29,
+        "sheets": "Year 2009-2010|Year 2010-2011",
+        "distinct_desc_raw": 1,
+        "distinct_desc_norm": 1,
+        "missing_desc_rows": 10,
+        "qty_neg": 0,
+        "qty_zero": 0,
+        "qty_pos": 29,
+        "qty_min": 1,
+        "qty_median": 1.0,
+        "qty_max": 30,
+        "price_neg": 0,
+        "price_zero": 5,
+        "price_pos": 24,
+        "price_min": 0.0,
+        "price_median": 25.53,
+        "price_max": 26.08,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 29,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 610.09,
+        "top_descriptions": "Dotcomgiftshop Gift Voucher \u00a330.00 (24)"
+      },
+      {
+        "stock_norm": "GIFT_0001_40",
+        "raw_variants": "gift_0001_40",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "PENDING_CONFIRMATION",
+        "raw_rows": 7,
+        "dedup_rows": 7,
+        "sheets": "Year 2009-2010|Year 2010-2011",
+        "distinct_desc_raw": 1,
+        "distinct_desc_norm": 1,
+        "missing_desc_rows": 4,
+        "qty_neg": 0,
+        "qty_zero": 0,
+        "qty_pos": 7,
+        "qty_min": 1,
+        "qty_median": 1.0,
+        "qty_max": 10,
+        "price_neg": 0,
+        "price_zero": 2,
+        "price_pos": 5,
+        "price_min": 0.0,
+        "price_median": 33.33,
+        "price_max": 34.04,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 7,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 166.09,
+        "top_descriptions": "Dotcomgiftshop Gift Voucher \u00a340.00 (5)"
+      },
+      {
+        "stock_norm": "GIFT_0001_50",
+        "raw_variants": "gift_0001_50",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "PENDING_CONFIRMATION",
+        "raw_rows": 8,
+        "dedup_rows": 8,
+        "sheets": "Year 2009-2010|Year 2010-2011",
+        "distinct_desc_raw": 1,
+        "distinct_desc_norm": 1,
+        "missing_desc_rows": 4,
+        "qty_neg": 0,
+        "qty_zero": 0,
+        "qty_pos": 8,
+        "qty_min": 1,
+        "qty_median": 1.0,
+        "qty_max": 10,
+        "price_neg": 0,
+        "price_zero": 2,
+        "price_pos": 6,
+        "price_min": 0.0,
+        "price_median": 41.67,
+        "price_max": 43.48,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 8,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 253.59,
+        "top_descriptions": "Dotcomgiftshop Gift Voucher \u00a350.00 (6)"
+      },
+      {
+        "stock_norm": "GIFT_0001_60",
+        "raw_variants": "gift_0001_60",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "PENDING_CONFIRMATION",
+        "raw_rows": 2,
+        "dedup_rows": 2,
+        "sheets": "Year 2009-2010",
+        "distinct_desc_raw": 0,
+        "distinct_desc_norm": 0,
+        "missing_desc_rows": 4,
+        "qty_neg": 0,
+        "qty_zero": 0,
+        "qty_pos": 2,
+        "qty_min": 3,
+        "qty_median": 6.5,
+        "qty_max": 10,
+        "price_neg": 0,
+        "price_zero": 2,
+        "price_pos": 0,
+        "price_min": 0.0,
+        "price_median": 0.0,
+        "price_max": 0.0,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 2,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 0.0,
+        "top_descriptions": ""
+      },
+      {
+        "stock_norm": "GIFT_0001_70",
+        "raw_variants": "gift_0001_70",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "PENDING_CONFIRMATION",
+        "raw_rows": 3,
+        "dedup_rows": 3,
+        "sheets": "Year 2009-2010",
+        "distinct_desc_raw": 1,
+        "distinct_desc_norm": 1,
+        "missing_desc_rows": 4,
+        "qty_neg": 0,
+        "qty_zero": 0,
+        "qty_pos": 3,
+        "qty_min": 1,
+        "qty_median": 2.0,
+        "qty_max": 10,
+        "price_neg": 0,
+        "price_zero": 2,
+        "price_pos": 1,
+        "price_min": 0.0,
+        "price_median": 0.0,
+        "price_max": 59.57,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 3,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 59.57,
+        "top_descriptions": "Dotcomgiftshop Gift Voucher \u00a370.00 (1)"
+      },
+      {
+        "stock_norm": "GIFT_0001_80",
+        "raw_variants": "gift_0001_80",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "PENDING_CONFIRMATION",
+        "raw_rows": 4,
+        "dedup_rows": 4,
+        "sheets": "Year 2009-2010",
+        "distinct_desc_raw": 1,
+        "distinct_desc_norm": 1,
+        "missing_desc_rows": 4,
+        "qty_neg": 1,
+        "qty_zero": 0,
+        "qty_pos": 3,
+        "qty_min": -1,
+        "qty_median": 1.5,
+        "qty_max": 10,
+        "price_neg": 0,
+        "price_zero": 2,
+        "price_pos": 2,
+        "price_min": 0.0,
+        "price_median": 34.78,
+        "price_max": 69.56,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 3,
+        "inv_C": 1,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 0.0,
+        "top_descriptions": "Dotcomgiftshop Gift Voucher \u00a380.00 (2)"
+      },
+      {
+        "stock_norm": "GIFT_0001_90",
+        "raw_variants": "gift_0001_90",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "PENDING_CONFIRMATION",
+        "raw_rows": 2,
+        "dedup_rows": 2,
+        "sheets": "Year 2009-2010",
+        "distinct_desc_raw": 0,
+        "distinct_desc_norm": 0,
+        "missing_desc_rows": 4,
+        "qty_neg": 0,
+        "qty_zero": 0,
+        "qty_pos": 2,
+        "qty_min": 2,
+        "qty_median": 6.0,
+        "qty_max": 10,
+        "price_neg": 0,
+        "price_zero": 2,
+        "price_pos": 0,
+        "price_min": 0.0,
+        "price_median": 0.0,
+        "price_max": 0.0,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 2,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 0.0,
+        "top_descriptions": ""
+      },
+      {
+        "stock_norm": "M",
+        "raw_variants": "M|m",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "ACCOUNTING_ADJ_FEE",
+        "raw_rows": 1426,
+        "dedup_rows": 1392,
+        "sheets": "Year 2009-2010|Year 2010-2011",
+        "distinct_desc_raw": 1,
+        "distinct_desc_norm": 1,
+        "missing_desc_rows": 0,
+        "qty_neg": 533,
+        "qty_zero": 0,
+        "qty_pos": 859,
+        "qty_min": -1350,
+        "qty_median": 1.0,
+        "qty_max": 1600,
+        "price_neg": 0,
+        "price_zero": 7,
+        "price_pos": 1385,
+        "price_min": 0.0,
+        "price_median": 12.775,
+        "price_max": 38970.0,
+        "cust_nonnull": 1085,
+        "cust_nonnull_pct": 77.95,
+        "inv_numeric": 858,
+        "inv_C": 534,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": -83311.28,
+        "top_descriptions": "Manual (1392)"
+      },
+      {
+        "stock_norm": "PADS",
+        "raw_variants": "PADS",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "PENDING_CONFIRMATION",
+        "raw_rows": 19,
+        "dedup_rows": 19,
+        "sheets": "Year 2009-2010|Year 2010-2011",
+        "distinct_desc_raw": 1,
+        "distinct_desc_norm": 1,
+        "missing_desc_rows": 0,
+        "qty_neg": 1,
+        "qty_zero": 0,
+        "qty_pos": 18,
+        "qty_min": -1,
+        "qty_median": 1.0,
+        "qty_max": 1,
+        "price_neg": 0,
+        "price_zero": 1,
+        "price_pos": 18,
+        "price_min": 0.0,
+        "price_median": 0.001,
+        "price_max": 36.6,
+        "cust_nonnull": 19,
+        "cust_nonnull_pct": 100.0,
+        "inv_numeric": 18,
+        "inv_C": 1,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": -36.58,
+        "top_descriptions": "PADS TO MATCH ALL CUSHIONS (19)"
+      },
+      {
+        "stock_norm": "POST",
+        "raw_variants": "POST",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "POSTAGE_DELIVERY",
+        "raw_rows": 2122,
+        "dedup_rows": 2086,
+        "sheets": "Year 2009-2010|Year 2010-2011",
+        "distinct_desc_raw": 1,
+        "distinct_desc_norm": 1,
+        "missing_desc_rows": 14,
+        "qty_neg": 228,
+        "qty_zero": 0,
+        "qty_pos": 1858,
+        "qty_min": -16,
+        "qty_median": 2.0,
+        "qty_max": 1000,
+        "price_neg": 0,
+        "price_zero": 7,
+        "price_pos": 2079,
+        "price_min": 0.0,
+        "price_median": 18.0,
+        "price_max": 8142.75,
+        "cust_nonnull": 1983,
+        "cust_nonnull_pct": 95.06,
+        "inv_numeric": 1858,
+        "inv_C": 228,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 110430.41,
+        "top_descriptions": "POSTAGE (2079)"
+      },
+      {
+        "stock_norm": "S",
+        "raw_variants": "S",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "TEST_ADMIN_SAMPLE",
+        "raw_rows": 104,
+        "dedup_rows": 101,
+        "sheets": "Year 2009-2010|Year 2010-2011",
+        "distinct_desc_raw": 1,
+        "distinct_desc_norm": 1,
+        "missing_desc_rows": 0,
+        "qty_neg": 98,
+        "qty_zero": 0,
+        "qty_pos": 3,
+        "qty_min": -1,
+        "qty_median": -1.0,
+        "qty_max": 1,
+        "price_neg": 0,
+        "price_zero": 0,
+        "price_pos": 101,
+        "price_min": 2.8,
+        "price_median": 30.0,
+        "price_max": 605.18,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 3,
+        "inv_C": 98,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": -5991.11,
+        "top_descriptions": "SAMPLES (101)"
+      },
+      {
+        "stock_norm": "SP1002",
+        "raw_variants": "SP1002",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "PENDING_CONFIRMATION",
+        "raw_rows": 3,
+        "dedup_rows": 3,
+        "sheets": "Year 2009-2010",
+        "distinct_desc_raw": 1,
+        "distinct_desc_norm": 1,
+        "missing_desc_rows": 2,
+        "qty_neg": 1,
+        "qty_zero": 0,
+        "qty_pos": 2,
+        "qty_min": -27,
+        "qty_median": 1.0,
+        "qty_max": 4,
+        "price_neg": 0,
+        "price_zero": 1,
+        "price_pos": 2,
+        "price_min": 0.0,
+        "price_median": 2.95,
+        "price_max": 2.95,
+        "cust_nonnull": 2,
+        "cust_nonnull_pct": 66.67,
+        "inv_numeric": 3,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 14.75,
+        "top_descriptions": "KID'S CHALKBOARD/EASEL (2)"
+      },
+      {
+        "stock_norm": "TEST001",
+        "raw_variants": "TEST001",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "TEST_ADMIN_SAMPLE",
+        "raw_rows": 15,
+        "dedup_rows": 15,
+        "sheets": "Year 2009-2010",
+        "distinct_desc_raw": 1,
+        "distinct_desc_norm": 1,
+        "missing_desc_rows": 0,
+        "qty_neg": 4,
+        "qty_zero": 0,
+        "qty_pos": 11,
+        "qty_min": -2,
+        "qty_median": 5.0,
+        "qty_max": 10,
+        "price_neg": 0,
+        "price_zero": 2,
+        "price_pos": 13,
+        "price_min": 0.0,
+        "price_median": 4.5,
+        "price_max": 4.5,
+        "cust_nonnull": 15,
+        "cust_nonnull_pct": 100.0,
+        "inv_numeric": 11,
+        "inv_C": 4,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 202.5,
+        "top_descriptions": "This is a test product. (15)"
+      },
+      {
+        "stock_norm": "TEST002",
+        "raw_variants": "TEST002",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "TEST_ADMIN_SAMPLE",
+        "raw_rows": 2,
+        "dedup_rows": 2,
+        "sheets": "Year 2009-2010",
+        "distinct_desc_raw": 1,
+        "distinct_desc_norm": 1,
+        "missing_desc_rows": 2,
+        "qty_neg": 0,
+        "qty_zero": 0,
+        "qty_pos": 2,
+        "qty_min": 1,
+        "qty_median": 1.0,
+        "qty_max": 1,
+        "price_neg": 0,
+        "price_zero": 1,
+        "price_pos": 1,
+        "price_min": 0.0,
+        "price_median": 0.5,
+        "price_max": 1.0,
+        "cust_nonnull": 1,
+        "cust_nonnull_pct": 50.0,
+        "inv_numeric": 2,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 1.0,
+        "top_descriptions": "This is a test product. (1)"
+      }
+    ],
+    "unknown_or_ambiguous_count": 2,
+    "unknown_or_ambiguous_details": [
+      {
+        "stock_norm": "C3",
+        "raw_variants": "C3",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "UNKNOWN_OR_AMBIGUOUS",
+        "raw_rows": 1,
+        "dedup_rows": 1,
+        "sheets": "Year 2009-2010",
+        "distinct_desc_raw": 0,
+        "distinct_desc_norm": 0,
+        "missing_desc_rows": 2,
+        "qty_neg": 1,
+        "qty_zero": 0,
+        "qty_pos": 0,
+        "qty_min": -4999,
+        "qty_median": -4999.0,
+        "qty_max": -4999,
+        "price_neg": 0,
+        "price_zero": 1,
+        "price_pos": 0,
+        "price_min": 0.0,
+        "price_median": 0.0,
+        "price_max": 0.0,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 1,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 0.0,
+        "top_descriptions": ""
+      },
+      {
+        "stock_norm": "GIFT",
+        "raw_variants": "GIFT",
+        "pattern": "NON_STANDARD",
+        "provisional_group": "UNKNOWN_OR_AMBIGUOUS",
+        "raw_rows": 1,
+        "dedup_rows": 1,
+        "sheets": "Year 2009-2010",
+        "distinct_desc_raw": 0,
+        "distinct_desc_norm": 0,
+        "missing_desc_rows": 2,
+        "qty_neg": 1,
+        "qty_zero": 0,
+        "qty_pos": 0,
+        "qty_min": -9,
+        "qty_median": -9.0,
+        "qty_max": -9,
+        "price_neg": 0,
+        "price_zero": 1,
+        "price_pos": 0,
+        "price_min": 0.0,
+        "price_median": 0.0,
+        "price_max": 0.0,
+        "cust_nonnull": 0,
+        "cust_nonnull_pct": 0.0,
+        "inv_numeric": 1,
+        "inv_C": 0,
+        "inv_A": 0,
+        "inv_other": 0,
+        "sum_line_revenue": 0.0,
+        "top_descriptions": ""
+      }
+    ]
+  },
+  "provisional_classification": {
+    "record_class_counts": {
+      "VALID_SALE": 1003214,
+      "CANCELLATION_RETURN": 17914,
+      "ZERO_PRICE_LINE": 5928,
+      "NON_MERCHANDISE_FEE": 3961,
+      "ACCOUNTING_ADJUSTMENT": 1620,
+      "PENDING_UNKNOWN_STOCKCODE": 281,
+      "NON_MERCHANDISE_TEST_SAMPLE": 118
+    },
+    "record_class_revenue_sum": {
+      "ACCOUNTING_ADJUSTMENT": -488295.25,
+      "CANCELLATION_RETURN": -716425.97,
+      "NON_MERCHANDISE_FEE": 420530.88,
+      "NON_MERCHANDISE_TEST_SAMPLE": -5787.61,
+      "PENDING_UNKNOWN_STOCKCODE": 2819.5,
+      "VALID_SALE": 19642692.15,
+      "ZERO_PRICE_LINE": 0.0
+    },
+    "reconciliation_sum": 1033036,
+    "pending_stockcode_sensitivity": {
+      "rows": 281,
+      "pos_qty_pos_price_rows": 220,
+      "pos_qty_pos_price_sum": 2925.66,
+      "neg_qty_rows": 33,
+      "zero_price_rows": 59
+    },
+    "all_negative_price_rows": [
+      {
+        "Invoice": "A506401",
+        "StockCode": "B",
+        "Description": "Adjust bad debt",
+        "Quantity": 1,
+        "InvoiceDate": "2010-04-29 13:36:00",
+        "Price": -53594.36,
+        "Customer ID": null,
+        "Country": "United Kingdom",
+        "source_sheet": "Year 2009-2010",
+        "record_class": "ACCOUNTING_ADJUSTMENT"
+      },
+      {
+        "Invoice": "A516228",
+        "StockCode": "B",
+        "Description": "Adjust bad debt",
+        "Quantity": 1,
+        "InvoiceDate": "2010-07-19 11:24:00",
+        "Price": -44031.79,
+        "Customer ID": null,
+        "Country": "United Kingdom",
+        "source_sheet": "Year 2009-2010",
+        "record_class": "ACCOUNTING_ADJUSTMENT"
+      },
+      {
+        "Invoice": "A528059",
+        "StockCode": "B",
+        "Description": "Adjust bad debt",
+        "Quantity": 1,
+        "InvoiceDate": "2010-10-20 12:04:00",
+        "Price": -38925.87,
+        "Customer ID": null,
+        "Country": "United Kingdom",
+        "source_sheet": "Year 2009-2010",
+        "record_class": "ACCOUNTING_ADJUSTMENT"
+      },
+      {
+        "Invoice": "A563186",
+        "StockCode": "B",
+        "Description": "Adjust bad debt",
+        "Quantity": 1,
+        "InvoiceDate": "2011-08-12 14:51:00",
+        "Price": -11062.06,
+        "Customer ID": null,
+        "Country": "United Kingdom",
+        "source_sheet": "Year 2010-2011",
+        "record_class": "ACCOUNTING_ADJUSTMENT"
+      },
+      {
+        "Invoice": "A563187",
+        "StockCode": "B",
+        "Description": "Adjust bad debt",
+        "Quantity": 1,
+        "InvoiceDate": "2011-08-12 14:52:00",
+        "Price": -11062.06,
+        "Customer ID": null,
+        "Country": "United Kingdom",
+        "source_sheet": "Year 2010-2011",
+        "record_class": "ACCOUNTING_ADJUSTMENT"
+      }
+    ],
+    "c_prefix_nonneg_qty_rows": [
+      {
+        "Invoice": "C496350",
+        "StockCode": "M",
+        "Description": "Manual",
+        "Quantity": 1,
+        "InvoiceDate": "2010-02-01 08:24:00",
+        "Price": 373.57,
+        "Customer ID": null,
+        "Country": "United Kingdom",
+        "source_sheet": "Year 2009-2010",
+        "record_class": "ACCOUNTING_ADJUSTMENT"
+      }
+    ],
+    "c_prefix_nonpos_price_rows": [],
+    "non_c_negative_quantity_summary": {
+      "total_rows": 3393,
+      "price_zero": 3393,
+      "price_pos": 0,
+      "price_neg": 0,
+      "cust_null": 3393,
+      "top_stockcodes": {
+        "22423": 11,
+        "82494L": 6,
+        "22719": 6,
+        "46000M": 5,
+        "47566B": 5,
+        "85017A": 5,
+        "84016": 5,
+        "20852": 5,
+        "85175": 5,
+        "21830": 5,
+        "79000": 4,
+        "84559D": 4,
+        "71477": 4,
+        "72802C": 4,
+        "84406B": 4
+      },
+      "top_descriptions": {
+        "<NULL>": 2633,
+        "check": 121,
+        "damages": 83,
+        "?": 81,
+        "damaged": 78,
+        "missing": 27,
+        "sold as set on dotcom": 20,
+        "Damaged": 17,
+        "smashed": 9,
+        "thrown away": 9,
+        "Unsaleable, destroyed.": 9,
+        "dotcom": 8,
+        "??": 7,
+        "damages?": 7,
+        "crushed": 6,
+        "given away": 6,
+        "Damages": 5,
+        "wet damaged": 5,
+        "ebay": 5,
+        "counted": 5
+      }
+    },
+    "zero_price_summary": {
+      "total_rows": 6014,
+      "qty_neg": 3393,
+      "qty_zero": 0,
+      "qty_pos": 2621,
+      "inv_c": 0,
+      "cust_null": 5944,
+      "desc_null": 4275,
+      "top_descriptions": {
+        "<NULL>": 4275,
+        "check": 160,
+        "?": 90,
+        "damages": 83,
+        "damaged": 81,
+        "found": 28,
+        "missing": 27,
+        "sold as set on dotcom": 20,
+        "Damaged": 17,
+        "adjustment": 16,
+        "OWL DOORSTOP": 14,
+        "POLYESTER FILLER PAD 45x45cm": 12,
+        "dotcom": 12,
+        "POLYESTER FILLER PAD 40x40cm": 10,
+        "thrown away": 9,
+        "smashed": 9,
+        "Unsaleable, destroyed.": 9,
+        "FRENCH BLUE METAL DOOR SIGN 1": 9,
+        "Found": 9,
+        "amazon": 8
+      },
+      "by_sc_group": {
+        "MERCHANDISE_PROVISIONAL": 5928,
+        "PENDING_CONFIRMATION": 57,
+        "POSTAGE_DELIVERY": 17,
+        "ACCOUNTING_ADJ_FEE": 7,
+        "TEST_ADMIN_SAMPLE": 3,
+        "UNKNOWN_OR_AMBIGUOUS": 2
+      }
+    }
+  },
+  "business_distributions": {
+    "daily_active_days": 604,
+    "daily_summary": {
+      "dedup_lines": {
+        "min": 273.0,
+        "p01": 502.69,
+        "p05": 774.95,
+        "p25": 1203.75,
+        "p50": 1551.5,
+        "p75": 2004.5,
+        "p90": 2850.4,
+        "p95": 3242.7,
+        "p99": 4007.33,
+        "p999": 5059.845,
+        "max": 5292.0,
+        "count": 604,
+        "mean": 1710.3245,
+        "std": 761.658,
+        "sum": 1033036.0
+      },
+      "sale_invoices": {
+        "min": 11.0,
+        "p01": 20.03,
+        "p05": 30.0,
+        "p25": 49.0,
+        "p50": 62.0,
+        "p75": 78.0,
+        "p90": 102.0,
+        "p95": 114.0,
+        "p99": 131.0,
+        "p999": 144.97,
+        "max": 151.0,
+        "count": 604,
+        "mean": 65.4238,
+        "std": 24.4578,
+        "sum": 39516.0
+      },
+      "gross_sales": {
+        "min": 3439.67,
+        "p01": 5989.8264,
+        "p05": 10693.5965,
+        "p25": 21277.9275,
+        "p50": 28180.09,
+        "p75": 39971.8575,
+        "p90": 54880.045,
+        "p95": 64839.3435,
+        "p99": 88769.1304,
+        "p999": 145786.7839,
+        "max": 198094.64,
+        "count": 604,
+        "mean": 32521.0135,
+        "std": 18205.6574,
+        "sum": 19642692.15
+      },
+      "net_sales": {
+        "min": 3439.67,
+        "p01": 5919.2668,
+        "p05": 10567.3005,
+        "p25": 20724.3925,
+        "p50": 27623.17,
+        "p75": 38656.455,
+        "p90": 53128.119,
+        "p95": 61379.434,
+        "p99": 82727.7349,
+        "p999": 109208.6561,
+        "max": 110623.68,
+        "count": 604,
+        "mean": 31334.8778,
+        "std": 16394.8066,
+        "sum": 18926266.18
+      },
+      "ret_value": {
+        "min": 0.0,
+        "p01": 1.968,
+        "p05": 19.0475,
+        "p25": 132.2175,
+        "p50": 346.305,
+        "p75": 776.5875,
+        "p90": 1581.768,
+        "p95": 2898.095,
+        "p99": 8753.6128,
+        "p999": 113530.3006,
+        "max": 168564.38,
+        "count": 604,
+        "mean": 1186.1357,
+        "std": 7680.5698,
+        "sum": 716425.97
+      },
+      "ret_qty": {
+        "min": 0.0,
+        "p01": 1.0,
+        "p05": 5.0,
+        "p25": 44.0,
+        "p50": 128.5,
+        "p75": 312.25,
+        "p90": 753.7,
+        "p95": 1677.9,
+        "p99": 7378.78,
+        "p999": 83595.208,
+        "max": 87493.0,
+        "count": 604,
+        "mean": 774.4023,
+        "std": 5756.1223,
+        "sum": 467739.0
+      },
+      "aiv": {
+        "min": 228.0748,
+        "p01": 265.4512,
+        "p05": 302.9011,
+        "p25": 375.4645,
+        "p50": 446.9582,
+        "p75": 541.631,
+        "p90": 682.9176,
+        "p95": 806.1129,
+        "p99": 1203.949,
+        "p999": 3209.8992,
+        "max": 4502.1509,
+        "count": 604,
+        "mean": 495.4048,
+        "std": 248.0286,
+        "sum": 299224.49
+      },
+      "asp": {
+        "min": 0.314,
+        "p01": 1.0562,
+        "p05": 1.3595,
+        "p25": 1.6464,
+        "p50": 1.7939,
+        "p75": 1.9606,
+        "p90": 2.1765,
+        "p95": 2.3872,
+        "p99": 2.7747,
+        "p999": 4.2481,
+        "max": 5.7832,
+        "count": 604,
+        "mean": 1.8184,
+        "std": 0.3586,
+        "sum": 1098.34
+      }
+    },
+    "valid_sale_quantity": {
+      "min": 1.0,
+      "p01": 1.0,
+      "p05": 1.0,
+      "p25": 1.0,
+      "p50": 4.0,
+      "p75": 12.0,
+      "p90": 24.0,
+      "p95": 32.0,
+      "p99": 108.0,
+      "p999": 500.0,
+      "max": 80995.0,
+      "count": 1003214,
+      "mean": 11.1519,
+      "std": 128.7471,
+      "sum": 11187774.0
+    },
+    "valid_sale_price": {
+      "min": 0.03,
+      "p01": 0.29,
+      "p05": 0.42,
+      "p25": 1.25,
+      "p50": 2.1,
+      "p75": 4.13,
+      "p90": 7.62,
+      "p95": 9.95,
+      "p99": 16.95,
+      "p999": 34.95,
+      "max": 1157.15,
+      "count": 1003214,
+      "mean": 3.3399,
+      "std": 4.7547,
+      "sum": 3350609.38
+    },
+    "valid_sale_invoice_revenue": {
+      "min": 0.19,
+      "p01": 4.25,
+      "p05": 20.4,
+      "p25": 150.32,
+      "p50": 301.23,
+      "p75": 484.4,
+      "p90": 905.56,
+      "p95": 1432.005,
+      "p99": 4103.924,
+      "p999": 14951.0696,
+      "max": 168469.6,
+      "count": 39516,
+      "mean": 497.082,
+      "std": 1460.3019,
+      "sum": 19642692.15
+    },
+    "cancel_quantity_abs": {
+      "min": 1.0,
+      "p01": 1.0,
+      "p05": 1.0,
+      "p25": 1.0,
+      "p50": 2.0,
+      "p75": 6.0,
+      "p90": 19.0,
+      "p95": 36.0,
+      "p99": 250.0,
+      "p999": 2496.696,
+      "max": 80995.0,
+      "count": 17914,
+      "mean": 26.1102,
+      "std": 836.7604,
+      "sum": 467739.0
+    },
+    "top15_sale_invoices": [
+      {
+        "Invoice": "581483",
+        "date": "2011-12-09",
+        "Country": "United Kingdom",
+        "lines": 1,
+        "total_qty": 80995,
+        "invoice_rev": 168469.6,
+        "cust": "16446"
+      },
+      {
+        "Invoice": "541431",
+        "date": "2011-01-18",
+        "Country": "United Kingdom",
+        "lines": 1,
+        "total_qty": 74215,
+        "invoice_rev": 77183.6,
+        "cust": "12346"
+      },
+      {
+        "Invoice": "574941",
+        "date": "2011-11-07",
+        "Country": "United Kingdom",
+        "lines": 101,
+        "total_qty": 14149,
+        "invoice_rev": 52940.94,
+        "cust": null
+      },
+      {
+        "Invoice": "576365",
+        "date": "2011-11-14",
+        "Country": "United Kingdom",
+        "lines": 99,
+        "total_qty": 13956,
+        "invoice_rev": 50653.91,
+        "cust": null
+      },
+      {
+        "Invoice": "533027",
+        "date": "2010-11-15",
+        "Country": "United Kingdom",
+        "lines": 111,
+        "total_qty": 13387,
+        "invoice_rev": 49844.99,
+        "cust": null
+      },
+      {
+        "Invoice": "531516",
+        "date": "2010-11-08",
+        "Country": "United Kingdom",
+        "lines": 115,
+        "total_qty": 12410,
+        "invoice_rev": 45332.97,
+        "cust": null
+      },
+      {
+        "Invoice": "493819",
+        "date": "2010-01-07",
+        "Country": "EIRE",
+        "lines": 94,
+        "total_qty": 25018,
+        "invoice_rev": 44051.6,
+        "cust": "14156"
+      },
+      {
+        "Invoice": "556444",
+        "date": "2011-06-10",
+        "Country": "United Kingdom",
+        "lines": 1,
+        "total_qty": 60,
+        "invoice_rev": 38970.0,
+        "cust": "15098"
+      },
+      {
+        "Invoice": "524181",
+        "date": "2010-09-27",
+        "Country": "United Kingdom",
+        "lines": 13,
+        "total_qty": 8172,
+        "invoice_rev": 33167.8,
+        "cust": "17450"
+      },
+      {
+        "Invoice": "567423",
+        "date": "2011-09-20",
+        "Country": "United Kingdom",
+        "lines": 12,
+        "total_qty": 12572,
+        "invoice_rev": 31698.16,
+        "cust": "17450"
+      },
+      {
+        "Invoice": "526934",
+        "date": "2010-10-14",
+        "Country": "United Kingdom",
+        "lines": 15,
+        "total_qty": 5079,
+        "invoice_rev": 26007.08,
+        "cust": "18102"
+      },
+      {
+        "Invoice": "515944",
+        "date": "2010-07-15",
+        "Country": "United Kingdom",
+        "lines": 17,
+        "total_qty": 4992,
+        "invoice_rev": 22863.36,
+        "cust": "18102"
+      },
+      {
+        "Invoice": "503061",
+        "date": "2010-03-29",
+        "Country": "United Kingdom",
+        "lines": 117,
+        "total_qty": 5924,
+        "invoice_rev": 22853.77,
+        "cust": null
+      },
+      {
+        "Invoice": "556917",
+        "date": "2011-06-15",
+        "Country": "Australia",
+        "lines": 138,
+        "total_qty": 15049,
+        "invoice_rev": 22775.93,
+        "cust": "12415"
+      },
+      {
+        "Invoice": "572209",
+        "date": "2011-10-21",
+        "Country": "United Kingdom",
+        "lines": 7,
+        "total_qty": 1920,
+        "invoice_rev": 22206.0,
+        "cust": "18102"
+      }
+    ],
+    "top15_cancel_invoices": [
+      {
+        "Invoice": "C581484",
+        "date": "2011-12-09",
+        "Country": "United Kingdom",
+        "lines": 1,
+        "total_qty": -80995,
+        "cancel_val": 168469.6,
+        "cust": "16446"
+      },
+      {
+        "Invoice": "C541433",
+        "date": "2011-01-18",
+        "Country": "United Kingdom",
+        "lines": 1,
+        "total_qty": -74215,
+        "cancel_val": 77183.6,
+        "cust": "12346"
+      },
+      {
+        "Invoice": "C550456",
+        "date": "2011-04-18",
+        "Country": "United Kingdom",
+        "lines": 5,
+        "total_qty": -9014,
+        "cancel_val": 22998.4,
+        "cust": "15749"
+      },
+      {
+        "Invoice": "C524235",
+        "date": "2010-09-28",
+        "Country": "France",
+        "lines": 45,
+        "total_qty": -87167,
+        "cancel_val": 11880.84,
+        "cust": "14277"
+      },
+      {
+        "Invoice": "C570556",
+        "date": "2011-10-11",
+        "Country": "United Kingdom",
+        "lines": 9,
+        "total_qty": -4896,
+        "cancel_val": 9466.56,
+        "cust": "16029"
+      },
+      {
+        "Invoice": "C513771",
+        "date": "2010-06-28",
+        "Country": "United Kingdom",
+        "lines": 14,
+        "total_qty": -6584,
+        "cancel_val": 7500.32,
+        "cust": "16754"
+      },
+      {
+        "Invoice": "C529352",
+        "date": "2010-10-28",
+        "Country": "United Kingdom",
+        "lines": 9,
+        "total_qty": -2760,
+        "cancel_val": 6325.08,
+        "cust": "17450"
+      },
+      {
+        "Invoice": "C508132",
+        "date": "2010-05-13",
+        "Country": "United Kingdom",
+        "lines": 11,
+        "total_qty": -3564,
+        "cancel_val": 4815.8,
+        "cust": "12931"
+      },
+      {
+        "Invoice": "C508134",
+        "date": "2010-05-13",
+        "Country": "United Kingdom",
+        "lines": 11,
+        "total_qty": -3560,
+        "cancel_val": 4798.8,
+        "cust": "12931"
+      },
+      {
+        "Invoice": "C527790",
+        "date": "2010-10-19",
+        "Country": "Spain",
+        "lines": 8,
+        "total_qty": -2232,
+        "cancel_val": 4733.52,
+        "cust": "12454"
+      },
+      {
+        "Invoice": "C562375",
+        "date": "2011-08-04",
+        "Country": "EIRE",
+        "lines": 31,
+        "total_qty": -2270,
+        "cancel_val": 4345.1,
+        "cust": "14911"
+      },
+      {
+        "Invoice": "C531557",
+        "date": "2010-11-09",
+        "Country": "Spain",
+        "lines": 8,
+        "total_qty": -2232,
+        "cancel_val": 4098.96,
+        "cust": "12454"
+      },
+      {
+        "Invoice": "C565044",
+        "date": "2011-08-31",
+        "Country": "United Kingdom",
+        "lines": 7,
+        "total_qty": -1161,
+        "cancel_val": 3969.93,
+        "cust": "12931"
+      },
+      {
+        "Invoice": "C567527",
+        "date": "2011-09-21",
+        "Country": "United Kingdom",
+        "lines": 1,
+        "total_qty": -756,
+        "cancel_val": 3825.36,
+        "cust": "17450"
+      },
+      {
+        "Invoice": "C524154",
+        "date": "2010-09-27",
+        "Country": "EIRE",
+        "lines": 21,
+        "total_qty": -1996,
+        "cancel_val": 3726.68,
+        "cust": "14911"
+      }
+    ],
+    "top15_qty_positive_rows": [
+      {
+        "Invoice": "581483",
+        "StockCode": "23843",
+        "Description": "PAPER CRAFT , LITTLE BIRDIE",
+        "Quantity": 80995,
+        "InvoiceDate": "2011-12-09 09:15:00",
+        "Price": 2.08,
+        "Customer ID": "16446",
+        "Country": "United Kingdom",
+        "record_class": "VALID_SALE",
+        "line_revenue": 168469.6
+      },
+      {
+        "Invoice": "541431",
+        "StockCode": "23166",
+        "Description": "MEDIUM CERAMIC TOP STORAGE JAR",
+        "Quantity": 74215,
+        "InvoiceDate": "2011-01-18 10:01:00",
+        "Price": 1.04,
+        "Customer ID": "12346",
+        "Country": "United Kingdom",
+        "record_class": "VALID_SALE",
+        "line_revenue": 77183.6
+      },
+      {
+        "Invoice": "497946",
+        "StockCode": "37410",
+        "Description": "BLACK AND WHITE PAISLEY FLOWER MUG",
+        "Quantity": 19152,
+        "InvoiceDate": "2010-02-15 11:57:00",
+        "Price": 0.1,
+        "Customer ID": "13902",
+        "Country": "Denmark",
+        "record_class": "VALID_SALE",
+        "line_revenue": 1915.2
+      },
+      {
+        "Invoice": "501534",
+        "StockCode": "21091",
+        "Description": "SET/6 WOODLAND PAPER PLATES",
+        "Quantity": 12960,
+        "InvoiceDate": "2010-03-17 13:09:00",
+        "Price": 0.1,
+        "Customer ID": "13902",
+        "Country": "Denmark",
+        "record_class": "VALID_SALE",
+        "line_revenue": 1296.0
+      },
+      {
+        "Invoice": "501534",
+        "StockCode": "21099",
+        "Description": "SET/6 STRAWBERRY PAPER CUPS",
+        "Quantity": 12960,
+        "InvoiceDate": "2010-03-17 13:09:00",
+        "Price": 0.1,
+        "Customer ID": "13902",
+        "Country": "Denmark",
+        "record_class": "VALID_SALE",
+        "line_revenue": 1296.0
+      },
+      {
+        "Invoice": "501534",
+        "StockCode": "21085",
+        "Description": "SET/6 WOODLAND PAPER CUPS",
+        "Quantity": 12744,
+        "InvoiceDate": "2010-03-17 13:09:00",
+        "Price": 0.1,
+        "Customer ID": "13902",
+        "Country": "Denmark",
+        "record_class": "VALID_SALE",
+        "line_revenue": 1274.4
+      },
+      {
+        "Invoice": "578841",
+        "StockCode": "84826",
+        "Description": "ASSTD DESIGN 3D PAPER STICKERS",
+        "Quantity": 12540,
+        "InvoiceDate": "2011-11-25 15:57:00",
+        "Price": 0.0,
+        "Customer ID": "13256",
+        "Country": "United Kingdom",
+        "record_class": "ZERO_PRICE_LINE",
+        "line_revenue": 0.0
+      },
+      {
+        "Invoice": "501534",
+        "StockCode": "21092",
+        "Description": "SET/6 STRAWBERRY PAPER PLATES",
+        "Quantity": 12480,
+        "InvoiceDate": "2010-03-17 13:09:00",
+        "Price": 0.1,
+        "Customer ID": "13902",
+        "Country": "Denmark",
+        "record_class": "VALID_SALE",
+        "line_revenue": 1248.0
+      },
+      {
+        "Invoice": "507637",
+        "StockCode": "84016",
+        "Description": "FLAG OF ST GEORGE CAR FLAG",
+        "Quantity": 10200,
+        "InvoiceDate": "2010-05-10 14:55:00",
+        "Price": 0.0,
+        "Customer ID": null,
+        "Country": "United Kingdom",
+        "record_class": "ZERO_PRICE_LINE",
+        "line_revenue": 0.0
+      },
+      {
+        "Invoice": "502269",
+        "StockCode": "21984",
+        "Description": "PACK OF 12 PINK PAISLEY TISSUES ",
+        "Quantity": 10000,
+        "InvoiceDate": "2010-03-23 15:36:00",
+        "Price": 0.25,
+        "Customer ID": "17940",
+        "Country": "United Kingdom",
+        "record_class": "VALID_SALE",
+        "line_revenue": 2500.0
+      },
+      {
+        "Invoice": "502269",
+        "StockCode": "21980",
+        "Description": "PACK OF 12 RED SPOTTY TISSUES ",
+        "Quantity": 10000,
+        "InvoiceDate": "2010-03-23 15:36:00",
+        "Price": 0.25,
+        "Customer ID": "17940",
+        "Country": "United Kingdom",
+        "record_class": "VALID_SALE",
+        "line_revenue": 2500.0
+      },
+      {
+        "Invoice": "502269",
+        "StockCode": "21981",
+        "Description": "PACK OF 12 WOODLAND TISSUES ",
+        "Quantity": 10000,
+        "InvoiceDate": "2010-03-23 15:36:00",
+        "Price": 0.25,
+        "Customer ID": "17940",
+        "Country": "United Kingdom",
+        "record_class": "VALID_SALE",
+        "line_revenue": 2500.0
+      },
+      {
+        "Invoice": "502269",
+        "StockCode": "21982",
+        "Description": "PACK OF 12 SUKI TISSUES ",
+        "Quantity": 10000,
+        "InvoiceDate": "2010-03-23 15:36:00",
+        "Price": 0.25,
+        "Customer ID": "17940",
+        "Country": "United Kingdom",
+        "record_class": "VALID_SALE",
+        "line_revenue": 2500.0
+      },
+      {
+        "Invoice": "518241",
+        "StockCode": "22759",
+        "Description": null,
+        "Quantity": 9600,
+        "InvoiceDate": "2010-08-05 15:55:00",
+        "Price": 0.0,
+        "Customer ID": null,
+        "Country": "United Kingdom",
+        "record_class": "ZERO_PRICE_LINE",
+        "line_revenue": 0.0
+      },
+      {
+        "Invoice": "498152",
+        "StockCode": "85220",
+        "Description": "SMALL FAIRY CAKE FRIDGE MAGNETS",
+        "Quantity": 9456,
+        "InvoiceDate": "2010-02-17 10:51:00",
+        "Price": 0.3,
+        "Customer ID": "13902",
+        "Country": "Denmark",
+        "record_class": "VALID_SALE",
+        "line_revenue": 2836.7999999999997
+      }
+    ],
+    "top15_qty_negative_rows": [
+      {
+        "Invoice": "C581484",
+        "StockCode": "23843",
+        "Description": "PAPER CRAFT , LITTLE BIRDIE",
+        "Quantity": -80995,
+        "InvoiceDate": "2011-12-09 09:27:00",
+        "Price": 2.08,
+        "Customer ID": "16446",
+        "Country": "United Kingdom",
+        "record_class": "CANCELLATION_RETURN",
+        "line_revenue": -168469.6
+      },
+      {
+        "Invoice": "C541433",
+        "StockCode": "23166",
+        "Description": "MEDIUM CERAMIC TOP STORAGE JAR",
+        "Quantity": -74215,
+        "InvoiceDate": "2011-01-18 10:17:00",
+        "Price": 1.04,
+        "Customer ID": "12346",
+        "Country": "United Kingdom",
+        "record_class": "CANCELLATION_RETURN",
+        "line_revenue": -77183.6
+      },
+      {
+        "Invoice": "556691",
+        "StockCode": "23005",
+        "Description": "printing smudges/thrown away",
+        "Quantity": -9600,
+        "InvoiceDate": "2011-06-14 10:37:00",
+        "Price": 0.0,
+        "Customer ID": null,
+        "Country": "United Kingdom",
+        "record_class": "ZERO_PRICE_LINE",
+        "line_revenue": -0.0
+      },
+      {
+        "Invoice": "519017",
+        "StockCode": "22759",
+        "Description": null,
+        "Quantity": -9600,
+        "InvoiceDate": "2010-08-13 09:14:00",
+        "Price": 0.0,
+        "Customer ID": null,
+        "Country": "United Kingdom",
+        "record_class": "ZERO_PRICE_LINE",
+        "line_revenue": -0.0
+      },
+      {
+        "Invoice": "556690",
+        "StockCode": "23005",
+        "Description": "printing smudges/thrown away",
+        "Quantity": -9600,
+        "InvoiceDate": "2011-06-14 10:37:00",
+        "Price": 0.0,
+        "Customer ID": null,
+        "Country": "United Kingdom",
+        "record_class": "ZERO_PRICE_LINE",
+        "line_revenue": -0.0
+      },
+      {
+        "Invoice": "C536757",
+        "StockCode": "84347",
+        "Description": "ROTATING SILVER ANGELS T-LIGHT HLDR",
+        "Quantity": -9360,
+        "InvoiceDate": "2010-12-02 14:23:00",
+        "Price": 0.03,
+        "Customer ID": "15838",
+        "Country": "United Kingdom",
+        "record_class": "CANCELLATION_RETURN",
+        "line_revenue": -280.8
+      },
+      {
+        "Invoice": "504311",
+        "StockCode": "22197",
+        "Description": null,
+        "Quantity": -9200,
+        "InvoiceDate": "2010-04-12 14:39:00",
+        "Price": 0.0,
+        "Customer ID": null,
+        "Country": "United Kingdom",
+        "record_class": "ZERO_PRICE_LINE",
+        "line_revenue": -0.0
+      },
+      {
+        "Invoice": "556687",
+        "StockCode": "23003",
+        "Description": "Printing smudges/thrown away",
+        "Quantity": -9058,
+        "InvoiceDate": "2011-06-14 10:36:00",
+        "Price": 0.0,
+        "Customer ID": null,
+        "Country": "United Kingdom",
+        "record_class": "ZERO_PRICE_LINE",
+        "line_revenue": -0.0
+      },
+      {
+        "Invoice": "507913",
+        "StockCode": "10120",
+        "Description": "Zebra invcing error",
+        "Quantity": -9000,
+        "InvoiceDate": "2010-05-11 17:16:00",
+        "Price": 0.0,
+        "Customer ID": null,
+        "Country": "United Kingdom",
+        "record_class": "ZERO_PRICE_LINE",
+        "line_revenue": -0.0
+      },
+      {
+        "Invoice": "530348",
+        "StockCode": "16235",
+        "Description": "?",
+        "Quantity": -9000,
+        "InvoiceDate": "2010-11-02 15:48:00",
+        "Price": 0.0,
+        "Customer ID": null,
+        "Country": "United Kingdom",
+        "record_class": "ZERO_PRICE_LINE",
+        "line_revenue": -0.0
+      },
+      {
+        "Invoice": "531177",
+        "StockCode": "20852",
+        "Description": "Given away",
+        "Quantity": -8800,
+        "InvoiceDate": "2010-11-05 14:40:00",
+        "Price": 0.0,
+        "Customer ID": null,
+        "Country": "United Kingdom",
+        "record_class": "ZERO_PRICE_LINE",
+        "line_revenue": -0.0
+      },
+      {
+        "Invoice": "C524235",
+        "StockCode": "21088",
+        "Description": "SET/6 FRUIT SALAD PAPER CUPS",
+        "Quantity": -7128,
+        "InvoiceDate": "2010-09-28 11:02:00",
+        "Price": 0.08,
+        "Customer ID": "14277",
+        "Country": "France",
+        "record_class": "CANCELLATION_RETURN",
+        "line_revenue": -570.24
+      },
+      {
+        "Invoice": "514363",
+        "StockCode": "84016",
+        "Description": "Ebay sales by the box.",
+        "Quantity": -7100,
+        "InvoiceDate": "2010-07-01 18:07:00",
+        "Price": 0.0,
+        "Customer ID": null,
+        "Country": "United Kingdom",
+        "record_class": "ZERO_PRICE_LINE",
+        "line_revenue": -0.0
+      },
+      {
+        "Invoice": "C524235",
+        "StockCode": "21096",
+        "Description": "SET/6 FRUIT SALAD  PAPER PLATES",
+        "Quantity": -7008,
+        "InvoiceDate": "2010-09-28 11:02:00",
+        "Price": 0.13,
+        "Customer ID": "14277",
+        "Country": "France",
+        "record_class": "CANCELLATION_RETURN",
+        "line_revenue": -911.0400000000001
+      },
+      {
+        "Invoice": "515462",
+        "StockCode": "20852",
+        "Description": "given away",
+        "Quantity": -7000,
+        "InvoiceDate": "2010-07-12 15:47:00",
+        "Price": 0.0,
+        "Customer ID": null,
+        "Country": "United Kingdom",
+        "record_class": "ZERO_PRICE_LINE",
+        "line_revenue": -0.0
+      }
+    ],
+    "top15_price_positive_rows": [
+      {
+        "Invoice": "C556445",
+        "StockCode": "M",
+        "Description": "Manual",
+        "Quantity": -1,
+        "InvoiceDate": "2011-06-10 15:31:00",
+        "Price": 38970.0,
+        "Customer ID": "15098",
+        "Country": "United Kingdom",
+        "record_class": "ACCOUNTING_ADJUSTMENT",
+        "line_revenue": -38970.0
+      },
+      {
+        "Invoice": "512771",
+        "StockCode": "M",
+        "Description": "Manual",
+        "Quantity": 1,
+        "InvoiceDate": "2010-06-17 16:53:00",
+        "Price": 25111.09,
+        "Customer ID": null,
+        "Country": "United Kingdom",
+        "record_class": "ACCOUNTING_ADJUSTMENT",
+        "line_revenue": 25111.09
+      },
+      {
+        "Invoice": "C512770",
+        "StockCode": "M",
+        "Description": "Manual",
+        "Quantity": -1,
+        "InvoiceDate": "2010-06-17 16:52:00",
+        "Price": 25111.09,
+        "Customer ID": "17399",
+        "Country": "United Kingdom",
+        "record_class": "ACCOUNTING_ADJUSTMENT",
+        "line_revenue": -25111.09
+      },
+      {
+        "Invoice": "C520667",
+        "StockCode": "BANK CHARGES",
+        "Description": "Bank Charges",
+        "Quantity": -1,
+        "InvoiceDate": "2010-08-27 13:42:00",
+        "Price": 18910.69,
+        "Customer ID": null,
+        "Country": "United Kingdom",
+        "record_class": "ACCOUNTING_ADJUSTMENT",
+        "line_revenue": -18910.69
+      },
+      {
+        "Invoice": "C580605",
+        "StockCode": "AMAZONFEE",
+        "Description": "AMAZON FEE",
+        "Quantity": -1,
+        "InvoiceDate": "2011-12-05 11:36:00",
+        "Price": 17836.46,
+        "Customer ID": null,
+        "Country": "United Kingdom",
+        "record_class": "ACCOUNTING_ADJUSTMENT",
+        "line_revenue": -17836.46
+      },
+      {
+        "Invoice": "C540117",
+        "StockCode": "AMAZONFEE",
+        "Description": "AMAZON FEE",
+        "Quantity": -1,
+        "InvoiceDate": "2011-01-05 09:55:00",
+        "Price": 16888.02,
+        "Customer ID": null,
+        "Country": "United Kingdom",
+        "record_class": "ACCOUNTING_ADJUSTMENT",
+        "line_revenue": -16888.02
+      },
+      {
+        "Invoice": "C540118",
+        "StockCode": "AMAZONFEE",
+        "Description": "AMAZON FEE",
+        "Quantity": -1,
+        "InvoiceDate": "2011-01-05 09:57:00",
+        "Price": 16453.71,
+        "Customer ID": null,
+        "Country": "United Kingdom",
+        "record_class": "ACCOUNTING_ADJUSTMENT",
+        "line_revenue": -16453.71
+      },
+      {
+        "Invoice": "537632",
+        "StockCode": "AMAZONFEE",
+        "Description": "AMAZON FEE",
+        "Quantity": 1,
+        "InvoiceDate": "2010-12-07 15:08:00",
+        "Price": 13541.33,
+        "Customer ID": null,
+        "Country": "United Kingdom",
+        "record_class": "ACCOUNTING_ADJUSTMENT",
+        "line_revenue": 13541.33
+      },
+      {
+        "Invoice": "C537651",
+        "StockCode": "AMAZONFEE",
+        "Description": "AMAZON FEE",
+        "Quantity": -1,
+        "InvoiceDate": "2010-12-07 15:49:00",
+        "Price": 13541.33,
+        "Customer ID": null,
+        "Country": "United Kingdom",
+        "record_class": "ACCOUNTING_ADJUSTMENT",
+        "line_revenue": -13541.33
+      },
+      {
+        "Invoice": "C537630",
+        "StockCode": "AMAZONFEE",
+        "Description": "AMAZON FEE",
+        "Quantity": -1,
+        "InvoiceDate": "2010-12-07 15:04:00",
+        "Price": 13541.33,
+        "Customer ID": null,
+        "Country": "United Kingdom",
+        "record_class": "ACCOUNTING_ADJUSTMENT",
+        "line_revenue": -13541.33
+      },
+      {
+        "Invoice": "C537644",
+        "StockCode": "AMAZONFEE",
+        "Description": "AMAZON FEE",
+        "Quantity": -1,
+        "InvoiceDate": "2010-12-07 15:34:00",
+        "Price": 13474.79,
+        "Customer ID": null,
+        "Country": "United Kingdom",
+        "record_class": "ACCOUNTING_ADJUSTMENT",
+        "line_revenue": -13474.79
+      },
+      {
+        "Invoice": "C580604",
+        "StockCode": "AMAZONFEE",
+        "Description": "AMAZON FEE",
+        "Quantity": -1,
+        "InvoiceDate": "2011-12-05 11:35:00",
+        "Price": 11586.5,
+        "Customer ID": null,
+        "Country": "United Kingdom",
+        "record_class": "ACCOUNTING_ADJUSTMENT",
+        "line_revenue": -11586.5
+      },
+      {
+        "Invoice": "A563185",
+        "StockCode": "B",
+        "Description": "Adjust bad debt",
+        "Quantity": 1,
+        "InvoiceDate": "2011-08-12 14:50:00",
+        "Price": 11062.06,
+        "Customer ID": null,
+        "Country": "United Kingdom",
+        "record_class": "ACCOUNTING_ADJUSTMENT",
+        "line_revenue": 11062.06
+      },
+      {
+        "Invoice": "C502264",
+        "StockCode": "M",
+        "Description": "Manual",
+        "Quantity": -1,
+        "InvoiceDate": "2010-03-23 15:24:00",
+        "Price": 10953.5,
+        "Customer ID": "12918",
+        "Country": "United Kingdom",
+        "record_class": "ACCOUNTING_ADJUSTMENT",
+        "line_revenue": -10953.5
+      },
+      {
+        "Invoice": "502265",
+        "StockCode": "M",
+        "Description": "Manual",
+        "Quantity": 1,
+        "InvoiceDate": "2010-03-23 15:28:00",
+        "Price": 10953.5,
+        "Customer ID": null,
+        "Country": "United Kingdom",
+        "record_class": "ACCOUNTING_ADJUSTMENT",
+        "line_revenue": 10953.5
+      }
+    ],
+    "negative_net_sales_days": [],
+    "top10_gross_sales_days": [
+      {
+        "date": "2011-12-09",
+        "weekday": "Friday",
+        "sale_invoices": 44,
+        "gross_qty": 93938,
+        "gross_sales": 198094.64,
+        "ret_value": 168564.38,
+        "net_sales": 29530.26
+      },
+      {
+        "date": "2011-11-14",
+        "weekday": "Monday",
+        "sale_invoices": 106,
+        "gross_qty": 47210,
+        "gross_sales": 111348.61,
+        "ret_value": 724.93,
+        "net_sales": 110623.68
+      },
+      {
+        "date": "2011-09-20",
+        "weekday": "Tuesday",
+        "sale_invoices": 70,
+        "gross_qty": 43547,
+        "gross_sales": 108364.34,
+        "ret_value": 87.3,
+        "net_sales": 108277.04
+      },
+      {
+        "date": "2010-11-15",
+        "weekday": "Monday",
+        "sale_invoices": 102,
+        "gross_qty": 37950,
+        "gross_sales": 103336.35,
+        "ret_value": 201.99,
+        "net_sales": 103134.36
+      },
+      {
+        "date": "2010-09-27",
+        "weekday": "Monday",
+        "sale_invoices": 85,
+        "gross_qty": 125468,
+        "gross_sales": 102425.05,
+        "ret_value": 5055.07,
+        "net_sales": 97369.98
+      },
+      {
+        "date": "2011-01-18",
+        "weekday": "Tuesday",
+        "sale_invoices": 40,
+        "gross_qty": 82921,
+        "gross_sales": 94364.53,
+        "ret_value": 77297.25,
+        "net_sales": 17067.28
+      },
+      {
+        "date": "2010-11-04",
+        "weekday": "Thursday",
+        "sale_invoices": 131,
+        "gross_qty": 60260,
+        "gross_sales": 88826.47,
+        "ret_value": 1317.98,
+        "net_sales": 87508.49
+      },
+      {
+        "date": "2010-10-14",
+        "weekday": "Thursday",
+        "sale_invoices": 98,
+        "gross_qty": 37104,
+        "gross_sales": 86915.15,
+        "ret_value": 1091.67,
+        "net_sales": 85823.48
+      },
+      {
+        "date": "2011-11-07",
+        "weekday": "Monday",
+        "sale_invoices": 92,
+        "gross_qty": 31282,
+        "gross_sales": 84150.01,
+        "ret_value": 1697.92,
+        "net_sales": 82452.09
+      },
+      {
+        "date": "2010-11-08",
+        "weekday": "Monday",
+        "sale_invoices": 80,
+        "gross_qty": 32374,
+        "gross_sales": 83193.61,
+        "ret_value": 457.35,
+        "net_sales": 82736.26
+      }
+    ],
+    "top10_return_days": [
+      {
+        "date": "2011-12-09",
+        "weekday": "Friday",
+        "ret_invoices": 4.0,
+        "ret_qty": 81029.0,
+        "ret_value": 168564.38,
+        "gross_sales": 198094.64,
+        "net_sales": 29530.26
+      },
+      {
+        "date": "2011-01-18",
+        "weekday": "Tuesday",
+        "ret_invoices": 8.0,
+        "ret_qty": 74244.0,
+        "ret_value": 77297.25,
+        "gross_sales": 94364.53,
+        "net_sales": 17067.28
+      },
+      {
+        "date": "2011-04-18",
+        "weekday": "Monday",
+        "ret_invoices": 23.0,
+        "ret_qty": 9246.0,
+        "ret_value": 23606.82,
+        "gross_sales": 54992.38,
+        "net_sales": 31385.56
+      },
+      {
+        "date": "2010-09-28",
+        "weekday": "Tuesday",
+        "ret_invoices": 44.0,
+        "ret_qty": 87493.0,
+        "ret_value": 12793.77,
+        "gross_sales": 45505.34,
+        "net_sales": 32711.57
+      },
+      {
+        "date": "2010-05-13",
+        "weekday": "Thursday",
+        "ret_invoices": 19.0,
+        "ret_qty": 9031.0,
+        "ret_value": 12698.47,
+        "gross_sales": 40358.14,
+        "net_sales": 27659.67
+      },
+      {
+        "date": "2011-10-11",
+        "weekday": "Tuesday",
+        "ret_invoices": 14.0,
+        "ret_qty": 6240.0,
+        "ret_value": 11881.87,
+        "gross_sales": 51804.46,
+        "net_sales": 39922.59
+      },
+      {
+        "date": "2011-08-31",
+        "weekday": "Wednesday",
+        "ret_invoices": 34.0,
+        "ret_qty": 4356.0,
+        "ret_value": 8757.28,
+        "gross_sales": 23769.36,
+        "net_sales": 15012.08
+      },
+      {
+        "date": "2010-06-28",
+        "weekday": "Monday",
+        "ret_invoices": 9.0,
+        "ret_qty": 7414.0,
+        "ret_value": 8635.04,
+        "gross_sales": 53276.88,
+        "net_sales": 44641.84
+      },
+      {
+        "date": "2011-10-06",
+        "weekday": "Thursday",
+        "ret_invoices": 62.0,
+        "ret_qty": 3661.0,
+        "ret_value": 7315.38,
+        "gross_sales": 61799.31,
+        "net_sales": 54483.93
+      },
+      {
+        "date": "2010-10-28",
+        "weekday": "Thursday",
+        "ret_invoices": 16.0,
+        "ret_qty": 3265.0,
+        "ret_value": 7262.68,
+        "gross_sales": 29489.44,
+        "net_sales": 22226.76
+      }
+    ],
+    "low10_active_days": [
+      {
+        "date": "2011-02-06",
+        "weekday": "Sunday",
+        "dedup_lines": 273,
+        "sale_invoices": 11,
+        "gross_sales": 3439.67,
+        "ret_value": 0.0,
+        "net_sales": 3439.67
+      },
+      {
+        "date": "2010-01-06",
+        "weekday": "Wednesday",
+        "dedup_lines": 292,
+        "sale_invoices": 14,
+        "gross_sales": 8733.0,
+        "ret_value": 0.0,
+        "net_sales": 8733.0
+      },
+      {
+        "date": "2010-12-22",
+        "weekday": "Wednesday",
+        "dedup_lines": 290,
+        "sale_invoices": 16,
+        "gross_sales": 4856.57,
+        "ret_value": 65.4,
+        "net_sales": 4791.17
+      },
+      {
+        "date": "2011-03-13",
+        "weekday": "Sunday",
+        "dedup_lines": 525,
+        "sale_invoices": 16,
+        "gross_sales": 4069.14,
+        "ret_value": 10.5,
+        "net_sales": 4058.64
+      },
+      {
+        "date": "2011-05-01",
+        "weekday": "Sunday",
+        "dedup_lines": 450,
+        "sale_invoices": 18,
+        "gross_sales": 6814.11,
+        "ret_value": 7.05,
+        "net_sales": 6807.06
+      },
+      {
+        "date": "2011-04-03",
+        "weekday": "Sunday",
+        "dedup_lines": 711,
+        "sale_invoices": 20,
+        "gross_sales": 6897.18,
+        "ret_value": 65.05,
+        "net_sales": 6832.13
+      },
+      {
+        "date": "2011-02-13",
+        "weekday": "Sunday",
+        "dedup_lines": 610,
+        "sale_invoices": 20,
+        "gross_sales": 5645.48,
+        "ret_value": 178.23,
+        "net_sales": 5467.25
+      },
+      {
+        "date": "2010-07-04",
+        "weekday": "Sunday",
+        "dedup_lines": 649,
+        "sale_invoices": 21,
+        "gross_sales": 10376.29,
+        "ret_value": 7.95,
+        "net_sales": 10368.34
+      },
+      {
+        "date": "2009-12-23",
+        "weekday": "Wednesday",
+        "dedup_lines": 537,
+        "sale_invoices": 22,
+        "gross_sales": 10621.2,
+        "ret_value": 64.05,
+        "net_sales": 10557.15
+      },
+      {
+        "date": "2010-12-19",
+        "weekday": "Sunday",
+        "dedup_lines": 502,
+        "sale_invoices": 23,
+        "gross_sales": 7288.47,
+        "ret_value": 17.6,
+        "net_sales": 7270.87
+      }
+    ],
+    "high10_cust_null_days": [
+      {
+        "date": "2011-08-30",
+        "dedup_lines": 3232,
+        "cust_null_lines": 2829,
+        "cust_null_pct": 87.53,
+        "gross_sales": 29182.75
+      },
+      {
+        "date": "2009-12-22",
+        "dedup_lines": 2048,
+        "cust_null_lines": 1710,
+        "cust_null_pct": 83.5,
+        "gross_sales": 24960.82
+      },
+      {
+        "date": "2010-01-11",
+        "dedup_lines": 2687,
+        "cust_null_lines": 2145,
+        "cust_null_pct": 79.83,
+        "gross_sales": 34121.63
+      },
+      {
+        "date": "2010-12-17",
+        "dedup_lines": 3112,
+        "cust_null_lines": 2384,
+        "cust_null_pct": 76.61,
+        "gross_sales": 41188.15
+      },
+      {
+        "date": "2010-12-21",
+        "dedup_lines": 1584,
+        "cust_null_lines": 1167,
+        "cust_null_pct": 73.67,
+        "gross_sales": 43630.69
+      },
+      {
+        "date": "2010-01-13",
+        "dedup_lines": 1628,
+        "cust_null_lines": 1107,
+        "cust_null_pct": 68.0,
+        "gross_sales": 19932.18
+      },
+      {
+        "date": "2010-06-04",
+        "dedup_lines": 1463,
+        "cust_null_lines": 978,
+        "cust_null_pct": 66.85,
+        "gross_sales": 20292.27
+      },
+      {
+        "date": "2010-12-23",
+        "dedup_lines": 962,
+        "cust_null_lines": 610,
+        "cust_null_pct": 63.41,
+        "gross_sales": 11222.29
+      },
+      {
+        "date": "2011-01-18",
+        "dedup_lines": 1440,
+        "cust_null_lines": 909,
+        "cust_null_pct": 63.12,
+        "gross_sales": 94364.53
+      },
+      {
+        "date": "2010-04-19",
+        "dedup_lines": 3123,
+        "cust_null_lines": 1959,
+        "cust_null_pct": 62.73,
+        "gross_sales": 43389.69
+      }
+    ],
+    "cust_null_by_record_class": [
+      {
+        "record_class": "ACCOUNTING_ADJUSTMENT",
+        "rows": 1620,
+        "null_cust": 418,
+        "null_pct": 25.8
+      },
+      {
+        "record_class": "CANCELLATION_RETURN",
+        "rows": 17914,
+        "null_cust": 328,
+        "null_pct": 1.83
+      },
+      {
+        "record_class": "NON_MERCHANDISE_FEE",
+        "rows": 3961,
+        "null_cust": 1538,
+        "null_pct": 38.83
+      },
+      {
+        "record_class": "NON_MERCHANDISE_TEST_SAMPLE",
+        "rows": 118,
+        "null_cust": 102,
+        "null_pct": 86.44
+      },
+      {
+        "record_class": "PENDING_UNKNOWN_STOCKCODE",
+        "rows": 281,
+        "null_cust": 260,
+        "null_pct": 92.53
+      },
+      {
+        "record_class": "VALID_SALE",
+        "rows": 1003214,
+        "null_cust": 226637,
+        "null_pct": 22.59
+      },
+      {
+        "record_class": "ZERO_PRICE_LINE",
+        "rows": 5928,
+        "null_cust": 5868,
+        "null_pct": 98.99
+      }
+    ],
+    "country_table_full": [
+      {
+        "country_norm": "United Kingdom",
+        "dedup_rows": 948321,
+        "distinct_invoices": 49108,
+        "distinct_customers": 5410,
+        "cust_null_pct": 24.49,
+        "valid_sale_rows": 923443,
+        "gross_sales": 16799849.9,
+        "row_pct": 91.799,
+        "sales_pct": 85.527
+      },
+      {
+        "country_norm": "EIRE",
+        "dedup_rows": 17667,
+        "distinct_invoices": 806,
+        "distinct_customers": 5,
+        "cust_null_pct": 9.36,
+        "valid_sale_rows": 16913,
+        "gross_sales": 623414.16,
+        "row_pct": 1.71,
+        "sales_pct": 3.174
+      },
+      {
+        "country_norm": "Germany",
+        "dedup_rows": 17339,
+        "distinct_invoices": 1095,
+        "distinct_customers": 107,
+        "cust_null_pct": 0.0,
+        "valid_sale_rows": 15787,
+        "gross_sales": 383289.0,
+        "row_pct": 1.678,
+        "sales_pct": 1.951
+      },
+      {
+        "country_norm": "France",
+        "dedup_rows": 14025,
+        "distinct_invoices": 746,
+        "distinct_customers": 95,
+        "cust_null_pct": 0.91,
+        "valid_sale_rows": 13160,
+        "gross_sales": 311090.29,
+        "row_pct": 1.358,
+        "sales_pct": 1.584
+      },
+      {
+        "country_norm": "Netherlands",
+        "dedup_rows": 5137,
+        "distinct_invoices": 250,
+        "distinct_customers": 23,
+        "cust_null_pct": 0.0,
+        "valid_sale_rows": 4981,
+        "gross_sales": 549773.41,
+        "row_pct": 0.497,
+        "sales_pct": 2.799
+      },
+      {
+        "country_norm": "Spain",
+        "dedup_rows": 3754,
+        "distinct_invoices": 188,
+        "distinct_customers": 41,
+        "cust_null_pct": 0.0,
+        "valid_sale_rows": 3560,
+        "gross_sales": 97766.75,
+        "row_pct": 0.363,
+        "sales_pct": 0.498
+      },
+      {
+        "country_norm": "Switzerland",
+        "dedup_rows": 3175,
+        "distinct_invoices": 123,
+        "distinct_customers": 22,
+        "cust_null_pct": 3.69,
+        "valid_sale_rows": 3068,
+        "gross_sales": 94024.59,
+        "row_pct": 0.307,
+        "sales_pct": 0.479
+      },
+      {
+        "country_norm": "Belgium",
+        "dedup_rows": 3110,
+        "distinct_invoices": 183,
+        "distinct_customers": 29,
+        "cust_null_pct": 0.0,
+        "valid_sale_rows": 2911,
+        "gross_sales": 56993.17,
+        "row_pct": 0.301,
+        "sales_pct": 0.29
+      },
+      {
+        "country_norm": "Portugal",
+        "dedup_rows": 2528,
+        "distinct_invoices": 124,
+        "distinct_customers": 24,
+        "cust_null_pct": 4.51,
+        "valid_sale_rows": 2409,
+        "gross_sales": 47338.27,
+        "row_pct": 0.245,
+        "sales_pct": 0.241
+      },
+      {
+        "country_norm": "Australia",
+        "dedup_rows": 1890,
+        "distinct_invoices": 117,
+        "distinct_customers": 15,
+        "cust_null_pct": 0.0,
+        "valid_sale_rows": 1783,
+        "gross_sales": 167800.01,
+        "row_pct": 0.183,
+        "sales_pct": 0.854
+      },
+      {
+        "country_norm": "Channel Islands",
+        "dedup_rows": 1646,
+        "distinct_invoices": 79,
+        "distinct_customers": 14,
+        "cust_null_pct": 0.0,
+        "valid_sale_rows": 1544,
+        "gross_sales": 44030.33,
+        "row_pct": 0.159,
+        "sales_pct": 0.224
+      },
+      {
+        "country_norm": "Italy",
+        "dedup_rows": 1507,
+        "distinct_invoices": 92,
+        "distinct_customers": 17,
+        "cust_null_pct": 0.0,
+        "valid_sale_rows": 1411,
+        "gross_sales": 28937.5,
+        "row_pct": 0.146,
+        "sales_pct": 0.147
+      },
+      {
+        "country_norm": "Sweden",
+        "dedup_rows": 1362,
+        "distinct_invoices": 129,
+        "distinct_customers": 19,
+        "cust_null_pct": 1.4,
+        "valid_sale_rows": 1285,
+        "gross_sales": 86319.14,
+        "row_pct": 0.132,
+        "sales_pct": 0.439
+      },
+      {
+        "country_norm": "Norway",
+        "dedup_rows": 1308,
+        "distinct_invoices": 53,
+        "distinct_customers": 13,
+        "cust_null_pct": 0.0,
+        "valid_sale_rows": 1263,
+        "gross_sales": 38575.36,
+        "row_pct": 0.127,
+        "sales_pct": 0.196
+      },
+      {
+        "country_norm": "Cyprus",
+        "dedup_rows": 1157,
+        "distinct_invoices": 45,
+        "distinct_customers": 11,
+        "cust_null_pct": 0.0,
+        "valid_sale_rows": 1132,
+        "gross_sales": 24484.26,
+        "row_pct": 0.112,
+        "sales_pct": 0.125
+      },
+      {
+        "country_norm": "Finland",
+        "dedup_rows": 1049,
+        "distinct_invoices": 68,
+        "distinct_customers": 15,
+        "cust_null_pct": 0.0,
+        "valid_sale_rows": 985,
+        "gross_sales": 25180.1,
+        "row_pct": 0.102,
+        "sales_pct": 0.128
+      },
+      {
+        "country_norm": "Austria",
+        "dedup_rows": 938,
+        "distinct_invoices": 51,
+        "distinct_customers": 13,
+        "cust_null_pct": 0.0,
+        "valid_sale_rows": 888,
+        "gross_sales": 20297.01,
+        "row_pct": 0.091,
+        "sales_pct": 0.103
+      },
+      {
+        "country_norm": "Denmark",
+        "dedup_rows": 797,
+        "distinct_invoices": 53,
+        "distinct_customers": 12,
+        "cust_null_pct": 0.0,
+        "valid_sale_rows": 756,
+        "gross_sales": 67422.69,
+        "row_pct": 0.077,
+        "sales_pct": 0.343
+      },
+      {
+        "country_norm": "Unspecified",
+        "dedup_rows": 752,
+        "distinct_invoices": 28,
+        "distinct_customers": 7,
+        "cust_null_pct": 30.72,
+        "valid_sale_rows": 748,
+        "gross_sales": 10927.16,
+        "row_pct": 0.073,
+        "sales_pct": 0.056
+      },
+      {
+        "country_norm": "Greece",
+        "dedup_rows": 663,
+        "distinct_invoices": 21,
+        "distinct_customers": 5,
+        "cust_null_pct": 0.0,
+        "valid_sale_rows": 653,
+        "gross_sales": 18711.19,
+        "row_pct": 0.064,
+        "sales_pct": 0.095
+      },
+      {
+        "country_norm": "Japan",
+        "dedup_rows": 565,
+        "distinct_invoices": 56,
+        "distinct_customers": 10,
+        "cust_null_pct": 0.0,
+        "valid_sale_rows": 468,
+        "gross_sales": 43023.91,
+        "row_pct": 0.055,
+        "sales_pct": 0.219
+      },
+      {
+        "country_norm": "USA",
+        "dedup_rows": 535,
+        "distinct_invoices": 25,
+        "distinct_customers": 9,
+        "cust_null_pct": 0.0,
+        "valid_sale_rows": 404,
+        "gross_sales": 7920.01,
+        "row_pct": 0.052,
+        "sales_pct": 0.04
+      },
+      {
+        "country_norm": "Poland",
+        "dedup_rows": 527,
+        "distinct_invoices": 38,
+        "distinct_customers": 6,
+        "cust_null_pct": 0.0,
+        "valid_sale_rows": 498,
+        "gross_sales": 10214.29,
+        "row_pct": 0.051,
+        "sales_pct": 0.052
+      },
+      {
+        "country_norm": "United Arab Emirates",
+        "dedup_rows": 500,
+        "distinct_invoices": 22,
+        "distinct_customers": 4,
+        "cust_null_pct": 22.8,
+        "valid_sale_rows": 462,
+        "gross_sales": 10273.23,
+        "row_pct": 0.048,
+        "sales_pct": 0.052
+      },
+      {
+        "country_norm": "Israel",
+        "dedup_rows": 368,
+        "distinct_invoices": 11,
+        "distinct_customers": 4,
+        "cust_null_pct": 12.77,
+        "valid_sale_rows": 366,
+        "gross_sales": 11328.81,
+        "row_pct": 0.036,
+        "sales_pct": 0.058
+      },
+      {
+        "country_norm": "Hong Kong",
+        "dedup_rows": 360,
+        "distinct_invoices": 21,
+        "distinct_customers": 0,
+        "cust_null_pct": 100.0,
+        "valid_sale_rows": 347,
+        "gross_sales": 13666.45,
+        "row_pct": 0.035,
+        "sales_pct": 0.07
+      },
+      {
+        "country_norm": "Singapore",
+        "dedup_rows": 346,
+        "distinct_invoices": 14,
+        "distinct_customers": 1,
+        "cust_null_pct": 0.0,
+        "valid_sale_rows": 332,
+        "gross_sales": 13158.16,
+        "row_pct": 0.033,
+        "sales_pct": 0.067
+      },
+      {
+        "country_norm": "Malta",
+        "dedup_rows": 299,
+        "distinct_invoices": 16,
+        "distinct_customers": 2,
+        "cust_null_pct": 0.0,
+        "valid_sale_rows": 277,
+        "gross_sales": 4757.34,
+        "row_pct": 0.029,
+        "sales_pct": 0.024
+      },
+      {
+        "country_norm": "Canada",
+        "dedup_rows": 228,
+        "distinct_invoices": 8,
+        "distinct_customers": 5,
+        "cust_null_pct": 0.0,
+        "valid_sale_rows": 227,
+        "gross_sales": 4332.1,
+        "row_pct": 0.022,
+        "sales_pct": 0.022
+      },
+      {
+        "country_norm": "Iceland",
+        "dedup_rows": 222,
+        "distinct_invoices": 8,
+        "distinct_customers": 1,
+        "cust_null_pct": 0.0,
+        "valid_sale_rows": 222,
+        "gross_sales": 4921.53,
+        "row_pct": 0.021,
+        "sales_pct": 0.025
+      },
+      {
+        "country_norm": "RSA",
+        "dedup_rows": 169,
+        "distinct_invoices": 5,
+        "distinct_customers": 2,
+        "cust_null_pct": 27.22,
+        "valid_sale_rows": 166,
+        "gross_sales": 3369.03,
+        "row_pct": 0.016,
+        "sales_pct": 0.017
+      },
+      {
+        "country_norm": "Lithuania",
+        "dedup_rows": 154,
+        "distinct_invoices": 6,
+        "distinct_customers": 1,
+        "cust_null_pct": 0.0,
+        "valid_sale_rows": 154,
+        "gross_sales": 4892.68,
+        "row_pct": 0.015,
+        "sales_pct": 0.025
+      },
+      {
+        "country_norm": "Bahrain",
+        "dedup_rows": 126,
+        "distinct_invoices": 12,
+        "distinct_customers": 2,
+        "cust_null_pct": 53.17,
+        "valid_sale_rows": 124,
+        "gross_sales": 3109.79,
+        "row_pct": 0.012,
+        "sales_pct": 0.016
+      },
+      {
+        "country_norm": "Brazil",
+        "dedup_rows": 94,
+        "distinct_invoices": 2,
+        "distinct_customers": 2,
+        "cust_null_pct": 0.0,
+        "valid_sale_rows": 94,
+        "gross_sales": 1411.87,
+        "row_pct": 0.009,
+        "sales_pct": 0.007
+      },
+      {
+        "country_norm": "Thailand",
+        "dedup_rows": 76,
+        "distinct_invoices": 2,
+        "distinct_customers": 1,
+        "cust_null_pct": 0.0,
+        "valid_sale_rows": 76,
+        "gross_sales": 3070.54,
+        "row_pct": 0.007,
+        "sales_pct": 0.016
+      },
+      {
+        "country_norm": "Korea",
+        "dedup_rows": 63,
+        "distinct_invoices": 3,
+        "distinct_customers": 2,
+        "cust_null_pct": 0.0,
+        "valid_sale_rows": 53,
+        "gross_sales": 1118.51,
+        "row_pct": 0.006,
+        "sales_pct": 0.006
+      },
+      {
+        "country_norm": "European Community",
+        "dedup_rows": 61,
+        "distinct_invoices": 5,
+        "distinct_customers": 1,
+        "cust_null_pct": 0.0,
+        "valid_sale_rows": 57,
+        "gross_sales": 1159.25,
+        "row_pct": 0.006,
+        "sales_pct": 0.006
+      },
+      {
+        "country_norm": "Lebanon",
+        "dedup_rows": 58,
+        "distinct_invoices": 3,
+        "distinct_customers": 1,
+        "cust_null_pct": 22.41,
+        "valid_sale_rows": 57,
+        "gross_sales": 1905.58,
+        "row_pct": 0.006,
+        "sales_pct": 0.01
+      },
+      {
+        "country_norm": "West Indies",
+        "dedup_rows": 54,
+        "distinct_invoices": 1,
+        "distinct_customers": 1,
+        "cust_null_pct": 0.0,
+        "valid_sale_rows": 54,
+        "gross_sales": 536.41,
+        "row_pct": 0.005,
+        "sales_pct": 0.003
+      },
+      {
+        "country_norm": "Bermuda",
+        "dedup_rows": 34,
+        "distinct_invoices": 1,
+        "distinct_customers": 0,
+        "cust_null_pct": 100.0,
+        "valid_sale_rows": 34,
+        "gross_sales": 1253.14,
+        "row_pct": 0.003,
+        "sales_pct": 0.006
+      },
+      {
+        "country_norm": "Nigeria",
+        "dedup_rows": 32,
+        "distinct_invoices": 3,
+        "distinct_customers": 1,
+        "cust_null_pct": 6.25,
+        "valid_sale_rows": 29,
+        "gross_sales": 112.57,
+        "row_pct": 0.003,
+        "sales_pct": 0.001
+      },
+      {
+        "country_norm": "Czech Republic",
+        "dedup_rows": 30,
+        "distinct_invoices": 5,
+        "distinct_customers": 1,
+        "cust_null_pct": 0.0,
+        "valid_sale_rows": 24,
+        "gross_sales": 786.74,
+        "row_pct": 0.003,
+        "sales_pct": 0.004
+      },
+      {
+        "country_norm": "Saudi Arabia",
+        "dedup_rows": 10,
+        "distinct_invoices": 2,
+        "distinct_customers": 1,
+        "cust_null_pct": 0.0,
+        "valid_sale_rows": 9,
+        "gross_sales": 145.92,
+        "row_pct": 0.001,
+        "sales_pct": 0.001
+      }
+    ]
+  },
+  "temporal_calendar": {
+    "start_date": "2009-12-01",
+    "end_date": "2011-12-09",
+    "total_calendar_days": 739,
+    "present_days": 604,
+    "missing_days_total": 135,
+    "missing_days_by_weekday": {
+      "Saturday": 104,
+      "Thursday": 3,
+      "Friday": 7,
+      "Sunday": 6,
+      "Monday": 11,
+      "Tuesday": 2,
+      "Wednesday": 2
+    },
+    "saturday_present_count": 1,
+    "saturday_present_dates": [
+      "2009-12-05"
+    ],
+    "missing_non_saturday_dates": [
+      {
+        "date": "2009-12-24",
+        "weekday": "Thursday"
+      },
+      {
+        "date": "2009-12-25",
+        "weekday": "Friday"
+      },
+      {
+        "date": "2009-12-27",
+        "weekday": "Sunday"
+      },
+      {
+        "date": "2009-12-28",
+        "weekday": "Monday"
+      },
+      {
+        "date": "2009-12-29",
+        "weekday": "Tuesday"
+      },
+      {
+        "date": "2009-12-30",
+        "weekday": "Wednesday"
+      },
+      {
+        "date": "2009-12-31",
+        "weekday": "Thursday"
+      },
+      {
+        "date": "2010-01-01",
+        "weekday": "Friday"
+      },
+      {
+        "date": "2010-01-03",
+        "weekday": "Sunday"
+      },
+      {
+        "date": "2010-04-02",
+        "weekday": "Friday"
+      },
+      {
+        "date": "2010-04-04",
+        "weekday": "Sunday"
+      },
+      {
+        "date": "2010-04-05",
+        "weekday": "Monday"
+      },
+      {
+        "date": "2010-05-03",
+        "weekday": "Monday"
+      },
+      {
+        "date": "2010-05-31",
+        "weekday": "Monday"
+      },
+      {
+        "date": "2010-08-30",
+        "weekday": "Monday"
+      },
+      {
+        "date": "2010-12-24",
+        "weekday": "Friday"
+      },
+      {
+        "date": "2010-12-26",
+        "weekday": "Sunday"
+      },
+      {
+        "date": "2010-12-27",
+        "weekday": "Monday"
+      },
+      {
+        "date": "2010-12-28",
+        "weekday": "Tuesday"
+      },
+      {
+        "date": "2010-12-29",
+        "weekday": "Wednesday"
+      },
+      {
+        "date": "2010-12-30",
+        "weekday": "Thursday"
+      },
+      {
+        "date": "2010-12-31",
+        "weekday": "Friday"
+      },
+      {
+        "date": "2011-01-02",
+        "weekday": "Sunday"
+      },
+      {
+        "date": "2011-01-03",
+        "weekday": "Monday"
+      },
+      {
+        "date": "2011-04-22",
+        "weekday": "Friday"
+      },
+      {
+        "date": "2011-04-24",
+        "weekday": "Sunday"
+      },
+      {
+        "date": "2011-04-25",
+        "weekday": "Monday"
+      },
+      {
+        "date": "2011-04-29",
+        "weekday": "Friday"
+      },
+      {
+        "date": "2011-05-02",
+        "weekday": "Monday"
+      },
+      {
+        "date": "2011-05-30",
+        "weekday": "Monday"
+      },
+      {
+        "date": "2011-08-29",
+        "weekday": "Monday"
+      }
+    ],
+    "weekday_summary": [
+      {
+        "weekday": "Monday",
+        "active_days": 94,
+        "avg_dedup_lines": 1954.24,
+        "avg_sale_invoices": 66.44,
+        "avg_gross_sales": 36342.55,
+        "total_gross_sales": 3416199.72
+      },
+      {
+        "weekday": "Tuesday",
+        "active_days": 104,
+        "avg_dedup_lines": 1845.88,
+        "avg_sale_invoices": 68.72,
+        "avg_gross_sales": 37307.05,
+        "total_gross_sales": 3879933.63
+      },
+      {
+        "weekday": "Wednesday",
+        "active_days": 104,
+        "avg_dedup_lines": 1706.2,
+        "avg_sale_invoices": 68.41,
+        "avg_gross_sales": 32452.86,
+        "total_gross_sales": 3375097.71
+      },
+      {
+        "weekday": "Thursday",
+        "active_days": 103,
+        "avg_dedup_lines": 1904.75,
+        "avg_sale_invoices": 79.29,
+        "avg_gross_sales": 38932.2,
+        "total_gross_sales": 4010016.71
+      },
+      {
+        "weekday": "Friday",
+        "active_days": 99,
+        "avg_dedup_lines": 1518.3,
+        "avg_sale_invoices": 60.48,
+        "avg_gross_sales": 31984.52,
+        "total_gross_sales": 3166467.22
+      },
+      {
+        "weekday": "Saturday",
+        "active_days": 1,
+        "avg_dedup_lines": 402.0,
+        "avg_sale_invoices": 30.0,
+        "avg_gross_sales": 9803.05,
+        "total_gross_sales": 9803.05
+      },
+      {
+        "weekday": "Sunday",
+        "active_days": 99,
+        "avg_dedup_lines": 1343.61,
+        "avg_sale_invoices": 48.73,
+        "avg_gross_sales": 18032.06,
+        "total_gross_sales": 1785174.11
+      }
+    ],
+    "monthly_summary": [
+      {
+        "month": "2009-12",
+        "active_days": 21,
+        "dedup_lines": 44722,
+        "sale_lines": 43295,
+        "sale_invoices": 1666,
+        "gross_qty": 425189,
+        "ret_qty": 9982.0,
+        "gross_sales": 797738.02,
+        "ret_value": 19558.08,
+        "net_sales": 778179.94,
+        "cust_null_lines": 13446,
+        "cust_null_pct": 30.07
+      },
+      {
+        "month": "2010-01",
+        "active_days": 24,
+        "dedup_lines": 31234,
+        "sale_lines": 30172,
+        "sale_invoices": 1049,
+        "gross_qty": 390408,
+        "ret_qty": 3304.0,
+        "gross_sales": 612271.2,
+        "ret_value": 7465.63,
+        "net_sales": 604805.57,
+        "cust_null_lines": 9112,
+        "cust_null_pct": 29.17
+      },
+      {
+        "month": "2010-02",
+        "active_days": 24,
+        "dedup_lines": 29058,
+        "sale_lines": 27810,
+        "sale_invoices": 1189,
+        "gross_qty": 381619,
+        "ret_qty": 6739.0,
+        "gross_sales": 537893.54,
+        "ret_value": 12575.44,
+        "net_sales": 525318.1,
+        "cust_null_lines": 5480,
+        "cust_null_pct": 18.86
+      },
+      {
+        "month": "2010-03",
+        "active_days": 27,
+        "dedup_lines": 40985,
+        "sale_lines": 39603,
+        "sale_invoices": 1647,
+        "gross_qty": 525030,
+        "ret_qty": 4257.0,
+        "gross_sales": 761665.62,
+        "ret_value": 9603.85,
+        "net_sales": 752061.77,
+        "cust_null_lines": 8393,
+        "cust_null_pct": 20.48
+      },
+      {
+        "month": "2010-04",
+        "active_days": 23,
+        "dedup_lines": 33647,
+        "sale_lines": 32658,
+        "sale_invoices": 1435,
+        "gross_qty": 366057,
+        "ret_qty": 5998.0,
+        "gross_sales": 646233.18,
+        "ret_value": 10025.26,
+        "net_sales": 636207.92,
+        "cust_null_lines": 6218,
+        "cust_null_pct": 18.48
+      },
+      {
+        "month": "2010-05",
+        "active_days": 24,
+        "dedup_lines": 34908,
+        "sale_lines": 33223,
+        "sale_invoices": 1484,
+        "gross_qty": 395435,
+        "ret_qty": 16553.0,
+        "gross_sales": 643474.28,
+        "ret_value": 37192.89,
+        "net_sales": 606281.39,
+        "cust_null_lines": 5717,
+        "cust_null_pct": 16.38
+      },
+      {
+        "month": "2010-06",
+        "active_days": 26,
+        "dedup_lines": 39469,
+        "sale_lines": 38196,
+        "sale_invoices": 1612,
+        "gross_qty": 406197,
+        "ret_qty": 15355.0,
+        "gross_sales": 696439.47,
+        "ret_value": 26336.86,
+        "net_sales": 670102.61,
+        "cust_null_lines": 8022,
+        "cust_null_pct": 20.32
+      },
+      {
+        "month": "2010-07",
+        "active_days": 26,
+        "dedup_lines": 32992,
+        "sale_lines": 31936,
+        "sale_invoices": 1507,
+        "gross_qty": 337548,
+        "ret_qty": 5987.0,
+        "gross_sales": 632983.51,
+        "ret_value": 17132.73,
+        "net_sales": 615850.78,
+        "cust_null_lines": 5635,
+        "cust_null_pct": 17.08
+      },
+      {
+        "month": "2010-08",
+        "active_days": 26,
+        "dedup_lines": 32939,
+        "sale_lines": 31952,
+        "sale_invoices": 1402,
+        "gross_qty": 471930,
+        "ret_qty": 6263.0,
+        "gross_sales": 674036.87,
+        "ret_value": 12397.6,
+        "net_sales": 661639.27,
+        "cust_null_lines": 6362,
+        "cust_null_pct": 19.31
+      },
+      {
+        "month": "2010-09",
+        "active_days": 26,
+        "dedup_lines": 41607,
+        "sale_lines": 40411,
+        "sale_invoices": 1789,
+        "gross_qty": 583362,
+        "ret_qty": 94247.0,
+        "gross_sales": 869224.44,
+        "ret_value": 27686.42,
+        "net_sales": 841538.02,
+        "cust_null_lines": 6696,
+        "cust_null_pct": 16.09
+      },
+      {
+        "month": "2010-10",
+        "active_days": 26,
+        "dedup_lines": 58249,
+        "sale_lines": 56697,
+        "sale_invoices": 2244,
+        "gross_qty": 619493,
+        "ret_qty": 11401.0,
+        "gross_sales": 1094357.68,
+        "ret_value": 25451.07,
+        "net_sales": 1068906.61,
+        "cust_null_lines": 8530,
+        "cust_null_pct": 14.64
+      },
+      {
+        "month": "2010-11",
+        "active_days": 26,
+        "dedup_lines": 76584,
+        "sale_lines": 74757,
+        "sale_invoices": 2719,
+        "gross_qty": 724226,
+        "ret_qty": 17636.0,
+        "gross_sales": 1429553.47,
+        "ret_value": 35098.98,
+        "net_sales": 1394454.49,
+        "cust_null_lines": 16503,
+        "cust_null_pct": 21.55
+      },
+      {
+        "month": "2010-12",
+        "active_days": 20,
+        "dedup_lines": 41981,
+        "sale_lines": 40821,
+        "sale_invoices": 1550,
+        "gross_qty": 357523,
+        "ret_qty": 15977.0,
+        "gross_sales": 775572.23,
+        "ret_value": 17547.86,
+        "net_sales": 758024.37,
+        "cust_null_lines": 15627,
+        "cust_null_pct": 37.22
+      },
+      {
+        "month": "2011-01",
+        "active_days": 24,
+        "dedup_lines": 34900,
+        "sale_lines": 33900,
+        "sale_invoices": 1081,
+        "gross_qty": 386736,
+        "ret_qty": 79783.0,
+        "gross_sales": 670361.99,
+        "ret_value": 91525.05,
+        "net_sales": 578836.94,
+        "cust_null_lines": 13230,
+        "cust_null_pct": 37.91
+      },
+      {
+        "month": "2011-02",
+        "active_days": 24,
+        "dedup_lines": 27479,
+        "sale_lines": 26738,
+        "sale_invoices": 1093,
+        "gross_qty": 282622,
+        "ret_qty": 2601.0,
+        "gross_sales": 507783.42,
+        "ret_value": 8335.52,
+        "net_sales": 499447.9,
+        "cust_null_lines": 7341,
+        "cust_null_pct": 26.71
+      },
+      {
+        "month": "2011-03",
+        "active_days": 27,
+        "dedup_lines": 36439,
+        "sale_lines": 35294,
+        "sale_invoices": 1440,
+        "gross_qty": 376144,
+        "ret_qty": 4118.0,
+        "gross_sales": 689708.49,
+        "ret_value": 10504.3,
+        "net_sales": 679204.19,
+        "cust_null_lines": 8923,
+        "cust_null_pct": 24.49
+      },
+      {
+        "month": "2011-04",
+        "active_days": 21,
+        "dedup_lines": 29701,
+        "sale_lines": 28739,
+        "sale_invoices": 1235,
+        "gross_qty": 307647,
+        "ret_qty": 13599.0,
+        "gross_sales": 515354.78,
+        "ret_value": 33316.06,
+        "net_sales": 482038.72,
+        "cust_null_lines": 6713,
+        "cust_null_pct": 22.6
+      },
+      {
+        "month": "2011-05",
+        "active_days": 25,
+        "dedup_lines": 36782,
+        "sale_lines": 35728,
+        "sale_invoices": 1668,
+        "gross_qty": 394641,
+        "ret_qty": 4057.0,
+        "gross_sales": 739914.35,
+        "ret_value": 8948.23,
+        "net_sales": 730966.12,
+        "cust_null_lines": 8121,
+        "cust_null_pct": 22.08
+      },
+      {
+        "month": "2011-06",
+        "active_days": 26,
+        "dedup_lines": 36609,
+        "sale_lines": 35512,
+        "sale_invoices": 1525,
+        "gross_qty": 388124,
+        "ret_qty": 7189.0,
+        "gross_sales": 737558.98,
+        "ret_value": 13713.84,
+        "net_sales": 723845.14,
+        "cust_null_lines": 9033,
+        "cust_null_pct": 24.67
+      },
+      {
+        "month": "2011-07",
+        "active_days": 26,
+        "dedup_lines": 39267,
+        "sale_lines": 38190,
+        "sale_invoices": 1452,
+        "gross_qty": 399263,
+        "ret_qty": 5945.0,
+        "gross_sales": 688144.79,
+        "ret_value": 11407.26,
+        "net_sales": 676737.53,
+        "cust_null_lines": 12011,
+        "cust_null_pct": 30.59
+      },
+      {
+        "month": "2011-08",
+        "active_days": 26,
+        "dedup_lines": 35064,
+        "sale_lines": 34105,
+        "sale_invoices": 1339,
+        "gross_qty": 420689,
+        "ret_qty": 11661.0,
+        "gross_sales": 724196.76,
+        "ret_value": 22926.57,
+        "net_sales": 701270.19,
+        "cust_null_lines": 7620,
+        "cust_null_pct": 21.73
+      },
+      {
+        "month": "2011-09",
+        "active_days": 26,
+        "dedup_lines": 49861,
+        "sale_lines": 48694,
+        "sale_invoices": 1818,
+        "gross_qty": 568698,
+        "ret_qty": 6985.0,
+        "gross_sales": 1028313.8,
+        "ret_value": 16980.64,
+        "net_sales": 1011333.16,
+        "cust_null_lines": 9402,
+        "cust_null_pct": 18.86
+      },
+      {
+        "month": "2011-10",
+        "active_days": 26,
+        "dedup_lines": 59969,
+        "sale_lines": 58305,
+        "sale_invoices": 2005,
+        "gross_qty": 619596,
+        "ret_qty": 22258.0,
+        "gross_sales": 1103310.96,
+        "ret_value": 41613.03,
+        "net_sales": 1061697.93,
+        "cust_null_lines": 10041,
+        "cust_null_pct": 16.74
+      },
+      {
+        "month": "2011-11",
+        "active_days": 26,
+        "dedup_lines": 83343,
+        "sale_lines": 81726,
+        "sale_invoices": 2751,
+        "gross_qty": 746951,
+        "ret_qty": 12306.0,
+        "gross_sales": 1452112.69,
+        "ret_value": 24991.44,
+        "net_sales": 1427121.25,
+        "cust_null_lines": 19111,
+        "cust_null_pct": 22.93
+      },
+      {
+        "month": "2011-12",
+        "active_days": 8,
+        "dedup_lines": 25247,
+        "sale_lines": 24752,
+        "sale_invoices": 816,
+        "gross_qty": 312646,
+        "ret_qty": 83538.0,
+        "gross_sales": 614487.63,
+        "ret_value": 174091.36,
+        "net_sales": 440396.27,
+        "cust_null_lines": 7864,
+        "cust_null_pct": 31.15
+      }
+    ],
+    "hour_of_day_counts": {
+      "6": 41,
+      "7": 1117,
+      "8": 15829,
+      "9": 67120,
+      "10": 90832,
+      "11": 117515,
+      "12": 154256,
+      "13": 145596,
+      "14": 135791,
+      "15": 130840,
+      "16": 91019,
+      "17": 56125,
+      "18": 16180,
+      "19": 8719,
+      "20": 2055,
+      "21": 1
+    },
+    "yoy_comparison": {
+      "y1_2009_12_to_2010_11": {
+        "active_days": 299,
+        "dedup_lines": 496394,
+        "sale_invoices": 19743,
+        "gross_qty": 5626494,
+        "gross_sales": 9395871.28,
+        "ret_value": 240524.81,
+        "net_sales": 9155346.47
+      },
+      "y2_2010_12_to_2011_11": {
+        "active_days": 297,
+        "dedup_lines": 511395,
+        "sale_invoices": 18957,
+        "gross_qty": 5248634,
+        "gross_sales": 9632333.24,
+        "ret_value": 301809.8,
+        "net_sales": 9330523.44
+      }
+    }
+  }
+}
