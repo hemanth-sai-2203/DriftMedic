@@ -1,0 +1,1 @@
+"""DriftMedic FastAPI application package."""
