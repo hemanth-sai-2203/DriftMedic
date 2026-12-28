@@ -31,6 +31,14 @@ from analytics.execution.neon_client import (
 from analytics.observability.logging import redact_string
 
 _SAFE_SELECTOR_RE = re.compile(r"^[A-Za-z0-9_.:-]+$")
+DEFAULT_DBT_VERIFY_SELECTORS: tuple[str, ...] = (
+    "stg_online_retail_ii",
+    "stg_online_retail_ii__source_audit",
+)
+_ZERO_MATCH_RE = re.compile(
+    r"(does not match any enabled nodes|Nothing to do\.|Done\. PASS=0 WARN=0 ERROR=0 SKIP=0 TOTAL=0)",
+    re.IGNORECASE,
+)
 _FORBIDDEN_TARGETS = frozenset({"production", "prod", "dev"})
 _FORBIDDEN_DATABASES = frozenset({"production", "prod", "postgres"})
 _SAFE_OS_ENV_KEYS = (
@@ -197,6 +205,44 @@ def write_disposable_profiles_yml(
     return out
 
 
+def extract_executed_node_ids_from_run_results(project_dir: Path) -> list[str] | None:
+    """Return executed node unique IDs from `target/run_results.json`, or None if absent/unreadable."""
+    results_path = project_dir / "target" / "run_results.json"
+    if not results_path.is_file():
+        return None
+    try:
+        payload = json.loads(results_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    results = payload.get("results")
+    if not isinstance(results, list):
+        return None
+    return [
+        str(entry.get("unique_id", "")).strip()
+        for entry in results
+        if isinstance(entry, dict) and str(entry.get("unique_id", "")).strip()
+    ]
+
+
+def _missing_explicit_model_selectors(
+    selectors: tuple[str, ...],
+    executed_ids: list[str],
+    subcommand: str,
+) -> list[str]:
+    """Verify explicit model selectors actually ran during compile/run (not just unrelated nodes)."""
+    if subcommand not in ("compile", "run"):
+        return []
+    explicit_models = [s for s in selectors if ":" not in s]
+    if not explicit_models:
+        return []
+    missing: list[str] = []
+    for sel in explicit_models:
+        suffix = f".{sel}"
+        if not any(uid.endswith(suffix) or uid == sel for uid in executed_ids):
+            missing.append(sel)
+    return missing
+
+
 def extract_failed_rules_from_run_results(project_dir: Path) -> list[str]:
     """Extract failing or errored dbt test unique IDs from `target/run_results.json`."""
     results_path = project_dir / "target" / "run_results.json"
@@ -270,7 +316,7 @@ class PostgresDbtWorkloadExecutor:
         database_name: str,
         role_name: str | None = None,
         dbt_executable: str = "dbt",
-        selectors: tuple[str, ...] = ("tag:staging",),
+        selectors: tuple[str, ...] = DEFAULT_DBT_VERIFY_SELECTORS,
         target_name: str = "sandbox",
         dbt_schema: str = "staging",
         command_timeout_seconds: float = 120.0,
@@ -351,6 +397,28 @@ class PostgresDbtWorkloadExecutor:
                         "dq_status": "ERROR",
                         "failed_step": subcmd,
                         "failed_rules": [f"DBT_{subcmd.upper()}_FAILED"],
+                        "commands": commands_run,
+                    }
+                combined_out = f"{sanitized['stdout_tail']}\n{sanitized['stderr_tail']}"
+                executed_ids = extract_executed_node_ids_from_run_results(project_dir)
+                missing_models = (
+                    _missing_explicit_model_selectors(self.selectors, executed_ids, subcmd)
+                    if executed_ids is not None
+                    else []
+                )
+                if (executed_ids is not None and len(executed_ids) == 0) or missing_models or _ZERO_MATCH_RE.search(combined_out):
+                    detail = (
+                        f"dbt '{subcmd}' missed expected model selector(s): {missing_models}."
+                        if missing_models
+                        else f"dbt '{subcmd}' matched zero nodes for selectors {list(self.selectors)}."
+                    )
+                    return {
+                        "phase": phase_name,
+                        "dbt_status": "ERROR",
+                        "dq_status": "ERROR",
+                        "failed_step": subcmd,
+                        "failed_rules": ["DBT_SELECTOR_MATCHED_NO_NODES"],
+                        "error": detail,
                         "commands": commands_run,
                     }
 

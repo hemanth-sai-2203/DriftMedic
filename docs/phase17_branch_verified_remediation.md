@@ -91,7 +91,7 @@ Every route requires `PUBLIC_DEMO_MODE=false`, `REMEDIATION_PRIVATE_API_ENABLED=
 - `GITHUB_PR_LIVE_ENABLED=false`
 - `METRICS_ENABLED` (`true` in dev; `false` in production unless `METRICS_AUTH_TOKEN` set)
 - Required private target env vars when live flags are enabled: `OIDC_ISSUER`, `OIDC_AUDIENCE`, `OIDC_JWKS_URL`, `REMEDIATION_TARGET_REPOSITORY`, `REMEDIATION_BASE_BRANCH`, `REMEDIATION_APPROVED_BASE_COMMIT`, `NEON_PROJECT_ID`, `NEON_APPROVED_PARENT_BRANCH_ID`, `NEON_API_KEY`, `GITHUB_TOKEN`.
-- Optional workload executor env vars: `DBT_EXECUTABLE` (default `"dbt"`), `DBT_VERIFY_SELECTORS` (default `"tag:staging"`), `DBT_VERIFY_TIMEOUT_SECONDS` (default `120`), `NEON_VERIFICATION_ROLE_NAME` (optional).
+- Optional workload executor env vars: `DBT_EXECUTABLE` (default `"dbt"`), `DBT_VERIFY_SELECTORS` (default `"stg_online_retail_ii,stg_online_retail_ii__source_audit"`), `DBT_VERIFY_TIMEOUT_SECONDS` (default `120`), `NEON_VERIFICATION_ROLE_NAME` (optional).
 
 ---
 

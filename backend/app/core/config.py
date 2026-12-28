@@ -87,7 +87,10 @@ class Settings:
     dbt_verify_selectors: tuple[str, ...] = field(
         default_factory=lambda: tuple(
             s.strip()
-            for s in os.environ.get("DBT_VERIFY_SELECTORS", "tag:staging").split(",")
+            for s in os.environ.get(
+                "DBT_VERIFY_SELECTORS",
+                "stg_online_retail_ii,stg_online_retail_ii__source_audit",
+            ).split(",")
             if s.strip()
         )
     )
