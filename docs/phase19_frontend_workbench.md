@@ -6,11 +6,11 @@
 - **Typed API Client:** `frontend/src/lib/api.ts` with `NEXT_PUBLIC_API_BASE_URL`, `X-Correlation-ID` propagation, request timeouts, and typed error handling.
 
 ## Screens
-- `/` — Overview dashboard backed by `GET /api/v1/dashboard/summary` (real backend counts, graceful unavailable state).
-- `/incidents` — Filterable incident list (status & severity filters).
-- `/incidents/[id]` — Incident detail view separating Phase 11/12 evidence, authoritative Phase 14 deterministic RCA, and Phase 16 LangGraph investigations (with launch button).
+- `/` — Overview dashboard backed by `GET /api/v1/dashboard/summary` (real counts, status/severity breakdowns, retry button, public demo banner).
+- `/incidents` — Paginated, filterable incident list (page search, status & severity filters, Prev/Next pagination).
+- `/incidents/[id]` — Incident detail separating Phase 11/12 evidence values, authoritative Phase 14 deterministic RCA (ranked candidates, heuristic score disclaimer, affected models, limitations), Phase 16 LangGraph investigations (tool calls, citations, stripped unsupported citations, errors, demo-safe launch button), and Phase 15 lifecycle timeline (`GET /api/v1/incidents/{id}/events`).
 - `/investigations` — Bounded Phase 16 investigation workbench entry.
-- `/lineage` — Interactive React Flow lineage graph.
+- `/lineage` — Interactive React Flow lineage graph with layer-based layout (`raw`/`seed` → `staging` → `intermediate` → `marts`), search filter, selected-node details, and live column blast-radius lookup (`GET /api/v1/lineage/blast-radius`).
 - `/remediation` — Controlled Phase 17 lifecycle & safety gate status (explicitly discloses live flags are `False`).
 
 ## New Backend Endpoints (`backend/app/api/routes.py`)

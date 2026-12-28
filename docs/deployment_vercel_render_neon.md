@@ -49,6 +49,10 @@ Use [render.yaml](../render.yaml) or configure a **Web Service** manually:
   - `GITHUB_PR_LIVE_ENABLED=False`
   - `LANGFUSE_ENABLED=false`
 
+The public demo permits anonymous `GET` requests and rejects every HTTP `POST`, `PUT`, `PATCH`, and `DELETE` request. Point it only at a separate demo database containing intentionally public synthetic demonstration records. Never reuse a development or production database. CORS is a browser cross-origin policy, not authentication; it does not stop direct HTTP clients from requesting public endpoints. Keep branch execution, remediation, and GitHub PR creation disabled.
+
+When `APP_ENV=production`, the backend requires a nonblank, explicitly configured `DATABASE_URL` during settings initialization. It fails startup with a generic configuration message when the variable is missing or blank; it does not print the configured URL. Development retains the local SQLite default.
+
 Note: Render free services can take approximately one minute to wake after inactivity. The frontend API client uses a `90s` request timeout to tolerate cold starts.
 
 ## 3. Vercel (Next.js Frontend)

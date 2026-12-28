@@ -18,6 +18,8 @@ DriftMedic is a data-engineering and agentic-AI project for investigating analyt
 
 **Scope note:** This is not currently an always-on production monitoring service. Detection/evaluation is reproducible and CLI-driven; incidents and evidence enter the workbench through APIs. Live Neon branch mutation, actual remediation execution, Gemini calls, Langfuse tracing, OIDC-provider integration, and GitHub PR creation require explicit configuration and are disabled or not verified in the current offline-first release.
 
+**Public demo data boundary:** `PUBLIC_DEMO_MODE=true` rejects all HTTP `POST`, `PUT`, `PATCH`, and `DELETE` requests while allowing anonymous reads. The public deployment must use a separate demo database containing only intentionally public synthetic demonstration records; never point it at development or production data. CORS restricts which browser origins may read responses, but CORS is not authentication and does not prevent direct HTTP clients from calling the API. Live branch execution, remediation, and GitHub PR creation must remain disabled for the public demo.
+
 ## Architecture at a glance
 
 ```text
