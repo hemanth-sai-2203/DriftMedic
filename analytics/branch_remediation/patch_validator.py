@@ -18,12 +18,22 @@ from analytics.branch_remediation.models import (
 DEFAULT_ALLOWED_PREFIXES = ("analytics/dbt/models/",)
 ALLOWED_SUFFIXES = frozenset({".sql"})
 
-DESTRUCTIVE_EXPRESSIONS = (
-    exp.Drop,
-    exp.Delete,
-    exp.TruncateTable,
-    exp.Alter,
-    exp.Grant,
+DESTRUCTIVE_EXPRESSIONS = tuple(
+    cls
+    for cls in (
+        getattr(exp, "Drop", None),
+        getattr(exp, "Delete", None),
+        getattr(exp, "TruncateTable", None),
+        getattr(exp, "Alter", None),
+        getattr(exp, "Grant", None),
+        getattr(exp, "Revoke", None),
+        getattr(exp, "Insert", None),
+        getattr(exp, "Update", None),
+        getattr(exp, "Create", None),
+        getattr(exp, "Merge", None),
+        getattr(exp, "Command", None),
+    )
+    if cls is not None
 )
 
 # Heuristic patterns that can silently hide upstream source faults in downstream SQL
@@ -35,6 +45,10 @@ MASKING_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
     (
         re.compile(r"\bWHERE\s+1\s*=\s*0\b", re.IGNORECASE),
         "Potential fault suppression: WHERE 1=0 drops all rows.",
+    ),
+    (
+        re.compile(r"\bWHERE\s+FALSE\b", re.IGNORECASE),
+        "Potential fault suppression: WHERE FALSE drops all rows.",
     ),
     (
         re.compile(r"\bLIMIT\s+0\b", re.IGNORECASE),
@@ -108,14 +122,16 @@ def validate_candidate_patch(
         file_hashes[ch.relative_path] = ch.file_hash()
         sanitized = _strip_jinja_for_sqlglot(ch.proposed_content)
         try:
-            stmts = sqlglot.parse(sanitized, read="postgres")
+            stmts = [s for s in sqlglot.parse(sanitized, read="postgres") if s is not None]
         except Exception as exc:
             errors.append(f"SQL parse error in '{ch.relative_path}': {exc}")
             continue
 
+        if not stmts:
+            errors.append(f"Empty or comment-only SQL rejected in '{ch.relative_path}'.")
+            continue
+
         for stmt in stmts:
-            if stmt is None:
-                continue
             for node in stmt.walk():
                 if isinstance(node, DESTRUCTIVE_EXPRESSIONS):
                     destructive.append(
@@ -132,8 +148,16 @@ def validate_candidate_patch(
         errors.extend(masking)
 
     unified = compute_unified_diff(changes)
+    base_hashes = {
+        ch.relative_path: sha256_text(ch.original_content)
+        for ch in changes
+        if ch.relative_path in file_hashes
+    }
     patch_hash = sha256_text(
-        f"base:{expected_base_commit}\n" + "\n".join(f"{k}:{v}" for k, v in sorted(file_hashes.items()))
+        f"base:{expected_base_commit}\n"
+        + "\n".join(
+            f"{k}:{base_hashes[k]}->{v}" for k, v in sorted(file_hashes.items())
+        )
     )
     risk = "HIGH" if destructive or masking else ("MEDIUM" if len(changes) > 1 else "LOW")
     return PatchValidationResult(

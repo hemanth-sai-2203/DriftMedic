@@ -10,6 +10,7 @@ from sqlalchemy import engine_from_config, pool
 
 from backend.app.core.database import Base
 from backend.app.models import incident as _incident_models  # noqa: F401
+from backend.app.models import remediation as _remediation_models  # noqa: F401
 
 config = context.config
 if config.config_file_name is not None:
