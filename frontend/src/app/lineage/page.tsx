@@ -24,6 +24,7 @@ function LineageContent() {
   const colParam = searchParams.get("column")?.trim() ?? "";
 
   const [graph, setGraph] = useState<LineageGraphResponse | null>(null);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
@@ -50,12 +51,19 @@ function LineageContent() {
     }
   }, []);
 
-  useEffect(() => {
+  const loadGraph = useCallback(() => {
+    setLoading(true);
+    setError(null);
     driftmedicApi
       .getLineageGraph()
       .then(setGraph)
-      .catch((err) => setError(err instanceof Error ? err.message : "Failed to load lineage graph"));
+      .catch((err) => setError(err instanceof Error ? err.message : "Failed to load lineage graph"))
+      .finally(() => setLoading(false));
   }, []);
+
+  useEffect(() => {
+    loadGraph();
+  }, [loadGraph]);
 
   useEffect(() => {
     if (!graph || !relParam) return;
@@ -177,9 +185,20 @@ function LineageContent() {
         />
       </div>
 
+      {loading && !graph && (
+        <div className="text-sm text-slate-400">Loading dbt lineage graph from backend...</div>
+      )}
+
       {error && (
-        <div className="p-3 rounded-md border border-amber-800 bg-amber-950/40 text-amber-200 text-sm">
-          {error}
+        <div className="p-3 rounded-md border border-amber-800 bg-amber-950/40 text-amber-200 text-sm flex flex-wrap items-center justify-between gap-2">
+          <span>{error}</span>
+          <button
+            type="button"
+            onClick={loadGraph}
+            className="px-3 py-1 rounded border border-amber-700 hover:bg-amber-900/40 text-xs font-medium"
+          >
+            Retry
+          </button>
         </div>
       )}
 

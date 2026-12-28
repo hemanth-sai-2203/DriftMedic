@@ -1,8 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import { useParams } from "next/navigation";
 import {
+  ApiError,
   driftmedicApi,
   type AnalysisRecord,
   type EventRecord,
@@ -43,7 +45,11 @@ export default function IncidentDetailPage() {
       setPublicDemoMode(Boolean(summary?.public_demo_mode));
       setError(null);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to load incident details");
+      if (err instanceof ApiError && err.status === 404) {
+        setError(`Incident "${id}" was not found. It may have been removed or the ID is invalid.`);
+      } else {
+        setError(err instanceof Error ? err.message : "Failed to load incident details");
+      }
     }
   }, [id]);
 
@@ -65,7 +71,23 @@ export default function IncidentDetailPage() {
   };
 
   if (error) {
-    return <div className="p-4 rounded-lg border border-red-800 bg-red-950/40 text-red-200 text-sm">{error}</div>;
+    return (
+      <div className="space-y-4 max-w-3xl">
+        <Link href="/incidents" className="text-xs text-slate-400 hover:text-slate-200">
+          ← Back to Incidents
+        </Link>
+        <div className="p-4 rounded-lg border border-red-800 bg-red-950/40 text-red-200 text-sm space-y-2">
+          <div>{error}</div>
+          <button
+            type="button"
+            onClick={() => void loadAll()}
+            className="px-3 py-1 rounded border border-red-700 hover:bg-red-900/40 text-xs"
+          >
+            Retry
+          </button>
+        </div>
+      </div>
+    );
   }
   if (!incident) {
     return <div className="text-sm text-slate-400">Loading incident...</div>;
@@ -73,6 +95,19 @@ export default function IncidentDetailPage() {
 
   return (
     <div className="space-y-6 max-w-6xl">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+        <Link href="/incidents" className="hover:text-slate-200">
+          ← Back to Incidents
+        </Link>
+        <div className="flex gap-3">
+          <Link href="/lineage" className="hover:text-emerald-300">
+            SQL Lineage →
+          </Link>
+          <Link href="/remediation" className="hover:text-emerald-300">
+            Remediation Validator →
+          </Link>
+        </div>
+      </div>
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold text-slate-100">{incident.title}</h1>
@@ -124,8 +159,18 @@ export default function IncidentDetailPage() {
                     </span>
                   </div>
                   {(ev.relation_name || ev.column_name) && (
-                    <div className="text-slate-400">
-                      Scope: <span className="font-mono text-slate-300">{ev.relation_name ?? "—"}{ev.column_name ? `.${ev.column_name}` : ""}</span>
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-slate-400">
+                      <span>
+                        Scope: <span className="font-mono text-slate-300">{ev.relation_name ?? "—"}{ev.column_name ? `.${ev.column_name}` : ""}</span>
+                      </span>
+                      {ev.relation_name && (
+                        <Link
+                          href={`/lineage?relation=${encodeURIComponent(ev.relation_name)}${ev.column_name ? `&column=${encodeURIComponent(ev.column_name)}` : ""}`}
+                          className="text-emerald-300 hover:underline"
+                        >
+                          Inspect in Lineage →
+                        </Link>
+                      )}
                     </div>
                   )}
                   {(p.observed_value !== undefined || p.expected_value !== undefined) && (

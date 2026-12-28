@@ -72,23 +72,61 @@ export default function RemediationPage() {
         />
         <StageCard
           title="2. Neon Branch Verify"
-          badge="OFFLINE SIMULATION"
+          badge="OFFLINE-TESTED"
           tone="amber"
-          desc="BRANCH_VERIFICATION_LIVE_ENABLED=False. Mocked HTTP tests verify parent=dev & cleanup."
+          desc="PostgresDbtWorkloadExecutor implemented & bound fail-closed (BRANCH_VERIFICATION_LIVE_ENABLED=False). Verified offline with mocked HTTP & stubbed dbt."
         />
         <StageCard
           title="3. Approval & SoD Gate"
-          badge="NOT CONFIGURED"
+          badge="BACKEND ENFORCED"
           tone="slate"
-          desc="OIDC/RBAC middleware is deferred; proposer ≠ approver and patch-hash binding tested offline."
+          desc="Private /api/v1/remediation/* routes enforce RS256 OIDC, RBAC, SoD (proposer ≠ approver), clean teardown & patch-hash binding. OIDC login UI is deferred."
         />
         <StageCard
           title="4. GitHub Draft PR"
-          badge="OFFLINE SIMULATION"
+          badge="OFFLINE-TESTED"
           tone="amber"
-          desc="GITHUB_PR_LIVE_ENABLED=False. No real branches or pull requests are created publicly."
+          desc="GITHUB_PR_LIVE_ENABLED=False. GitHubHttpxTransport creates draft PRs only (never auto-merged); tested offline with mocked HTTP."
         />
       </div>
+
+      {/* Mode B State Machine & Security Disclosure */}
+      <section className="p-4 rounded-lg border border-slate-800 bg-[#0d1322] space-y-2.5 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-sm font-medium text-slate-100">Private Remediation State Machine (Mode B)</h2>
+          <span className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-[10px] font-mono text-slate-300">
+            OIDC LOGIN UI DEFERRED
+          </span>
+        </div>
+        <p className="text-slate-400">
+          Persisted proposal management (<code className="font-mono">/api/v1/remediation/*</code>) is
+          disabled in public demo mode (<code className="font-mono">403 Forbidden</code>) and requires
+          verified RS256 OIDC Bearer tokens and least-privilege RBAC roles server-side. No fake login or
+          unauthenticated approval controls are exposed here.
+        </p>
+        <div className="flex flex-wrap gap-1.5 font-mono text-[10px]">
+          {[
+            "PROPOSED",
+            "VALIDATED",
+            "VALIDATION_FAILED",
+            "BRANCH_VERIFICATION_RUNNING",
+            "AWAITING_APPROVAL",
+            "VERIFICATION_FAILED",
+            "CLEANUP_FAILED",
+            "APPROVED",
+            "REJECTED",
+            "PR_CREATED",
+            "HANDOFF_FAILED",
+          ].map((state) => (
+            <span
+              key={state}
+              className="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-300"
+            >
+              {state}
+            </span>
+          ))}
+        </div>
+      </section>
 
       {/* Stateless Patch Validation Tester */}
       <section className="p-5 rounded-lg border border-slate-800 bg-[#0d1322] space-y-4">

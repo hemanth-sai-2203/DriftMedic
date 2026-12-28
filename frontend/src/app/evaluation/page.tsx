@@ -18,30 +18,35 @@ const VERIFICATION_MATRIX = [
   { capability: "Interactive Lab (F01, F06, F08, F10, F13, C02)", scope: "PUBLIC DEMO (FLAG-GATED)", status: "264-row synthetic fixture; requires PUBLIC_DEMO_MODE + PUBLIC_INTERACTIVE_LAB_ENABLED" },
   { capability: "Stateless SQL Patch Validator", scope: "LIVE VALIDATION (FLAG-GATED)", status: "SQLGlot AST + destructive/masking blocking; zero SQL execution or file writes" },
   { capability: "Phase 16 Gemini API & PostgresSaver", scope: "UNVERIFIED LIVE", status: "Tested offline with DeterministicFakeAssistant & MemorySaver" },
-  { capability: "Phase 17 Neon Branch Verify & GitHub PR", scope: "UNVERIFIED LIVE", status: "Flags False; tested with mocked HTTP transports" },
-  { capability: "OIDC / RBAC Middleware on HTTP/MCP", scope: "DEFERRED", status: "Standalone verifier tested offline; not wired onto public FastAPI/MCP routes" },
+  { capability: "Phase 17 Neon Branch Verify & GitHub PR", scope: "OFFLINE-TESTED / LIVE UNVERIFIED", status: "PostgresDbtWorkloadExecutor implemented & bound fail-closed; flags False; mocked HTTP & stubbed subprocess tests pass (16/16)" },
+  { capability: "Mode B OIDC / RBAC on Private Remediation API", scope: "IMPLEMENTED (NO LOGIN UI)", status: "11 /api/v1/remediation/* routes protected by RS256 OIDC + RBAC + SoD; frontend OIDC login UI explicitly deferred" },
 ];
 
 const TEST_EVIDENCE = [
   {
-    suite: "Full Repository Pytest (pre-Stage 1 baseline)",
-    result: "219 passed, 0 failed (708.08s, exit 0)",
-    source: "Local run (tests/ + backend/tests/)",
+    suite: "General Analytics & Pipeline Suite (tests/)",
+    result: "216 passed, 0 failed (410.70s, exit 0)",
+    source: "tests/ (37 files — Phases 4–18 + regressions)",
   },
   {
-    suite: "17-File CI-Matching Suite + compileall",
-    result: "72 passed, 0 failed (36.00s, exit 0)",
-    source: ".github/workflows/ci.yml coverage",
+    suite: "Full Backend Suite (backend/tests/)",
+    result: "42 passed, 0 failed (111.81s, exit 0)",
+    source: "backend/tests/ (7 files — API, lab, CORS, config, Phase 17)",
   },
   {
-    suite: "Stage 1 Interactive Lab & Backend Suite",
-    result: "32 passed, 0 failed (106.45s, exit 0)",
-    source: "backend/tests/test_interactive_lab.py + config/demo/api/regression tests",
+    suite: "Phase 17 API & Workload Executor",
+    result: "16 passed, 0 failed (51.65s, exit 0)",
+    source: "test_phase17_remediation_api.py + test_phase17_workload_executor.py",
+  },
+  {
+    suite: "Interactive Lab (Deterministic Clock)",
+    result: "15 passed, 0 failed (17.58s, exit 0)",
+    source: "backend/tests/test_interactive_lab.py",
   },
   {
     suite: "Alembic Migration Cycle (disposable SQLite)",
-    result: "upgrade head → downgrade base → upgrade head (exit 0)",
-    source: "0001_initial_incidents → 0002_incident_investigations",
+    result: "0001 → 0002 → 0003 (exit 0)",
+    source: "Local SQLite verified; PostgreSQL 16 verification pending CI push",
   },
   {
     suite: "Classification Seed Drift Check",

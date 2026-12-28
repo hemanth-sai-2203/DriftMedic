@@ -7,6 +7,7 @@ import { driftmedicApi, type DashboardSummary } from "@/lib/api";
 export default function OverviewPage() {
   const [summary, setSummary] = useState<DashboardSummary | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [errorTitle, setErrorTitle] = useState<string>("Backend unavailable");
   const [loading, setLoading] = useState(true);
 
   const loadSummary = useCallback(() => {
@@ -17,7 +18,17 @@ export default function OverviewPage() {
       .then((data) => {
         setSummary(data);
       })
-      .catch((err) => setError(err instanceof Error ? err.message : "Backend unavailable"))
+      .catch(async (err) => {
+        const msg = err instanceof Error ? err.message : "Failed to reach API";
+        try {
+          await driftmedicApi.checkHealthLive();
+          setErrorTitle("Backend online · database unavailable");
+          setError(`FastAPI responded on /health/live, but /api/v1/dashboard/summary failed: ${msg}`);
+        } catch {
+          setErrorTitle("Backend unreachable");
+          setError(msg);
+        }
+      })
       .finally(() => setLoading(false));
   }, []);
 
@@ -69,7 +80,7 @@ export default function OverviewPage() {
       {error && (
         <div className="p-4 rounded-lg border border-amber-800 bg-amber-950/40 text-amber-200 text-sm flex flex-wrap items-start justify-between gap-3">
           <div>
-            <div className="font-medium">Backend unavailable</div>
+            <div className="font-medium">{errorTitle}</div>
             <div className="text-xs mt-1 text-amber-300/80">{error}</div>
           </div>
           <button
