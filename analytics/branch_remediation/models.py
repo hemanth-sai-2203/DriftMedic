@@ -28,6 +28,8 @@ class ProposalStatus(str, Enum):
     APPROVED = "APPROVED"
     REJECTED = "REJECTED"
     PR_CREATED = "PR_CREATED"
+    HANDOFF_FAILED = "HANDOFF_FAILED"
+    CLEANUP_FAILED = "CLEANUP_FAILED"
 
 
 class VerificationVerdict(str, Enum):

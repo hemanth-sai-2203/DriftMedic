@@ -2,9 +2,13 @@ name: DriftMedic CI
 
 on:
   push:
-    branches: ["main"]
+    branches:
+      - main
+      - feat/wave1-wave2-integration
   pull_request:
-    branches: ["main"]
+    branches:
+      - main
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -16,7 +20,7 @@ concurrency:
 jobs:
   backend:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     services:
       postgres:
         image: postgres:16-alpine
@@ -45,17 +49,7 @@ jobs:
       - name: Install Python dependencies
         run: |
           pip install --upgrade pip
-          pip install -r backend/requirements.txt \
-            "sqlglot==30.41.0" \
-            "mcp>=2.0.0" \
-            "langgraph>=0.2.0" \
-            "langgraph-checkpoint-postgres>=2.0.0" \
-            "psycopg[binary]>=3.2.0" \
-            "google-genai>=1.0.0" \
-            "prometheus-client>=0.20.0" \
-            "cryptography>=42.0.0" \
-            "pytest>=8.0.0" \
-            "PyYAML>=6.0.0"
+          pip install -r backend/requirements.txt "pytest==9.0.3"
       - name: Compile check
         run: python -m compileall -q analytics backend
       - name: Run Alembic migrations on ephemeral PostgreSQL
@@ -63,18 +57,43 @@ jobs:
           alembic -c backend/alembic.ini history
           alembic -c backend/alembic.ini upgrade head
           alembic -c backend/alembic.ini current
+          alembic -c backend/alembic.ini downgrade 0002_incident_investigations
           alembic -c backend/alembic.ini upgrade head
-      - name: Run offline test suites (Phases 13-18 + Backend)
+          alembic -c backend/alembic.ini current
+      - name: Run self-contained offline test suites (Phases 9-20 + Stage 1-3 + Backend + Regressions)
+        # Note: 5 full-dataset suites require gitignored data/processed/raw/ (1M-row UCI extract)
+        # and run locally only: test_fault_injection.py, test_dq_engine.py,
+        # test_dq_scenario_integration.py, test_anomaly_calibration.py,
+        # test_anomaly_integration.py.
         run: |
           python -m pytest \
+            tests/test_fault_scenario_catalogue.py \
+            tests/test_dq_metrics.py \
+            tests/test_dq_rules.py \
+            tests/test_anomaly_models.py \
+            tests/test_anomaly_baselines.py \
+            tests/test_anomaly_detectors.py \
             tests/test_lineage_parser.py \
             tests/test_lineage_graph.py \
             tests/test_lineage_blast_radius.py \
             tests/test_deterministic_rca.py \
+            tests/test_root_cause_lineage.py \
+            tests/test_root_cause_explainer.py \
             tests/test_phase16_investigation.py \
             tests/test_phase17_branch_remediation.py \
             tests/test_phase18_obs_eval_security.py \
+            tests/test_execution_adapters.py \
+            tests/test_execution_auth.py \
+            tests/test_execution_audit_log.py \
+            tests/test_neon_branch_client.py \
+            tests/test_engineering_regressions.py \
+            backend/tests/test_config.py \
+            backend/tests/test_public_demo_mode.py \
             backend/tests/test_backend_api.py \
+            backend/tests/test_cors_500.py \
+            backend/tests/test_interactive_lab.py \
+            backend/tests/test_phase17_remediation_api.py \
+            backend/tests/test_phase17_workload_executor.py \
             -v
 
   frontend:
@@ -106,5 +125,7 @@ jobs:
         run: docker compose config --quiet
       - name: Build backend Docker image
         run: docker build -f backend/Dockerfile -t driftmedic-backend:ci .
+      - name: Build private staging worker Docker image (includes dbt)
+        run: docker build -f backend/Dockerfile.staging-worker -t driftmedic-staging-worker:ci .
       - name: Build frontend Docker image
         run: docker build -f frontend/Dockerfile -t driftmedic-frontend:ci ./frontend

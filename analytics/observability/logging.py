@@ -21,6 +21,13 @@ _SENSITIVE_KEY_RE = re.compile(
 )
 _URI_CREDS_RE = re.compile(r"(postgres(?:ql)?://[^:\s]+:)([^@\s]+)(@)", re.IGNORECASE)
 _BEARER_RE = re.compile(r"(Bearer\s+)[A-Za-z0-9._\-+/=]+", re.IGNORECASE)
+_QUERY_SECRET_RE = re.compile(
+    r"([?&](?:api[_-]?key|key|password|passwd|token|secret)=)([^&\s]+)",
+    re.IGNORECASE,
+)
+_TOKEN_PREFIX_RE = re.compile(
+    r"\b(?:AIza[0-9A-Za-z_\-]{20,}|(?:sk|pk)-lf-[0-9A-Za-z_\-]{12,}|sk-[0-9A-Za-z_\-]{20,}|ghp_[0-9A-Za-z]{20,}|github_pat_[0-9A-Za-z_]{20,}|npg_[0-9A-Za-z]{12,})\b"
+)
 
 
 def generate_correlation_id() -> str:
@@ -45,6 +52,8 @@ def get_correlation_id() -> str:
 def redact_string(value: str) -> str:
     out = _URI_CREDS_RE.sub(r"\1[REDACTED]\3", value)
     out = _BEARER_RE.sub(r"\1[REDACTED]", out)
+    out = _QUERY_SECRET_RE.sub(r"\1[REDACTED]", out)
+    out = _TOKEN_PREFIX_RE.sub("[REDACTED]", out)
     return out
 
 

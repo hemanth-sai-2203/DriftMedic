@@ -9,10 +9,11 @@ Phase 16 adds a bounded agentic investigation layer on top of the existing deter
 - **Gemini Integration (`analytics/investigation/gemini_client.py`)**: Uses installed `google.genai` SDK with timeout, retry limit, max output tokens, strict JSON response schema, and deterministic offline fallback when `GEMINI_API_KEY` is unset or fails.
 - **Checkpoint Persistence (`analytics/investigation/checkpoints.py`)**: Supports `langgraph.checkpoint.postgres.PostgresSaver` via `LANGGRAPH_CHECKPOINT_DATABASE_URL` and `MemorySaver` for offline testing.
 - **Backend Integration (`backend/app/api/routes.py`, `backend/app/services/investigation_service.py`)**:
-  - `POST /api/v1/incidents/{incident_id}/investigate`
+  - `POST /api/v1/incidents/{incident_id}/investigate` *(returns `409` on duplicate `thread_id`)*
   - `GET /api/v1/incidents/{incident_id}/investigations`
   - `GET /api/v1/incidents/{incident_id}/investigations/{investigation_id}`
   - Migration: `backend/alembic/versions/0002_incident_investigations.py`
+  - Note: Resume is supported programmatically in `analytics/investigation/workflow.py` (`resume=True` + checkpointer thread ID); a dedicated HTTP resume route is not yet wired.
 
 ## Authoritative Constraints
 

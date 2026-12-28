@@ -23,6 +23,7 @@ from analytics.investigation.models import (
     ToolCallRecord,
 )
 from analytics.investigation.tool_registry import InvestigationToolkit
+from analytics.observability.logging import redact_string
 
 
 def _tick_and_check_bounds(state: InvestigationState) -> str | None:
@@ -206,7 +207,16 @@ def build_investigation_graph(
             "analysis_id": analysis_id,
             "rca_report": rca_report,
             "valid_evidence_ids": sorted(valid_ids),
-            "error_message": rec.error_message if rec.status != "OK" else state.get("error_message"),
+            "status": (
+                InvestigationStatus.FAILED.value
+                if rec.status != "OK"
+                else state.get("status", InvestigationStatus.RUNNING.value)
+            ),
+            "error_message": (
+                redact_string(rec.error_message or "Deterministic RCA failed.")
+                if rec.status != "OK"
+                else state.get("error_message")
+            ),
         }
 
     def generate_narrative(state: InvestigationState) -> dict[str, Any]:
@@ -234,7 +244,7 @@ def build_investigation_graph(
                 rca_report=rca_report,
                 valid_evidence_ids=valid_ids,
                 missing_info=missing,
-                reason=f"Assistant error handled gracefully: {exc}",
+                reason=f"Assistant error handled gracefully: {redact_string(str(exc))}",
             )
 
         return {

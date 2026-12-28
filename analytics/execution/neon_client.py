@@ -11,15 +11,19 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from typing import Any, Protocol
 
+import httpx
+
 from analytics.fault_injection.isolation import (
     EXPECTED_NEON_PROJECT_ID,
     PROTECTED_DEV_BRANCH_ID,
     PROTECTED_PRODUCTION_BRANCH_ID,
 )
+from analytics.observability.logging import redact_string
 
 DISPOSABLE_BRANCH_PREFIX = "sbx_"
 PROTECTED_BRANCH_IDS = frozenset({PROTECTED_PRODUCTION_BRANCH_ID, PROTECTED_DEV_BRANCH_ID})
 PROTECTED_BRANCH_NAMES = frozenset({"production", "dev"})
+NEON_API_BASE_URL = "https://console.neon.tech/api/v2"
 
 
 class NeonBranchError(RuntimeError):
@@ -39,7 +43,7 @@ class NeonBranchRecord:
 
 
 class NeonHTTPTransport(Protocol):
-    """Injected HTTP transport (mocked in Stages 16.2-16.3; no live calls)."""
+    """Injected HTTP transport (mocked in tests; real transport in private staging)."""
 
     def request(
         self,
@@ -49,6 +53,71 @@ class NeonHTTPTransport(Protocol):
         json_body: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         ...
+
+
+class NeonHttpxTransport:
+    """Real Neon REST API v2 transport using Bearer API key (never logs secrets)."""
+
+    def __init__(
+        self,
+        *,
+        api_key: str,
+        base_url: str = NEON_API_BASE_URL,
+        timeout_seconds: float = 20.0,
+        client: httpx.Client | None = None,
+    ) -> None:
+        if not api_key or not api_key.strip():
+            raise NeonBranchError("Neon API key must be non-empty.")
+        if not base_url.startswith("https://"):
+            raise NeonBranchError("Neon API base URL must use https://.")
+        self._api_key = api_key.strip()
+        self._base_url = base_url.rstrip("/")
+        self._timeout = timeout_seconds
+        self._client = client
+
+    def request(
+        self,
+        method: str,
+        path: str,
+        *,
+        json_body: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        if not path.startswith("/"):
+            raise NeonBranchError(f"Neon API path must start with '/': '{path}'.")
+        url = f"{self._base_url}{path}"
+        headers = {
+            "Authorization": f"Bearer {self._api_key}",
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+        }
+        try:
+            if self._client is not None:
+                resp = self._client.request(
+                    method.upper(), url, json=json_body, headers=headers, timeout=self._timeout
+                )
+            else:
+                with httpx.Client(timeout=self._timeout) as client:
+                    resp = client.request(
+                        method.upper(), url, json=json_body, headers=headers
+                    )
+        except Exception as exc:
+            raise NeonBranchError(
+                f"Neon API transport error on {method.upper()} {path}: {redact_string(str(exc))}"
+            ) from None
+        if resp.status_code >= 400:
+            raise NeonBranchError(
+                f"Neon API error HTTP {resp.status_code} on {method.upper()} {path}: "
+                f"{redact_string(resp.text[:300])}"
+            )
+        if not resp.content:
+            return {}
+        try:
+            data = resp.json()
+        except ValueError:
+            raise NeonBranchError(
+                f"Neon API returned non-JSON body on {method.upper()} {path}."
+            ) from None
+        return data if isinstance(data, dict) else {"data": data}
 
 
 class NeonBranchClient:
@@ -194,3 +263,28 @@ class NeonBranchClient:
             }
         )
         return True
+
+    def get_branch_connection_uri(
+        self,
+        branch: NeonBranchRecord,
+        *,
+        database_name: str,
+        role_name: str | None = None,
+    ) -> str:
+        """Fetch an unpooled connection URI securely in memory (never log this return value)."""
+        self.validate_execution_target(branch)
+        if not database_name or not database_name.strip():
+            raise NeonBranchError("database_name is required for connection URI lookup.")
+        query = f"?branch_id={branch.branch_id}&database_name={database_name}&pooled=false"
+        if role_name and role_name.strip():
+            query += f"&role_name={role_name.strip()}"
+        resp = self._transport.request(
+            "GET",
+            f"/projects/{self.project_id}/connection_uri{query}",
+        )
+        uri = str(resp.get("uri", "")).strip()
+        if not uri:
+            raise NeonBranchError("Neon connection_uri response omitted 'uri'.")
+        if "-pooler" in uri.lower():
+            raise NeonBranchError("Neon returned a pooled connection URI; direct unpooled endpoint required.")
+        return uri

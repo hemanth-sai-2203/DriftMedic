@@ -31,7 +31,7 @@ ALLOWED_DBT_SELECTORS = frozenset(
         "assert_dq_group6_date_and_id_invariants",
         "assert_dq_group7_schema_and_invoice_invariants",
         "assert_dq_group8_volume_and_batch_invariants",
-        "assert_dq_group9_freshness_deferred",
+        "assert_dq_group9_freshness_deferred_contract",
     }
 )
 _UNSAFE_SELECTOR_RE = re.compile(r"[\s*+@,;:|&$`()<>]")

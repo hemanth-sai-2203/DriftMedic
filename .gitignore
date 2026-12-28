@@ -46,6 +46,7 @@ data/processed/*
 !analytics/dbt/seeds/*.csv
 *.parquet
 *.db
+*.db.bak
 *.sqlite
 *.sqlite3
 *.duckdb

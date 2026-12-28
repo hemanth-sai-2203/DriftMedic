@@ -14,21 +14,32 @@ class Permission(str, Enum):
     INVESTIGATION_RUN = "investigation:run"
     LINEAGE_READ = "lineage:read"
     RCA_RUN = "rca:run"
+    REMEDIATION_READ = "remediation:read"
     REMEDIATION_PROPOSE = "remediation:propose"
+    REMEDIATION_VALIDATE = "remediation:validate"
     REMEDIATION_VERIFY = "remediation:verify"
     REMEDIATION_APPROVE = "remediation:approve"
+    REMEDIATION_REJECT = "remediation:reject"
+    REMEDIATION_HANDOFF = "remediation:handoff"
     PR_HANDOFF = "pr:handoff"
     ADMIN_CONFIG = "admin:config"
 
 
 ROLE_PERMISSIONS: dict[str, frozenset[Permission]] = {
-    "viewer": frozenset({Permission.INCIDENT_READ, Permission.LINEAGE_READ}),
+    "viewer": frozenset(
+        {
+            Permission.INCIDENT_READ,
+            Permission.LINEAGE_READ,
+            Permission.REMEDIATION_READ,
+        }
+    ),
     "analyst": frozenset(
         {
             Permission.INCIDENT_READ,
             Permission.LINEAGE_READ,
             Permission.INVESTIGATION_RUN,
             Permission.RCA_RUN,
+            Permission.REMEDIATION_READ,
         }
     ),
     "engineer": frozenset(
@@ -39,7 +50,9 @@ ROLE_PERMISSIONS: dict[str, frozenset[Permission]] = {
             Permission.LINEAGE_READ,
             Permission.INVESTIGATION_RUN,
             Permission.RCA_RUN,
+            Permission.REMEDIATION_READ,
             Permission.REMEDIATION_PROPOSE,
+            Permission.REMEDIATION_VALIDATE,
             Permission.REMEDIATION_VERIFY,
         }
     ),
@@ -47,7 +60,10 @@ ROLE_PERMISSIONS: dict[str, frozenset[Permission]] = {
         {
             Permission.INCIDENT_READ,
             Permission.LINEAGE_READ,
+            Permission.REMEDIATION_READ,
             Permission.REMEDIATION_APPROVE,
+            Permission.REMEDIATION_REJECT,
+            Permission.REMEDIATION_HANDOFF,
             Permission.PR_HANDOFF,
         }
     ),

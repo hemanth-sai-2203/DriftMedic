@@ -9,10 +9,13 @@ from __future__ import annotations
 
 import base64
 import json
+import threading
+import time
 from dataclasses import dataclass
 from datetime import datetime, timezone
-from typing import Any
+from typing import Any, Callable
 
+import httpx
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import padding, rsa
@@ -120,15 +123,103 @@ def sign_test_rs256_jwt(
 
 
 class OIDCVerifier:
-    """Provider-agnostic RS256 JWT verifier backed by a supplied JWKS document."""
+    """Provider-agnostic RS256 JWT verifier backed by static JWKS or cached JWKS fetcher.
 
-    def __init__(self, config: OIDCConfig, jwks: dict[str, Any]) -> None:
+    Supports safe key rotation by refreshing the cached JWKS (bounded by
+    `min_refresh_interval_seconds`) when an unknown `kid` is presented.
+    """
+
+    def __init__(
+        self,
+        config: OIDCConfig,
+        jwks: dict[str, Any] | None = None,
+        *,
+        jwks_fetcher: Callable[[], dict[str, Any]] | None = None,
+        jwks_cache_ttl_seconds: float = 300.0,
+        min_refresh_interval_seconds: float = 10.0,
+    ) -> None:
         self.config = config
+        self._jwks_fetcher = jwks_fetcher
+        self._jwks_cache_ttl_seconds = jwks_cache_ttl_seconds
+        self._min_refresh_interval_seconds = min_refresh_interval_seconds
+        self._lock = threading.Lock()
         self._keys: dict[str, rsa.RSAPublicKey] = {}
+        self._last_fetched_mono: float = 0.0
+        if jwks is not None:
+            self._load_jwks_locked(jwks)
+            self._last_fetched_mono = time.monotonic()
+
+    @classmethod
+    def from_jwks_url(
+        cls,
+        config: OIDCConfig,
+        jwks_url: str,
+        *,
+        timeout_seconds: float = 5.0,
+        jwks_cache_ttl_seconds: float = 300.0,
+        http_client: httpx.Client | None = None,
+    ) -> "OIDCVerifier":
+        if not jwks_url or not jwks_url.startswith(("https://", "http://127.0.0.1", "http://localhost")):
+            raise AuthError(
+                "OIDC JWKS URL must use https:// (or loopback http:// for local testing)."
+            )
+
+        def _fetch() -> dict[str, Any]:
+            if http_client is not None:
+                resp = http_client.get(jwks_url, timeout=timeout_seconds)
+            else:
+                with httpx.Client(timeout=timeout_seconds) as client:
+                    resp = client.get(jwks_url)
+            resp.raise_for_status()
+            data = resp.json()
+            if not isinstance(data, dict) or not isinstance(data.get("keys"), list):
+                raise AuthError("JWKS endpoint returned malformed document (missing 'keys' list).")
+            return data
+
+        return cls(
+            config,
+            jwks=None,
+            jwks_fetcher=_fetch,
+            jwks_cache_ttl_seconds=jwks_cache_ttl_seconds,
+        )
+
+    def _load_jwks_locked(self, jwks: dict[str, Any]) -> None:
+        loaded: dict[str, rsa.RSAPublicKey] = {}
         for jwk in jwks.get("keys", []):
             kid = jwk.get("kid")
             if kid:
-                self._keys[str(kid)] = _jwk_to_rsa_public_key(jwk)
+                loaded[str(kid)] = _jwk_to_rsa_public_key(jwk)
+        self._keys = loaded
+
+    def _resolve_key(self, kid: str) -> rsa.RSAPublicKey | None:
+        with self._lock:
+            now = time.monotonic()
+            needs_ttl_refresh = (
+                self._jwks_fetcher is not None
+                and (not self._keys or (now - self._last_fetched_mono) >= self._jwks_cache_ttl_seconds)
+            )
+            if needs_ttl_refresh and self._jwks_fetcher is not None:
+                try:
+                    self._load_jwks_locked(self._jwks_fetcher())
+                    self._last_fetched_mono = now
+                except Exception as exc:
+                    if not self._keys:
+                        raise AuthError(f"Failed to fetch JWKS document: {exc}") from exc
+
+            key = self._keys.get(kid)
+            if (
+                key is None
+                and self._jwks_fetcher is not None
+                and (now - self._last_fetched_mono) >= self._min_refresh_interval_seconds
+            ):
+                # Safe rotation refresh on unknown kid (rate-limited to avoid JWKS DoS).
+                try:
+                    self._load_jwks_locked(self._jwks_fetcher())
+                    self._last_fetched_mono = now
+                except Exception as exc:
+                    raise AuthError(f"Failed to refresh JWKS on key rotation: {exc}") from exc
+                key = self._keys.get(kid)
+            return key
 
     def verify_token(
         self,
@@ -151,7 +242,7 @@ class OIDCVerifier:
         if header.get("alg") != "RS256":
             raise AuthError(f"Unsupported JWT algorithm '{header.get('alg')}'; only RS256 allowed.")
         kid = str(header.get("kid", ""))
-        key = self._keys.get(kid)
+        key = self._resolve_key(kid)
         if key is None:
             raise AuthError(f"Unknown JWT signing key id '{kid}'.")
 

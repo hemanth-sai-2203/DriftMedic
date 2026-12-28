@@ -7,15 +7,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 
 COPY backend/requirements.txt ./backend/requirements.txt
-RUN pip install --upgrade pip && pip install -r backend/requirements.txt \
-    "sqlglot==30.41.0" \
-    "mcp>=2.0.0" \
-    "langgraph>=0.2.0" \
-    "langgraph-checkpoint-postgres>=2.0.0" \
-    "psycopg[binary]>=3.2.0" \
-    "google-genai>=1.0.0" \
-    "prometheus-client>=0.20.0" \
-    "cryptography>=42.0.0"
+RUN pip install --upgrade pip && pip install -r backend/requirements.txt
 
 COPY analytics ./analytics
 COPY backend ./backend

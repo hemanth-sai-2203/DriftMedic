@@ -23,12 +23,18 @@ def run_deterministic_rca(
 
     for item in evidence_items:
         if item.evidence_source == "phase11_dq":
-            dq_rules.append(item.payload)
+            payload = dict(item.payload)
+            if not payload.get("explanation") and payload.get("message"):
+                payload["explanation"] = str(payload["message"])
+            dq_rules.append(payload)
         elif item.evidence_source == "phase12_anomaly":
+            payload = dict(item.payload)
+            if not payload.get("explanation") and payload.get("message"):
+                payload["explanation"] = str(payload["message"])
             if item.evidence_type == "monitor_result":
-                monitor_results.append(item.payload)
+                monitor_results.append(payload)
             else:
-                anomalies.append(item.payload)
+                anomalies.append(payload)
 
     dq_report = {"rule_results": dq_rules} if dq_rules else None
     anomaly_report = (
