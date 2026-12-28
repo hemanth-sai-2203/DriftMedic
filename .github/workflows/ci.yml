@@ -2,9 +2,13 @@ name: DriftMedic CI
 
 on:
   push:
-    branches: ["main"]
+    branches:
+      - main
+      - feat/wave1-wave2-integration
   pull_request:
-    branches: ["main"]
+    branches:
+      - main
+  workflow_dispatch:
 
 permissions:
   contents: read
