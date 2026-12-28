@@ -2,7 +2,11 @@
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
+from functools import lru_cache
+import hmac
+from pathlib import Path
+
+from fastapi import APIRouter, Depends, Header, HTTPException, Query, Response, status
 from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 
@@ -40,13 +44,58 @@ router = APIRouter()
 health_router = APIRouter(tags=["health"])
 
 
+def _dbt_fingerprint(dbt_dir: Path) -> tuple[tuple[str, int], ...]:
+    files = sorted(
+        p
+        for p in dbt_dir.rglob("*")
+        if p.is_file() and p.suffix in (".sql", ".yml", ".yaml", ".csv")
+    )
+    return tuple((str(p.relative_to(dbt_dir)), p.stat().st_mtime_ns) for p in files)
+
+
+@lru_cache(maxsize=4)
+def _cached_project_lineage(dbt_dir_str: str, _fingerprint: tuple[tuple[str, int], ...]):
+    return build_project_lineage(Path(dbt_dir_str))
+
+
+def _load_lineage_or_404(dbt_dir_str: str):
+    dbt_dir = Path(dbt_dir_str)
+    if not (dbt_dir / "dbt_project.yml").is_file():
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"dbt project not found at '{dbt_dir}'.",
+        )
+    resolved = str(dbt_dir.resolve())
+    return _cached_project_lineage(resolved, _dbt_fingerprint(dbt_dir.resolve()))
+
+
 @health_router.get("/health/live")
 def health_live() -> dict[str, str]:
     return {"status": "alive"}
 
 
 @health_router.get("/metrics", include_in_schema=True)
-def prometheus_metrics() -> Response:
+def prometheus_metrics(authorization: str | None = Header(default=None)) -> Response:
+    settings = get_settings()
+    if not settings.metrics_enabled:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Metrics endpoint is disabled.",
+        )
+    if settings.metrics_auth_token:
+        expected = f"Bearer {settings.metrics_auth_token}"
+        if not authorization or not hmac.compare_digest(authorization, expected):
+            DEFAULT_METRICS.safety_blocks_total.labels(reason="metrics_unauthorized").inc()
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Valid Bearer token required to read metrics.",
+                headers={"WWW-Authenticate": "Bearer"},
+            )
+    elif settings.app_env.strip().lower() == "production":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Unprotected /metrics exposure is forbidden in production.",
+        )
     return Response(
         content=DEFAULT_METRICS.render_prometheus(),
         media_type="text/plain; version=0.0.4; charset=utf-8",
@@ -239,6 +288,8 @@ def investigate_incident(
         )
     except svc.NotFoundError as exc:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from None
+    except svc.ConflictError as exc:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc)) from None
 
 
 @router.get(
@@ -289,6 +340,7 @@ def dashboard_summary(db: Session = Depends(get_db)) -> dict:
             )
         ).scalar_one()
     )
+    settings = get_settings()
     return {
         "total_incidents": total_incidents,
         "by_status": {str(s): int(c) for s, c in status_rows},
@@ -296,27 +348,21 @@ def dashboard_summary(db: Session = Depends(get_db)) -> dict:
         "total_analyses": total_analyses,
         "total_investigations": total_investigations,
         "active_investigations": active_investigations,
+        "public_demo_mode": settings.public_demo_mode,
     }
 
 
 @router.get("/lineage/graph", tags=["lineage"])
 def lineage_graph() -> dict:
-    from pathlib import Path
-
     settings = get_settings()
-    dbt_dir = Path(settings.dbt_project_dir)
-    if not (dbt_dir / "dbt_project.yml").is_file():
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail=f"dbt project not found at '{dbt_dir}'.",
-        )
-    graph = build_project_lineage(dbt_dir)
+    graph = _load_lineage_or_404(settings.dbt_project_dir)
     nodes = [
         {
             "id": nid,
             "name": rel.name,
-            "node_type": rel.node_kind.value if hasattr(rel, "node_kind") else str(getattr(rel, "resource_type", "model")),
-            "schema": getattr(rel, "schema", "") or "",
+            "node_type": rel.node_type,
+            "layer": rel.layer,
+            "schema": rel.layer,
             "column_count": sum(1 for c in graph.column_nodes.values() if c.relation_node_id == nid),
         }
         for nid, rel in sorted(graph.model_nodes.items())
@@ -343,15 +389,7 @@ def lineage_blast_radius(
     relation: str = Query(..., min_length=1),
     column: str = Query(..., min_length=1),
 ) -> dict:
-    from pathlib import Path
-
     settings = get_settings()
-    dbt_dir = Path(settings.dbt_project_dir)
-    if not (dbt_dir / "dbt_project.yml").is_file():
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail=f"dbt project not found at '{dbt_dir}'.",
-        )
-    graph = build_project_lineage(dbt_dir)
+    graph = _load_lineage_or_404(settings.dbt_project_dir)
     res = calculate_blast_radius(graph, relation=relation, column=column)
     return res.to_dict()
