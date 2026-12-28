@@ -1,0 +1,27 @@
+# Dedicated PRIVATE staging worker image for Phase 17 branch-verified remediation.
+# Includes dbt-core and dbt-postgres in addition to backend/requirements.txt.
+# Do NOT deploy this image to public Render free tier.
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
+
+WORKDIR /app
+
+COPY backend/requirements.txt ./backend/requirements.txt
+COPY backend/requirements-staging-worker.txt ./backend/requirements-staging-worker.txt
+RUN pip install --upgrade pip \
+    && pip install -r backend/requirements-staging-worker.txt
+
+COPY analytics ./analytics
+COPY backend ./backend
+
+RUN adduser --disabled-password --gecos "" driftmedic \
+    && chown -R driftmedic:driftmedic /app
+USER driftmedic
+
+# Verify dbt CLI and PostgreSQL adapter are importable at image build time.
+RUN dbt --version
+
+CMD ["python", "-c", "import sys; print('DriftMedic staging worker image ready; bind explicit private Mode B command.'); sys.exit(0)"]

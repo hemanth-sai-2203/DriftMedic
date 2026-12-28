@@ -1,0 +1,6 @@
+# Additional dependencies for the dedicated PRIVATE staging remediation worker image.
+# Intentionally separated from backend/requirements.txt so the public Render demo
+# image remains lean and cannot execute live dbt workloads.
+-r requirements.txt
+dbt-core==1.9.11
+dbt-postgres==1.9.1

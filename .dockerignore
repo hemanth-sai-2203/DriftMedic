@@ -1,0 +1,49 @@
+# Environment & secrets (never enter image layers)
+.env
+.env.*
+!.env.example
+.neon
+*.pem
+*.key
+secrets/
+analytics/dbt/profiles.yml
+profiles.yml
+
+# Local datasets, databases & generated artifacts
+data/
+*.xlsx
+*.xls
+*.parquet
+*.db
+*.sqlite
+*.sqlite3
+*.duckdb
+pgdata/
+analytics/**/target/
+analytics/**/dbt_packages/
+analytics/**/logs/
+analytics/profiling/outputs/
+
+# Virtualenvs, caches & VCS
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.git/
+.github/
+.vscode/
+.idea/
+*.log
+
+# Frontend & non-backend assets
+frontend/
+node_modules/
+.next/
+docs/
+tests/
+img1.png
+"tatus --short"
