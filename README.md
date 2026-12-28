@@ -2,179 +2,183 @@
 
 **Branch-Verified Data Pipeline Incident Triage & Remediation Workbench**
 
-DriftMedic is a data-engineering and agentic-AI project for investigating analytics-pipeline failures and silent data-quality regressions. It combines deterministic data-quality checks, statistical anomaly detection, SQL/column lineage, evidence-based root-cause ranking, an incident-management API, a bounded LangGraph investigation workflow, and a human-gated remediation design.
+DriftMedic is a portfolio-grade, single-team data-engineering and agentic-AI workbench for diagnosing analytics-pipeline failures and silent data-quality regressions. It pairs deterministic data-quality rules, statistical anomaly monitors, SQLGlot column lineage, heuristic root-cause ranking, a FastAPI incident backend, a bounded LangGraph investigation workflow, and a fail-closed remediation lifecycle.
 
-> **Core principle:** Diagnose with verifiable evidence first. Treat an LLM as an assistant, not as the source of truth. Never hide an upstream data fault with a downstream SQL patch.
+> **Core principle:** Diagnose with verifiable evidence first. Keep the LLM strictly as an evidence-grounded narrative assistant — never the source of truth. Never hide an upstream data fault with a downstream SQL patch.
 
-## What DriftMedic does
+---
 
-1. Builds a reproducible retail analytics pipeline from the UCI Online Retail II dataset.
-2. Checks data contracts and invariants, then detects statistical distribution changes.
-3. Parses dbt SQL to understand model and column dependencies and calculate downstream impact.
-4. Combines quality, anomaly, and lineage evidence into a deterministic root-cause ranking.
-5. Stores incidents, evidence, analyses, investigation results, and lifecycle events through FastAPI.
-6. Runs a bounded LangGraph investigation using allowlisted tools and can ask Gemini to explain verified findings.
-7. Provides a controlled remediation workflow: validate a proposed SQL patch, verify it in an isolated-branch workflow, require a separate human approver, then prepare a draft GitHub PR handoff.
+## Problem Statement
 
-**Scope note:** This is not currently an always-on production monitoring service. Detection/evaluation is reproducible and CLI-driven; incidents and evidence enter the workbench through APIs. Live Neon branch mutation, actual remediation execution, Gemini calls, Langfuse tracing, OIDC-provider integration, and GitHub PR creation require explicit configuration and are disabled or not verified in the current offline-first release.
+Modern analytics pipelines rarely fail loudly with clean stack traces. More often, they fail **silently** — a 10× unit-price scale shift, unexpected `Customer ID` NULL spikes, join fan-outs, or write-off precedence bugs corrupt daily KPIs without triggering syntax errors. DriftMedic demonstrates how to detect, trace, explain, and safely gate remediation for those failures with traceable evidence.
 
-**Public demo data boundary:** `PUBLIC_DEMO_MODE=true` rejects all HTTP `POST`, `PUT`, `PATCH`, and `DELETE` requests while allowing anonymous reads. The public deployment must use a separate demo database containing only intentionally public synthetic demonstration records; never point it at development or production data. CORS restricts which browser origins may read responses, but CORS is not authentication and does not prevent direct HTTP clients from calling the API. Live branch execution, remediation, and GitHub PR creation must remain disabled for the public demo.
+---
 
-## Architecture at a glance
+## 3-Minute Recruiter Walkthrough
+
+1. **Overview (`/`)** — Live API counts, severity/status breakdowns, seeded reference incident (`demo-inc-price-scale-001`), and decoupled backend vs. database reachability status.
+2. **Interactive Lab (`/lab`)** — Run allowlisted synthetic fault/control scenarios (`F01`, `F06`, `F08`, `F10`, `F13`, `C02`) through the **real** Phase 11 DQ, Phase 12 statistical, Phase 13 lineage, and Phase 14 RCA engines on a compact 264-row deterministic fixture (zero customer data, ephemeral cache).
+3. **SQL Lineage & Blast Radius (`/lineage`)** — Click **`Explore in Lineage`** from a lab run or incident evidence item to inspect the real Phase 13 SQLGlot dependency graph (`16 relations, 20 edges, 176 columns`) and highlight impacted downstream models/columns.
+4. **Incident Management (`/incidents`, `/incidents/[id]`)** — Inspect persisted evidence, authoritative Phase 14 deterministic RCA rankings, Phase 16 investigation narratives with citation checks, and lifecycle timeline events.
+5. **Remediation Validator (`/remediation`)** — Test candidate dbt SQL with the stateless SQLGlot AST validator (blocks destructive DML/DDL, detects `WHERE FALSE` / masking, returns unified diff + SHA-256 hash; never executes SQL or modifies files) and inspect the full Mode B state machine.
+6. **Evaluation (`/evaluation`)** — Traceable benchmarks, the 9 approved DQ metric groups, and an upfront **Live vs. Offline vs. Deferred** matrix.
+
+---
+
+## Architecture Overview
 
 ```text
-UCI Online Retail II workbook
+UCI Online Retail II workbook (public reference dataset, 1,067,371 rows)
         |
         v
-openpyxl extraction -> gzip JSONL + checksummed manifest
+openpyxl extraction -> gzip JSONL + SHA-256 manifest
         |
         v
-PostgreSQL warehouse: ops / raw
+PostgreSQL warehouse (Neon dev): ops / raw
         |
         v
-dbt: staging -> intermediate -> marts
+dbt Core (staging -> intermediate -> marts; 1,033,036 canonical rows, 739-day calendar)
         |
         +-------------------+
         |                   |
         v                   v
-Phase 11 DQ engine     Phase 12 statistical monitors
+Phase 11 DQ engine     Phase 12 statistical monitors (M1–M5)
+(9 metric groups)      (PSI, Median/MAD + IQR, two-prop z-test)
         |                   |
         +---------+---------+
                   |
                   v
-       Phase 13 SQL/column lineage
+       Phase 13 SQLGlot lineage & column blast radius
                   |
                   v
-       Phase 14 deterministic RCA
+       Phase 14 deterministic RCA (heuristic ranking)
                   |
                   v
-       FastAPI incident workbench
-       (incidents, evidence, analyses, events)
+       FastAPI Incident Backend (SQLAlchemy 2.x, Alembic 0001–0003)
                   |
                   v
-       Phase 16 LangGraph investigation
-       |              |               |
-       |              |               +--> Gemini narrative (optional)
-       |              +--> SQLGlot lineage/blast-radius tools
-       +--> allowlisted incident/evidence/RCA tools
+       Phase 16 LangGraph Investigation + MCP (7 allowlisted tools)
+       (Optional Gemini narrative — citation-validated fallback)
                   |
                   v
-       Next.js workbench UI
+       Next.js 15 Workbench UI (@xyflow/react)
 
-Separate controlled workflows:
-- Phase 17 UnifiedExecutionOrchestrator: offline, mocked, read-only execution/audit flow.
-- Phase 17 branch_remediation: candidate patch validation -> verification -> human approval -> draft PR handoff.
+Separate safety-gated Phase 17 paths (all live flags FALSE by default):
+- UnifiedExecutionOrchestrator: offline mocked read-only audit flow.
+- Branch-Verified Remediation (Mode B): RS256 OIDC + RBAC + SoD +
+  PostgresDbtWorkloadExecutor + Neon child branch + Draft GitHub PR.
 ```
 
-For the full explanation—including the two different orchestrators, MCP, Gemini's exact role, safety controls, and implementation limitations—read **[The Architecture Deep Dive](docs/architecture_deep_dive.md)**.
+Deep dive: [docs/architecture_deep_dive.md](docs/architecture_deep_dive.md).
 
-## Technology stack
+---
 
-| Area | Tools | Why they are used |
-|---|---|---|
-| Data extraction | Python 3.12, openpyxl, gzip, JSON Lines, SHA-256 | Read the workbook, preserve original rows, and create reproducible extracts with provenance. |
-| Warehouse | PostgreSQL, SQL, COPY bulk loading | Store source-faithful raw records and ingestion metadata. |
-| Transformations | dbt Core, dbt-postgres, YAML seeds/tests | Build canonical staging data, reusable intermediate models, and analytical marts. |
-| Quality & statistics | Python, Decimal, deterministic rules, PSI, median/MAD, two-proportion z-test | Detect contract violations and unusual data shifts without claiming a trained ML model. |
-| SQL understanding | SQLGlot | Parse dbt SQL into syntax trees, derive column lineage, and calculate blast radius without executing SQL. |
-| Incident API | FastAPI, Pydantic, SQLAlchemy 2.x, Alembic | Validate requests, expose incident endpoints, persist records, and migrate the application schema. |
-| Investigation | LangGraph, Python MCP SDK, Google GenAI SDK | Coordinate a bounded investigation, expose read-only tools, and optionally write an evidence-grounded narrative. |
-| Verification & security | Neon client adapters, cryptography, RS256 OIDC verifier, SHA-256/HMAC audit log | Model isolated-branch checks, identity/SoD controls, and tamper-evident audit records. |
-| Frontend | Next.js 15, React 19, TypeScript, Tailwind CSS, React Flow | Display incidents, investigation results, dashboards, and model lineage. |
-| Delivery | Docker, Docker Compose, GitHub Actions | Package the services and validate migrations, tests, frontend build, and container builds. |
+## Key Features & Honest Technical Scope
 
-## Repository map
+- **Data Observability Pipeline (Phases 3–10):** Public UCI Online Retail II reference workbook (*not independently collected*), SHA-256-verified extraction, PostgreSQL bulk load (`1,067,371` raw → `1,033,036` canonical staged rows), 7-class deterministic stock-code classification, 8 approved daily KPIs, 66-row DQ baseline table (`52` match / `13` info / `1` Group 9 freshness deferred), and 19 fault/control scenarios (`F01–F14`, `C01–C05`).
+- **Deterministic Data Quality Engine (Phase 11):** 9 approved metric groups distinguishing hard invariants, expected historical behavior, legitimate business controls, and deferred freshness checks.
+- **Statistical Anomaly Detection (Phase 12):** 5 causal statistical monitor families (`M1–M5`): PSI, robust Median/MAD with IQR fallback, and two-proportion z-tests. Rolling-origin backtest: `137` comparable days, `959` checks, `65` flagged (`0.0678` flag rate). **No trained predictive ML model is claimed or included in this release.**
+- **SQL Lineage & Blast Radius (Phase 13):** SQLGlot parses actual `analytics/dbt/models/*.sql` files into model- and column-level graphs (`16` relations, `20` edges, `176` columns) without database execution.
+- **Deterministic Root-Cause Analysis (Phase 14):** Fuses Phase 11–13 evidence with contradiction penalties. **Scores are heuristic rankings, not calibrated probabilities.**
+- **MCP & Bounded Agentic Investigation (Phase 16):** LangGraph `StateGraph` + 7 allowlisted tools exposed both in-process and over Streamable HTTP MCP (loopback-guarded by default). Gemini (`google-genai`) is optional and strictly narrative-only with automatic stripping of unsupported citations and deterministic offline fallback.
+- **Branch-Verified Remediation & Workload Executor (Phase 17):** Persisted Mode B workflow (`11` `/api/v1/remediation/*` routes, `5` ORM tables, Alembic `0003_branch_remediation`, SHA-256 hash-chained audit events). `PostgresDbtWorkloadExecutor` runs `compile`/`test` (before) and `compile`/`run`/`test` (after) with `shell=False`, isolated temp workspaces, read-only PostgreSQL probe, env-var-only `profiles.yml`, secret redaction, and `CLEANUP_FAILED` approval/handoff blocking. **All live remediation flags default to `false`.**
+- **Observability, Evaluation & Security (Phase 18):** Structured JSON logging with recursive secret redaction, correlation IDs, Bearer-protected Prometheus `/metrics` (disabled in production without token), RS256 OIDC + JWKS caching/rotation, RBAC, SoD, and offline evaluation harness.
 
-```text
-analytics/
-  anomaly_detection/   # Phase 12 statistical monitors
-  branch_remediation/  # Phase 17 patch validation, verification, approval, PR handoff
-  dbt/                 # dbt project, SQL models, seeds, tests
-  dq_engine/           # Phase 11 deterministic data-quality evaluator
-  evaluation/          # Offline quality/lineage/RCA/agent evaluation helpers
-  execution/           # Phase 17 execution orchestrator, auth, adapters, audit log
-  fault_injection/     # Controlled faults, replay, manifests, baseline fixtures
-  investigation/       # Phase 16 LangGraph, tool registry, MCP server, Gemini
-  lineage/             # Phase 13 SQLGlot model/column graph and blast radius
-  observability/       # Structured logs, correlation IDs, metrics, optional Langfuse
-  root_cause/          # Phase 14 authoritative deterministic RCA
-  sandbox/             # Isolated artifact-bundle handling
-  security/            # RBAC policy definitions
+---
 
-backend/               # FastAPI app, SQLAlchemy models, Alembic migrations, tests
-frontend/              # Next.js App Router workbench
-infrastructure/        # PostgreSQL warehouse DDL
-docs/                  # Dataset contract, phase docs, architecture guide
-tests/                 # Offline analytics, investigation, and remediation tests
-.github/workflows/     # GitHub Actions CI
-docker-compose.yml     # PostgreSQL + migration + backend + frontend
+## Capability Matrix (Honest Status)
+
+| Status | Capabilities |
+|---|---|
+| **IMPLEMENTED AND VERIFIED** | Phases 1–10 warehouse/dbt pipeline (`1,067,371` raw → `1,033,036` canonical, `143` dbt tests logged PASS on Neon `dev`); Phase 11 DQ (`F01–F14`/`C01–C05`); Phase 12 statistical monitors (`M1–M5`, causal backtest); Phase 13 SQLGlot lineage & blast radius; Phase 14 deterministic RCA; Phase 15 FastAPI backend & SQLite Alembic `0001–0003`; Interactive Lab (`6` synthetic scenarios, deterministic clock); stateless SQL patch validator; Next.js 15 workbench (`10/10` routes built & typechecked); `tests/` **`216/216`** passed; `backend/tests/` **`42/42`** passed; Phase 19 API journey & `403` security boundaries verified. |
+| **IMPLEMENTED, OFFLINE-TESTED** | Phase 16 live Gemini API calls (tested with `DeterministicFakeAssistant`) & live `PostgresSaver` checkpoints (tested with `MemorySaver`); Phase 17 `NeonHttpxTransport`, `GitHubHttpxTransport`, `PostgresDbtWorkloadExecutor` (`16/16` tests with mocked HTTP & stubbed subprocesses); standalone RS256 OIDC/JWKS verifier (tested with generated RSA-2048 keys); optional `LangfuseBridge`; Alembic `0003_branch_remediation` on **PostgreSQL 16** (configured in CI; awaits push); `backend/Dockerfile.staging-worker` build (Docker unavailable locally; configured in CI). |
+| **LIVE-VERIFIED** | Neon `dev` warehouse bulk load + dbt staging/marts/baseline validation (Phases 5–8); earlier Neon app-branch migration `0001–0002` + demo seed *(password rotation pending)*; local SQLite `0001–0003` + seeded demo API; earlier CI run for pre-branch commit `28b5776`. *(Current live Render/Vercel connectivity & `feat/wave1-wave2-integration` CI run are **not** yet verified.)* |
+| **DEFERRED** | OIDC frontend login UI / BFF sessions; multi-tenant SaaS & multi-user account management; global `GET /api/v1/investigations` feed endpoint; WORM remote immutable audit storage & KMS key rotation; scheduled always-on production pipeline polling; automated Playwright/Cypress browser E2E suite. |
+
+---
+
+## Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Data & Warehouse | Python 3.12, `openpyxl`, gzip JSONL, SHA-256, PostgreSQL (Neon), dbt Core `1.9.11`, `dbt-postgres` `1.9.1` |
+| Quality & Analytics | Deterministic rules, `Decimal` arithmetic, PSI, Median/MAD + IQR, two-proportion z-test, SQLGlot |
+| Backend & API | FastAPI, Pydantic v2, SQLAlchemy 2.x, Alembic (`0001–0003`), `psycopg` v3, `httpx`, `prometheus-client` |
+| Agentic & Security | LangGraph, Python MCP SDK (Streamable HTTP), `google-genai`, `cryptography` (RS256 OIDC/JWKS), RBAC |
+| Frontend | Next.js 15 (App Router), React 19, TypeScript 5.8, Tailwind CSS 3.4, `@xyflow/react`, `lucide-react` |
+| Delivery | Docker (lean public backend, separate staging worker with dbt, multi-stage frontend), Docker Compose, GitHub Actions, Render, Vercel |
+
+---
+
+## Run Locally
+
+### 1. Backend (SQLite local dev)
+```powershell
+python -m pip install -r backend/requirements.txt
+$env:APP_ENV="development"
+$env:DATABASE_URL="sqlite:///./driftmedic_local.db"
+$env:PUBLIC_DEMO_MODE="true"
+$env:PUBLIC_INTERACTIVE_LAB_ENABLED="true"
+alembic -c backend/alembic.ini upgrade head
+python -m backend.scripts.seed_demo
+uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
 ```
 
-## Key architecture concepts
-
-### Deterministic analytics before AI
-
-- **Phase 11:** Nine groups of deterministic data-quality checks.
-- **Phase 12:** Five statistical monitor families (M1–M5): PSI, robust median/MAD z-scores, and two-proportion z-tests. There is no trained predictive ML model in this release.
-- **Phase 13:** SQLGlot parses dbt SQL and builds model- and column-level dependency graphs.
-- **Phase 14:** A deterministic engine ranks candidate causes. Scores are heuristic rankings, not calibrated probabilities.
-- **Phase 16:** LangGraph coordinates the investigation. Gemini is optional and only drafts a narrative from supplied evidence and the authoritative Phase 14 report.
-
-### Two different orchestration systems
-
-- **LangGraph investigation workflow (`analytics/investigation/workflow.py`):** coordinates incident loading, evidence assessment, lineage gathering, deterministic RCA, narrative generation, citation validation, and finalization.
-- **Unified execution orchestrator (`analytics/execution/orchestrator.py`):** a separate Phase 17, offline-only, mocked read-only execution/audit state machine. It is not the LangGraph workflow and does not perform candidate SQL remediation.
-
-The separate **branch-remediation package** (`analytics/branch_remediation/`) handles patch validation, branch-verification control flow, approval, and draft-PR handoff. Its live integrations remain disabled by default.
-
-### MCP is an interface, not the investigator's brain
-
-The MCP server exposes seven allowlisted investigation tools over Streamable HTTP. The LangGraph workflow currently calls the shared Python `InvestigationToolkit` directly; it does not make an MCP network call to itself. See the architecture guide for the tool-by-tool explanation.
-
-## Verification
-
-GitHub Actions for commit **`28b5776`** completed successfully:
-
-- Backend: PostgreSQL 16 migration workflow, compile check, and selected offline test suites.
-- Frontend: npm install, TypeScript typecheck, and production build.
-- Containers: Docker Compose configuration validation and backend/frontend image builds.
-
-[View the successful CI run](https://github.com/hemanth-sai-2203/DriftMedic/actions/runs/50834549632).
-
-Useful local checks from the repository root:
-
-```bash
-python -m compileall -q analytics backend
-python -m pytest \
-  tests/test_lineage_parser.py \
-  tests/test_lineage_graph.py \
-  tests/test_lineage_blast_radius.py \
-  tests/test_deterministic_rca.py \
-  tests/test_phase16_investigation.py \
-  tests/test_phase17_branch_remediation.py \
-  tests/test_phase18_obs_eval_security.py \
-  backend/tests/test_backend_api.py -v
-
+### 2. Frontend
+```powershell
 npm --prefix frontend ci
-npm --prefix frontend run typecheck
-npm --prefix frontend run build
+$env:NEXT_PUBLIC_API_BASE_URL="http://127.0.0.1:8000/api/v1"
+npm --prefix frontend run dev
 ```
 
-For local multi-service deployment, create a local `.env` with `POSTGRES_PASSWORD`, then run:
-
+### 3. Docker Compose (requires local Docker)
+Set `POSTGRES_PASSWORD` in `.env`, then run:
 ```bash
 docker compose up --build
 ```
 
-## Current limitations and honest status
+---
 
-- The project is offline-first; it does not continuously poll production pipelines on a schedule.
-- Live Neon branch provisioning/deletion and live PostgreSQL/dbt remediation execution have not been exercised in this release.
-- Live GitHub draft-PR creation is not verified; the handoff is human-gated and live-disabled by default.
-- Gemini and Langfuse integrations require credentials and were not exercised by offline CI tests.
-- The RS256 OIDC verifier and RBAC modules exist, but full public-facing authentication middleware/login integration is not complete.
-- The audit log uses a local JSONL file with SHA-256 chaining and HMAC integrity checks; it is not immutable WORM storage and does not provide per-user cryptographic non-repudiation.
-- CI passing proves the checks in the workflow passed; it does not prove every external integration is live or production-ready.
+## Testing Instructions
+
+```powershell
+# Compile check
+python -m compileall -q analytics backend
+
+# General analytics, DQ, anomaly, lineage, RCA, investigation, execution & security (216 tests)
+python -m pytest tests/ -q
+
+# Backend API, Interactive Lab, CORS 500, Phase 17 API & workload executor (42 tests)
+python -m pytest backend/tests -q
+
+# Frontend typecheck & production build
+npm --prefix frontend run typecheck
+npm --prefix frontend run build
+```
+
+---
+
+## Deployment Architecture
+
+Three strictly separated environments:
+- **Local Development:** SQLite or Docker Compose (`postgres:16-alpine`), live remediation disabled.
+- **Public Portfolio Demo:** Vercel (`frontend/`) + Render free tier (`backend/Dockerfile`, lean — no dbt) + separate Neon demo DB (`PUBLIC_DEMO_MODE=true`; all live remediation flags `false`).
+- **Private Staging Worker:** Dedicated [backend/Dockerfile.staging-worker](backend/Dockerfile.staging-worker) containing `dbt-core==1.9.11` & `dbt-postgres==1.9.1`, never deployed to public Render.
+
+See [docs/deployment_vercel_render_neon.md](docs/deployment_vercel_render_neon.md), [docs/staging_worker_setup.md](docs/staging_worker_setup.md), and [docs/release_checklist.md](docs/release_checklist.md).
+
+---
+
+## Current Limitations
+
+- Offline-first workbench — not an always-on scheduled production monitor.
+- Phase 12 uses statistical monitors (no trained predictive ML model).
+- Phase 14 RCA scores are heuristic rankings (not calibrated probabilities).
+- Real Neon disposable child-branch provisioning, real `dbt` execution, real Gemini calls, real Langfuse tracing, real OIDC IdP exchange, and real GitHub draft PR creation have **not** been live-tested.
+- Local audit log files and app-level `remediation_audit_events` hash chains provide tamper detection, not WORM immutable storage or per-user cryptographic non-repudiation.
+- Public demo mode enforces read-only core APIs; `PUBLIC_INTERACTIVE_LAB_ENABLED` remains `false` in `render.yaml` until explicitly turned on after live verification.
+
+---
 
 ## Documentation
 
@@ -187,5 +191,8 @@ docker compose up --build
 - [MCP & Agentic Investigation](docs/phase16_mcp_agentic_investigation.md)
 - [Branch-Verified Remediation](docs/phase17_branch_verified_remediation.md)
 - [Observability, Evaluation & Security](docs/phase18_observability_evaluation_security.md)
-- [Frontend Workbench](docs/phase19_frontend_workbench.md)
-- [Deployment & CI Validation](docs/phase20_deployment_and_validation.md)
+- [Frontend Workbench (Phase 19)](docs/phase19_frontend_workbench.md)
+- [Deployment & CI Validation (Phase 20)](docs/phase20_deployment_and_validation.md)
+- [Vercel + Render + Neon Deployment Guide](docs/deployment_vercel_render_neon.md)
+- [Private Staging Worker Setup](docs/staging_worker_setup.md)
+- [Release Readiness Checklist](docs/release_checklist.md)
