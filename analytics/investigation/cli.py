@@ -4,9 +4,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 
 from analytics.investigation.config import get_investigation_config
 from analytics.investigation.mcp_server import create_mcp_server
+
+_LOOPBACK_HOSTS = frozenset({"127.0.0.1", "localhost", "::1"})
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -26,12 +29,25 @@ def main(argv: list[str] | None = None) -> int:
     cfg = get_investigation_config()
 
     if args.command == "serve-mcp":
+        host = args.host or cfg.mcp_server_host
+        port = args.port or cfg.mcp_server_port
+        allow_non_loopback = os.environ.get("MCP_ALLOW_NON_LOOPBACK", "false").strip().lower() in (
+            "1",
+            "true",
+            "yes",
+        )
+        if host.strip().lower() not in _LOOPBACK_HOSTS and not allow_non_loopback:
+            raise SystemExit(
+                f"Refusing to bind MCP Streamable HTTP server to non-loopback host '{host}': "
+                "the installed MCP server lacks built-in OIDC middleware. Bind to 127.0.0.1/localhost "
+                "behind a private network or set MCP_ALLOW_NON_LOOPBACK=true behind an authenticated proxy."
+            )
         server = create_mcp_server(
             dbt_project_dir=cfg.dbt_project_dir,
-            host=args.host or cfg.mcp_server_host,
-            port=args.port or cfg.mcp_server_port,
+            host=host,
+            port=port,
         )
-        server.run(transport="streamable-http")
+        server.run(transport="streamable-http", host=host, port=port)
         return 0
 
     if args.command == "investigate":

@@ -8,6 +8,7 @@ from typing import Any, Protocol
 
 from analytics.investigation.config import InvestigationConfig
 from analytics.investigation.models import NarrativeResponse
+from analytics.observability.logging import redact_string
 
 SYSTEM_INSTRUCTION = (
     "You are DriftMedic's bounded investigation assistant. "
@@ -223,7 +224,9 @@ class GoogleGenAIAssistant:
                 if attempt + 1 < attempts:
                     time.sleep(0.25 * (attempt + 1))
 
-        raise RuntimeError(f"Gemini request failed after {attempts} attempt(s): {last_exc}") from last_exc
+        raise RuntimeError(
+            f"Gemini request failed after {attempts} attempt(s): {redact_string(str(last_exc))}"
+        ) from None
 
 
 def validate_narrative_citations(

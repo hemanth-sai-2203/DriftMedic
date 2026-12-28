@@ -35,6 +35,7 @@ def _make_client():
 
 
 def test_public_demo_mode_blocks_writes_and_allows_reads(monkeypatch):
+    monkeypatch.setenv("APP_ENV", "development")
     monkeypatch.setenv("PUBLIC_DEMO_MODE", "true")
     client = _make_client()
 
@@ -54,10 +55,13 @@ def test_public_demo_mode_blocks_writes_and_allows_reads(monkeypatch):
     assert "public demo mode" in r_create.json()["detail"].lower()
 
     assert client.patch("/api/v1/incidents/fake", json={"title": "Nope"}).status_code == 403
+    assert client.put("/api/v1/incidents/fake", json={"title": "Nope"}).status_code == 403
+    assert client.delete("/api/v1/incidents/fake").status_code == 403
     assert client.post("/api/v1/incidents/fake/investigate", json={}).status_code == 403
 
 
 def test_normal_mode_allows_writes(monkeypatch):
+    monkeypatch.setenv("APP_ENV", "development")
     monkeypatch.setenv("PUBLIC_DEMO_MODE", "false")
     client = _make_client()
     r = client.post(

@@ -8,6 +8,7 @@ from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from analytics.observability.metrics import DEFAULT_METRICS
 from backend.app.integrations.analytics_adapter import run_deterministic_rca
 from backend.app.models.incident import (
     Incident,
@@ -116,6 +117,7 @@ def create_incident(db: Session, payload: IncidentCreate) -> Incident:
     )
     db.commit()
     db.refresh(inc)
+    DEFAULT_METRICS.incidents_created_total.labels(severity=inc.severity).inc()
     return inc
 
 
@@ -215,6 +217,7 @@ def transition_incident(
     )
     db.commit()
     db.refresh(inc)
+    DEFAULT_METRICS.incident_transitions_total.labels(target_status=target.value).inc()
     return inc
 
 
@@ -305,4 +308,5 @@ def run_and_persist_analysis(
     )
     db.commit()
     db.refresh(analysis)
+    DEFAULT_METRICS.rca_executions_total.labels(status=report.analysis_status).inc()
     return analysis

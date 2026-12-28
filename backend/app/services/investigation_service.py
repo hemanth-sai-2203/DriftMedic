@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 from typing import Callable
 
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from analytics.investigation.config import get_investigation_config
@@ -13,6 +14,8 @@ from analytics.investigation.gemini_client import InvestigationAssistant
 from analytics.investigation.models import InvestigationStatus
 from analytics.investigation.tool_registry import InvestigationToolkit
 from analytics.investigation.workflow import run_investigation
+from analytics.observability.logging import redact_string
+from analytics.observability.metrics import DEFAULT_METRICS
 from backend.app.core.config import get_settings
 from backend.app.models.incident import IncidentInvestigation
 from backend.app.services import incident_service as inc_svc
@@ -70,7 +73,7 @@ def run_and_persist_investigation(
         tool_calls=[tc.to_dict() for tc in result.tool_calls],
         iteration_count=result.iteration_count,
         checkpoint_backend=result.checkpoint_backend,
-        error_message=result.error_message,
+        error_message=redact_string(result.error_message) if result.error_message else None,
         completed_at=(
             now
             if result.status
@@ -83,6 +86,14 @@ def run_and_persist_investigation(
         ),
     )
     db.add(row)
+    try:
+        db.flush()
+    except IntegrityError as exc:
+        db.rollback()
+        raise inc_svc.ConflictError(
+            f"Investigation thread_id '{result.thread_id}' already exists."
+        ) from exc
+
     inc_svc._record_event(
         db,
         incident_id=inc.id,
@@ -97,6 +108,11 @@ def run_and_persist_investigation(
     )
     db.commit()
     db.refresh(row)
+    DEFAULT_METRICS.investigations_total.labels(status=result.status.value).inc()
+    for tc in result.tool_calls:
+        DEFAULT_METRICS.investigation_tool_calls_total.labels(
+            tool_name=tc.tool_name, status=tc.status
+        ).inc()
     return row
 
 

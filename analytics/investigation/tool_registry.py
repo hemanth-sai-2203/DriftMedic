@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 from analytics.lineage.blast_radius import calculate_blast_radius
 from analytics.lineage.graph import build_project_lineage
 from analytics.investigation.models import ToolCallRecord
+from analytics.observability.logging import redact_string
 from backend.app.models.incident import IncidentAnalysis, IncidentEvidence
 from backend.app.services import incident_service as svc
 
@@ -213,6 +214,6 @@ class InvestigationToolkit:
                 arguments=dict(arguments),
                 status="ERROR",
                 result_summary="Tool execution failed.",
-                error_message=str(exc),
+                error_message=redact_string(str(exc)),
             )
             return None, rec

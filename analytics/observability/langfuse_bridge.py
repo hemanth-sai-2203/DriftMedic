@@ -55,7 +55,7 @@ class LangfuseBridge:
 
     @property
     def active(self) -> bool:
-        return self._client is not None and (self.config.enabled or self._client is not None)
+        return self.config.enabled and self._client is not None
 
     def start_trace(self, *, name: str, correlation_id: str, metadata: dict[str, Any]) -> str | None:
         if not self.config.enabled or self._client is None:

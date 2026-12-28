@@ -44,10 +44,10 @@ QUERY_CATALOGUE: dict[str, QueryTemplate] = {
         monitor_id="M1_INVOICE_REVENUE_DISTRIBUTION",
         description="Read-only top-invoice revenue concentration reconciliation.",
         sql=(
-            "SELECT invoice_normalized, gross_merchandise_sales "
+            "SELECT invoice_normalized, invoice_merchandise_revenue "
             "FROM intermediate.int_online_retail_ii__invoice_metrics "
-            "WHERE invoice_date_day = %s "
-            "ORDER BY gross_merchandise_sales DESC "
+            "WHERE event_date = %s "
+            "ORDER BY invoice_merchandise_revenue DESC "
             "LIMIT %s"
         ),
         required_params=("date_day", "limit"),
@@ -85,7 +85,7 @@ QUERY_CATALOGUE: dict[str, QueryTemplate] = {
         monitor_id="M4_WEEKDAY_ROBUST_KPI",
         description="Read-only daily KPI variance inspection against trading calendar.",
         sql=(
-            "SELECT date_day, gross_merchandise_sales, net_merchandise_revenue, invoice_count "
+            "SELECT date_day, gross_merchandise_sales, net_merchandise_sales, invoice_count "
             "FROM marts.fct_daily_retail_kpis "
             "WHERE date_day = %s"
         ),
