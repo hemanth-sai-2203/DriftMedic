@@ -37,7 +37,7 @@ All live flags remain **`false` by default** and fail closed at startup unless e
 | `NEON_DATABASE_NAME` | `driftmedic_dev` | Target database on disposable child branch (`production`/`prod`/`postgres` rejected). |
 | `NEON_VERIFICATION_ROLE_NAME` | `""` | Dedicated staging verification role (optional; passed to unpooled `connection_uri` lookup). |
 | `DBT_EXECUTABLE` | `dbt` | Path to `dbt` binary inside the worker container. |
-| `DBT_VERIFY_SELECTORS` | `tag:staging` | Comma-separated explicit dbt selectors (shell characters & wildcards rejected). |
+| `DBT_VERIFY_SELECTORS` | `stg_online_retail_ii,stg_online_retail_ii__source_audit` | Comma-separated explicit dbt selectors (shell characters & wildcards rejected; zero-match runs fail closed). |
 | `DBT_VERIFY_TIMEOUT_SECONDS` | `120` | Per-command subprocess timeout (`shell=False`). |
 | `GITHUB_TOKEN` | `""` | Fine-grained PAT scoped only to target staging repository branches/draft PRs. |
 

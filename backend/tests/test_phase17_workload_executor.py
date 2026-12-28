@@ -470,3 +470,100 @@ def test_api_missing_executor_binding_fails_closed(tmp_path: Path, monkeypatch: 
     assert rver.status_code == 403
     assert "BRANCH_VERIFICATION_LIVE_ENABLED is False" in rver.json()["detail"]
     assert not calls  # Branch must never be provisioned when executor fails closed
+
+
+def test_default_selectors_target_real_staging_models(monkeypatch: pytest.MonkeyPatch):
+    from analytics.branch_remediation.workload_executor import DEFAULT_DBT_VERIFY_SELECTORS
+
+    monkeypatch.delenv("DBT_VERIFY_SELECTORS", raising=False)
+    settings = Settings()
+    assert settings.dbt_verify_selectors == DEFAULT_DBT_VERIFY_SELECTORS
+    assert "tag:staging" not in settings.dbt_verify_selectors
+    for model_name in settings.dbt_verify_selectors:
+        assert (REPO_ROOT / "analytics" / "dbt" / "models" / "staging" / f"{model_name}.sql").is_file()
+
+
+def test_zero_matched_dbt_nodes_fails_verification():
+    calls: list[tuple[str, str]] = []
+    neon = _make_mock_neon_client(calls=calls)
+
+    def _empty_match_runner(*, subcommand, project_dir, selectors, **kwargs):
+        results_file = project_dir / "target" / "run_results.json"
+        results_file.parent.mkdir(parents=True, exist_ok=True)
+        results_file.write_text(json.dumps({"results": []}), encoding="utf-8")
+        return {
+            "command": [subcommand, *selectors],
+            "returncode": 0,
+            "status": "SUCCESS",
+            "stdout_tail": "The selection criterion 'tag:staging' does not match any enabled nodes",
+            "stderr_tail": "",
+        }
+
+    executor = PostgresDbtWorkloadExecutor(
+        repo_root=REPO_ROOT,
+        database_name="driftmedic_dev",
+        selectors=("tag:staging",),
+        dbt_runner=_empty_match_runner,
+        db_probe=lambda tgt: {"database": tgt.database, "status": "OK"},
+    )
+    prop = _make_domain_proposal()
+    change = PatchFileChange(TARGET_SQL_PATH, ORIG_SQL, SAFE_PROPOSED_SQL)
+
+    vrun = run_branch_verification(
+        run_id="run_empty_sel",
+        proposal=prop,
+        neon_client=neon,
+        execute_branch_workload=lambda branch, client: executor.execute(
+            branch=branch, neon_client=client, changes=[change]
+        ),
+    )
+    assert vrun.verdict == VerificationVerdict.FAILED
+    assert vrun.before_state["dbt_status"] == "ERROR"
+    assert "DBT_SELECTOR_MATCHED_NO_NODES" in vrun.before_state["failed_rules"]
+    assert vrun.branch_cleaned_up is True
+    assert any(m == "DELETE" for m, _ in calls)
+
+
+def test_unrelated_node_only_still_fails_expected_staging_selector():
+    calls: list[tuple[str, str]] = []
+    neon = _make_mock_neon_client(calls=calls)
+
+    def _unrelated_only_runner(*, subcommand, project_dir, selectors, **kwargs):
+        results_file = project_dir / "target" / "run_results.json"
+        results_file.parent.mkdir(parents=True, exist_ok=True)
+        # Only an unrelated model ran — intended staging models are missing!
+        results_file.write_text(
+            json.dumps({"results": [{"unique_id": "model.driftmedic.unrelated_model", "status": "success"}]}),
+            encoding="utf-8",
+        )
+        return {
+            "command": [subcommand, *selectors],
+            "returncode": 0,
+            "status": "SUCCESS",
+            "stdout_tail": "Done. PASS=1 WARN=0 ERROR=0 SKIP=0 TOTAL=1",
+            "stderr_tail": "",
+        }
+
+    executor = PostgresDbtWorkloadExecutor(
+        repo_root=REPO_ROOT,
+        database_name="driftmedic_dev",
+        dbt_runner=_unrelated_only_runner,
+        db_probe=lambda tgt: {"database": tgt.database, "status": "OK"},
+    )
+    prop = _make_domain_proposal()
+    change = PatchFileChange(TARGET_SQL_PATH, ORIG_SQL, SAFE_PROPOSED_SQL)
+
+    vrun = run_branch_verification(
+        run_id="run_unrelated_only",
+        proposal=prop,
+        neon_client=neon,
+        execute_branch_workload=lambda branch, client: executor.execute(
+            branch=branch, neon_client=client, changes=[change]
+        ),
+    )
+    assert vrun.verdict == VerificationVerdict.FAILED
+    assert vrun.before_state["dbt_status"] == "ERROR"
+    assert "DBT_SELECTOR_MATCHED_NO_NODES" in vrun.before_state["failed_rules"]
+    assert "stg_online_retail_ii" in vrun.before_state["error"]
+    assert vrun.branch_cleaned_up is True
+    assert any(m == "DELETE" for m, _ in calls)
